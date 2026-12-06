@@ -1,0 +1,13 @@
+{
+  "name": "cuetpedia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "India's complete CUET encyclopedia — static site + Gemini chatbot + NTA daily scraper",
+  "scripts": {
+    "scrape": "node scripts/scrape-nta.js",
+    "dev": "echo 'Open public/index.html locally, or run: vercel dev'"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  }
+}
