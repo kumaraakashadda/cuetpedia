@@ -143,3 +143,45 @@ Only if you buy a custom domain (`cuetpedia.in`): ~₹700/year. Totally optional
 - **Scraper finding nothing** → NTA page structure may have changed; edit `scripts/scrape-nta.js` selectors
 
 Built with ❤️ by Aakash + Claude.
+
+## Subscriber capture → Google Sheet (free, no API key)
+
+Subscribe entries append to a Google Sheet as a new row carrying IST date
+and time. This runs on Google Apps Script, which is free on a normal
+Google account — no API key, no billing, no quota you will hit at this
+volume.
+
+**Setup (one time, about three minutes)**
+
+1. Create a new Google Sheet. Name it anything.
+2. In that Sheet: **Extensions → Apps Script**.
+3. Delete the placeholder code, paste the whole of
+   `google-apps-script/Code.gs` from this repo, and save.
+4. **Deploy → New deployment → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+   Google will warn you that the script is unverified. That is expected
+   for your own script; continue.
+5. Copy the deployment URL. It ends in `/exec`.
+6. In `public/index.html`, find `SHEET_URL:''` inside `CONFIG` near the
+   top of the script block, and paste the URL between the quotes. Commit
+   and push; Vercel redeploys on its own.
+
+The header row is created automatically on the first entry:
+
+| Date (IST) | Time (IST) | Name | Email | Email status | Phone | Phone status | Topics | Language | Source | Timestamp (ISO) |
+
+**Behaviour worth knowing**
+
+- A repeat email updates its existing row rather than adding a duplicate.
+- If `SHEET_URL` is empty, or the request fails, the entry is stored in
+  the visitor's browser and queued; it is retried on their next visit.
+  The confirmation screen says so plainly rather than claiming success.
+- Email and phone show **Verified**, **Pending** or **Not confirmed**
+  honestly. A browser cannot send mail or SMS, so the default flow is
+  send-to-verify: the visitor sends a pre-filled message from their own
+  account, which is what proves they control it. Nothing is marked
+  verified until that arrives.
+- For true automated OTP, set the `RESEND_API_KEY` environment variable
+  in Vercel; `api/otp.js` then takes over and the front end switches
+  automatically. Resend's free tier is 3,000 emails/month with no card.
