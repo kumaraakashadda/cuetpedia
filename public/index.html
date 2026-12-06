@@ -343,8 +343,6 @@ table.rep tr{page-break-inside:avoid}
   <button class="tab" data-tab="blog" onclick="go('blog')"><i class="ic">&#128240;</i><span data-en="Guides" data-hi="गाइड">Guides</span></button>
   <button class="tab" data-tab="news" onclick="go('news')"><i class="ic">&#128276;</i><span data-en="Live Updates" data-hi="लाइव अपडेट">Live Updates</span></button>
   <button class="tab hot" data-tab="kyc" onclick="go('kyc')"><i class="ic">&#127979;</i><span data-en="Know Your College" data-hi="अपना कॉलेज जानें">Know Your College</span></button>
-  <button class="tab hot" data-tab="ideas" onclick="go('ideas')"><i class="ic">&#128161;</i><span data-en="Content Ideas" data-hi="कंटेंट आइडिया">Content Ideas</span></button>
-  <button class="tab hot" data-tab="writer" onclick="go('writer')"><i class="ic">&#9997;</i><span data-en="AI Blog Writer" data-hi="AI ब्लॉग राइटर">AI Blog Writer</span></button>
   <button class="tab" data-tab="sources" onclick="go('sources')"><i class="ic">&#128193;</i><span data-en="Sources" data-hi="स्रोत">Sources</span></button>
 </div></nav>
 
@@ -885,89 +883,7 @@ table.rep tr{page-break-inside:avoid}
 <div id="kyOut"></div>
 </section>
 
-<!-- CONTENT IDEAS -->
-<section id="ideas" class="panel">
-<h1><i class="ic ic-r">&#128161;</i><span data-en="Content Ideas: YouTube and Blog" data-hi="कंटेंट आइडिया: YouTube और ब्लॉग">Content Ideas: YouTube and Blog</span></h1>
-<p class="muted" data-en="Ten CUET keyword clusters mapped to funnel stage, seasonal peak and content format, with ready video and blog angles. Demand tiers are a qualitative judgement from observed query patterns, not licensed search-volume data." data-hi="दस CUET कीवर्ड क्लस्टर, फ़नल स्टेज, मौसमी पीक और कंटेंट फ़ॉर्मैट के साथ मैप किए गए, तैयार वीडियो व ब्लॉग एंगल सहित। डिमांड टियर देखे गए क्वेरी पैटर्न से गुणात्मक आकलन है, लाइसेंस्ड सर्च-वॉल्यूम डेटा नहीं।">Ten CUET keyword clusters mapped to funnel stage, seasonal peak and content format, with ready video and blog angles. Demand tiers are a qualitative judgement from observed query patterns, not licensed search-volume data.</p>
-<div class="alert alert-w"><i class="ai">&#9888;</i><div><span data-en="<b>On demand tiers.</b> These are not Google Keyword Planner or Ahrefs numbers. They are my reading of query structure, seasonality and competitive density in this niche. Use them to prioritise, then validate the shortlist in a real keyword tool before committing production budget." data-hi="<b>डिमांड टियर पर।</b> ये Google Keyword Planner या Ahrefs की संख्याएँ नहीं हैं। ये इस niche में क्वेरी संरचना, मौसमी रुझान और प्रतिस्पर्धी घनत्व का मेरा आकलन हैं। प्राथमिकता तय करने के लिए इनका उपयोग करें, फिर उत्पादन बजट लगाने से पहले किसी वास्तविक कीवर्ड टूल में शॉर्टलिस्ट सत्यापित करें।"><b>On demand tiers.</b> These are not Google Keyword Planner or Ahrefs numbers. They are my reading of query structure, seasonality and competitive density in this niche. Use them to prioritise, then validate the shortlist in a real keyword tool before committing production budget.</span></div></div>
-<div class="srch"><input id="ideaSearch" placeholder="Filter by keyword, cluster or stage&hellip;" oninput="renderIdeas()"></div>
-<div class="pills" id="ideaFilters">
- <div class="pill on" data-st="all"><span data-en="All stages" data-hi="सभी स्टेज">All stages</span></div>
- <div class="pill" data-st="Awareness">Awareness</div>
- <div class="pill" data-st="Consideration">Consideration</div>
- <div class="pill" data-st="Decision">Decision</div>
-</div>
-<div id="ideaOut"></div>
-</section>
 
-<!-- AI BLOG WRITER -->
-<section id="writer" class="panel">
-<h1><i class="ic ic-r">&#9997;</i><span data-en="AI Blog Writer" data-hi="AI ब्लॉग राइटर">AI Blog Writer</span></h1>
-<p class="muted" data-en="Builds a production-grade prompt in your chosen house style, optimised for both web search and AI answer engines. Use it free by copying into ChatGPT or Claude, or wire it to an API for one-click generation." data-hi="आपकी चुनी हाउस स्टाइल में उत्पादन-स्तरीय प्रॉम्प्ट बनाता है, वेब सर्च और AI उत्तर इंजन दोनों के लिए अनुकूलित। ChatGPT या Claude में कॉपी करके मुफ़्त उपयोग करें, या एक-क्लिक जनरेशन के लिए API से जोड़ें।">Builds a production-grade prompt in your chosen house style, optimised for both web search and AI answer engines. Use it free by copying into ChatGPT or Claude, or wire it to an API for one-click generation.</p>
-
-<div class="step">
- <div class="step-h"><span class="step-n">1</span><div><div class="step-t" data-en="What are you writing?" data-hi="आप क्या लिख रहे हैं?">What are you writing?</div></div></div>
- <div class="fgrid">
-  <div style="grid-column:1/-1"><label data-en="Topic or target keyword" data-hi="विषय या लक्षित कीवर्ड">Topic or target keyword</label><input id="wTopic" placeholder="e.g. CUET 2027 registration date, DU cutoff category wise"></div>
-  <div><label data-en="Format" data-hi="फ़ॉर्मैट">Format</label><select id="wFormat">
-   <option value="blog" data-en="SEO blog article" data-hi="SEO ब्लॉग लेख">SEO blog article</option>
-   <option value="yt" data-en="YouTube script" data-hi="YouTube स्क्रिप्ट">YouTube script</option>
-   <option value="short" data-en="YouTube Shorts or Reel script" data-hi="Shorts या Reel स्क्रिप्ट">YouTube Shorts or Reel script</option>
-   <option value="meta" data-en="Title, meta and schema pack" data-hi="टाइटल, मेटा व स्कीमा पैक">Title, meta and schema pack</option></select></div>
-  <div><label data-en="House style" data-hi="हाउस स्टाइल">House style</label><select id="wStyle">
-   <option value="adda">Adda247</option><option value="testbook">Testbook</option>
-   <option value="c360">Careers360</option><option value="neutral" selected data-en="Clean SEO + AEO" data-hi="क्लीन SEO + AEO">Clean SEO + AEO</option></select></div>
-  <div><label data-en="Language" data-hi="भाषा">Language</label><select id="wLang">
-   <option value="en">English</option><option value="hi" data-en="Hindi" data-hi="हिंदी">Hindi</option>
-   <option value="hinglish">Hinglish</option></select></div>
-  <div><label data-en="Word count" data-hi="शब्द संख्या">Word count</label><select id="wWords">
-   <option value="800">800</option><option value="1200" selected>1200</option>
-   <option value="1800">1800</option><option value="2500">2500</option></select></div>
-  <div><label data-en="Audience" data-hi="पाठक">Audience</label><select id="wAud">
-   <option value="student" data-en="Class 12 student" data-hi="कक्षा 12 छात्र">Class 12 student</option>
-   <option value="parent" data-en="Parent" data-hi="अभिभावक">Parent</option>
-   <option value="dropper" data-en="Dropper or repeater" data-hi="ड्रॉपर">Dropper or repeater</option>
-   <option value="hindimed" data-en="Hindi-medium student" data-hi="हिंदी माध्यम छात्र">Hindi-medium student</option></select></div>
- </div>
- <label style="margin-top:10px" data-en="Include these verified CUETPedia facts in the prompt" data-hi="प्रॉम्प्ट में ये सत्यापित CUETPedia तथ्य शामिल करें">Include these verified CUETPedia facts in the prompt</label>
- <div class="chkg" id="wFacts"></div>
- <p class="srcnote" data-en="Feeding verified figures into the prompt is the single biggest quality lever. Without them the model will invent plausible-looking dates and cutoffs, which is the main reason AI-written exam content gets penalised." data-hi="प्रॉम्प्ट में सत्यापित आँकड़े देना गुणवत्ता का सबसे बड़ा लीवर है। इनके बिना मॉडल विश्वसनीय दिखने वाली तिथियाँ और कटऑफ़ गढ़ देगा, जो AI-लिखित परीक्षा कंटेंट के दंडित होने का मुख्य कारण है।">Feeding verified figures into the prompt is the single biggest quality lever. Without them the model will invent plausible-looking dates and cutoffs, which is the main reason AI-written exam content gets penalised.</p>
-</div>
-
-<div class="step">
- <div class="step-h"><span class="step-n">2</span><div><div class="step-t" data-en="Generate" data-hi="जनरेट करें">Generate</div><div class="step-s" data-en="Free routes need no API key and no billing" data-hi="मुफ़्त रास्तों के लिए कोई API की या बिलिंग नहीं चाहिए">Free routes need no API key and no billing</div></div></div>
- <div class="vrow">
-  <button class="btn btn-r" onclick="buildPrompt()"><i class="ic">&#9881;</i><span data-en="Build prompt" data-hi="प्रॉम्प्ट बनाएँ">Build prompt</span></button>
-  <button class="btn btn-b" onclick="copyPrompt()"><i class="ic">&#128203;</i><span data-en="Copy prompt" data-hi="प्रॉम्प्ट कॉपी करें">Copy prompt</span></button>
-  <button class="btn" onclick="openAI('claude')"><i class="ic ic-b">&#10140;</i><span data-en="Open Claude (free)" data-hi="Claude खोलें (मुफ़्त)">Open Claude (free)</span></button>
-  <button class="btn" onclick="openAI('chatgpt')"><i class="ic ic-b">&#10140;</i><span data-en="Open ChatGPT (free)" data-hi="ChatGPT खोलें (मुफ़्त)">Open ChatGPT (free)</span></button>
-  <button class="btn" onclick="genApi()"><i class="ic ic-b">&#9889;</i><span data-en="Generate via API" data-hi="API से जनरेट करें">Generate via API</span></button>
- </div>
- <div id="wOut"></div>
-</div>
-
-<h2><i class="ic ic-b">&#128176;</i><span data-en="Free versus paid, honestly" data-hi="मुफ़्त बनाम सशुल्क, ईमानदारी से">Free versus paid, honestly</span></h2>
-<div class="tw"><table><thead><tr><th data-en="Route" data-hi="रास्ता">Route</th><th data-en="Cost" data-hi="लागत">Cost</th><th data-en="Best for" data-hi="किसके लिए">Best for</th><th data-en="Limits" data-hi="सीमाएँ">Limits</th></tr></thead><tbody>
-<tr><td><b data-en="Copy prompt into Claude or ChatGPT free tier" data-hi="Claude या ChatGPT मुफ़्त टियर में प्रॉम्प्ट कॉपी करें">Copy prompt into Claude or ChatGPT free tier</b></td><td><b data-en="Free" data-hi="मुफ़्त">Free</b></td><td data-en="Almost everything. Output quality on the free tiers is high enough for publishable drafts." data-hi="लगभग सब कुछ। मुफ़्त टियर पर आउटपुट गुणवत्ता प्रकाशन-योग्य ड्राफ़्ट के लिए पर्याप्त है।">Almost everything. Output quality on the free tiers is high enough for publishable drafts.</td><td data-en="Daily message caps; manual copy-paste; no automation" data-hi="दैनिक संदेश सीमा; मैनुअल कॉपी-पेस्ट; कोई ऑटोमेशन नहीं">Daily message caps; manual copy-paste; no automation</td></tr>
-<tr><td data-en="Claude Pro or ChatGPT Plus subscription" data-hi="Claude Pro या ChatGPT Plus सदस्यता">Claude Pro or ChatGPT Plus subscription</td><td data-en="~&#8377;1,700 to &#8377;2,300 per month" data-hi="~&#8377;1,700 से &#8377;2,300 प्रति माह">~&#8377;1,700 to &#8377;2,300 per month</td><td data-en="High daily volume by hand; longer documents; file uploads" data-hi="हाथ से उच्च दैनिक मात्रा; लंबे दस्तावेज़; फ़ाइल अपलोड">High daily volume by hand; longer documents; file uploads</td><td data-en="<b>Does not include API access.</b> A subscription cannot power the API button above &mdash; that is billed separately." data-hi="<b>इसमें API पहुँच शामिल नहीं है।</b> सदस्यता ऊपर के API बटन को नहीं चला सकती &mdash; वह अलग बिल होता है।"><b>Does not include API access.</b> A subscription cannot power the API button above &mdash; that is billed separately.</td></tr>
-<tr><td data-en="Gemini API free tier" data-hi="Gemini API मुफ़्त टियर">Gemini API free tier</td><td><b data-en="Free, 1,500 requests per day" data-hi="मुफ़्त, प्रति दिन 1,500 अनुरोध">Free, 1,500 requests per day</b></td><td data-en="Automation. This is what the API button uses if you deploy the included serverless function." data-hi="ऑटोमेशन। यदि आप शामिल सर्वरलेस फ़ंक्शन तैनात करते हैं तो API बटन यही उपयोग करता है।">Automation. This is what the API button uses if you deploy the included serverless function.</td><td data-en="Rate limits; needs a key in an environment variable" data-hi="दर सीमा; एनवायरनमेंट वेरिएबल में की चाहिए">Rate limits; needs a key in an environment variable</td></tr>
-<tr><td data-en="Claude or OpenAI API, pay as you go" data-hi="Claude या OpenAI API, उपयोग अनुसार भुगतान">Claude or OpenAI API, pay as you go</td><td data-en="Roughly &#8377;1 to &#8377;8 per 1,200-word article" data-hi="लगभग &#8377;1 से &#8377;8 प्रति 1,200-शब्द लेख">Roughly &#8377;1 to &#8377;8 per 1,200-word article</td><td data-en="Scaled production where output quality matters more than cost" data-hi="बड़े पैमाने पर उत्पादन जहाँ लागत से अधिक गुणवत्ता मायने रखती है">Scaled production where output quality matters more than cost</td><td data-en="Separate billing account; no overlap with any consumer subscription" data-hi="अलग बिलिंग खाता; किसी उपभोक्ता सदस्यता से कोई ओवरलैप नहीं">Separate billing account; no overlap with any consumer subscription</td></tr>
-</tbody></table></div>
-<div class="alert alert-r"><i class="ai">&#9888;</i><div><span data-en="<b>The point worth repeating.</b> A Claude Pro or ChatGPT Plus subscription does <b>not</b> include API credits. If you want the one-click API button to work at zero cost, use a Gemini API key on its free tier &mdash; that is what the deployment package is wired for. If you simply want the writing done and do not need automation, the copy-prompt route into the free Claude or ChatGPT web app costs nothing and produces the same quality." data-hi="<b>दोहराने योग्य बात।</b> Claude Pro या ChatGPT Plus सदस्यता में API क्रेडिट <b>शामिल नहीं</b> हैं। यदि आप शून्य लागत पर एक-क्लिक API बटन चाहते हैं, तो मुफ़्त टियर पर Gemini API की उपयोग करें &mdash; तैनाती पैकेज इसी के लिए जुड़ा है। यदि आपको केवल लेखन करवाना है और ऑटोमेशन नहीं चाहिए, तो मुफ़्त Claude या ChatGPT वेब ऐप में प्रॉम्प्ट कॉपी करने का रास्ता मुफ़्त है और वही गुणवत्ता देता है।"><b>The point worth repeating.</b> A Claude Pro or ChatGPT Plus subscription does <b>not</b> include API credits. If you want the one-click API button to work at zero cost, use a Gemini API key on its free tier &mdash; that is what the deployment package is wired for. If you simply want the writing done and do not need automation, the copy-prompt route into the free Claude or ChatGPT web app costs nothing and produces the same quality.</span></div></div>
-
-<h2><i class="ic ic-b">&#128269;</i><span data-en="Ranking on AI search, not just Google" data-hi="केवल Google नहीं, AI सर्च पर रैंकिंग">Ranking on AI search, not just Google</span></h2>
-<div class="sec">
-<p data-en="Answer engines such as Google AI Overviews, ChatGPT search, Perplexity and Claude pick differently from classic search. The prompt this tool builds encodes the following, because they are what actually gets content cited rather than skipped." data-hi="Google AI Overviews, ChatGPT सर्च, Perplexity और Claude जैसे उत्तर इंजन क्लासिक सर्च से अलग चुनते हैं। यह टूल जो प्रॉम्प्ट बनाता है उसमें निम्नलिखित शामिल है, क्योंकि यही कंटेंट को उद्धृत करवाता है।">Answer engines such as Google AI Overviews, ChatGPT search, Perplexity and Claude pick differently from classic search. The prompt this tool builds encodes the following, because they are what actually gets content cited rather than skipped.</p>
-<ul style="padding-left:19px;line-height:1.95;color:var(--t2)">
-<li data-en="<b>Answer in the first 60 words.</b> Answer engines lift self-contained passages. A 200-word introduction before the answer gets skipped entirely." data-hi="<b>पहले 60 शब्दों में उत्तर दें।</b> उत्तर इंजन स्वतः-पूर्ण अंश उठाते हैं। उत्तर से पहले 200-शब्द की भूमिका पूरी तरह छोड़ दी जाती है।"><b>Answer in the first 60 words.</b> Answer engines lift self-contained passages. A 200-word introduction before the answer gets skipped entirely.</li>
-<li data-en="<b>One fact per sentence, with its source and date inline.</b> A sentence that survives being quoted alone is a sentence that can be cited." data-hi="<b>प्रति वाक्य एक तथ्य, स्रोत और तिथि सहित।</b> जो वाक्य अकेले उद्धृत होकर भी टिकता है, वही उद्धृत किया जा सकता है।"><b>One fact per sentence, with its source and date inline.</b> A sentence that survives being quoted alone is a sentence that can be cited.</li>
-<li data-en="<b>Say what you do not know.</b> This is counterintuitive but increasingly decisive: models cross-check claims, and a page that states uncertainty where data is genuinely unconfirmed is treated as more reliable than one asserting a confident wrong number." data-hi="<b>जो नहीं जानते, वह कहें।</b> यह उल्टा लगता है पर निर्णायक होता जा रहा है: मॉडल दावों की जाँच करते हैं, और जो पेज वास्तव में असत्यापित डेटा पर अनिश्चितता बताता है उसे आत्मविश्वास से ग़लत संख्या बताने वाले पेज से अधिक विश्वसनीय माना जाता है।"><b>Say what you do not know.</b> This is counterintuitive but increasingly decisive: models cross-check claims, and a page that states uncertainty where data is genuinely unconfirmed is treated as more reliable than one asserting a confident wrong number.</li>
-<li data-en="<b>Tables and FAQ blocks structured for schema.</b> FAQPage and Article structured data remains the cheapest way to be machine-readable." data-hi="<b>स्कीमा के लिए संरचित तालिकाएँ और FAQ ब्लॉक।</b> FAQPage और Article स्ट्रक्चर्ड डेटा मशीन-पठनीय होने का सबसे सस्ता तरीक़ा है।"><b>Tables and FAQ blocks structured for schema.</b> FAQPage and Article structured data remains the cheapest way to be machine-readable.</li>
-<li data-en="<b>Update one URL rather than publishing a new post each cycle.</b> For date-driven queries, accumulated authority on a single URL beats five thin annual posts." data-hi="<b>हर चक्र नई पोस्ट प्रकाशित करने की जगह एक URL अपडेट करें।</b> तिथि-आधारित क्वेरी के लिए एक URL पर संचित अधिकार पाँच पतली वार्षिक पोस्ट से बेहतर है।"><b>Update one URL rather than publishing a new post each cycle.</b> For date-driven queries, accumulated authority on a single URL beats five thin annual posts.</li>
-<li data-en="<b>Surface the last-updated date and a named author.</b> Both are explicit reliability signals for exam content, where staleness is the main failure mode." data-hi="<b>अंतिम-अपडेट तिथि और नामित लेखक दिखाएँ।</b> परीक्षा कंटेंट के लिए दोनों स्पष्ट विश्वसनीयता संकेत हैं, जहाँ पुरानापन मुख्य विफलता है।"><b>Surface the last-updated date and a named author.</b> Both are explicit reliability signals for exam content, where staleness is the main failure mode.</li>
-</ul>
-</div>
-</section>
 
 <div class="footer">
 <p><b>CUETPedia</b> &middot; <span data-en="Course Predictor and Complete CUET Guide" data-hi="कोर्स प्रीडिक्टर और संपूर्ण CUET गाइड">Course Predictor and Complete CUET Guide</span></p>
@@ -1407,117 +1323,7 @@ const COURSE_INFO=[
  note:'Cutoffs are markedly lower than Honours degrees and fees are higher because they are self-financed. A sensible choice if you want applied skills, a poor one if you intend to go on to a conventional postgraduate degree.'}
 ];
 
-/* ===== CONTENT IDEAS ENGINE =====
-   Keyword clusters for CUET search demand, organised by funnel stage.
-   Demand tier is a qualitative judgement from observed query patterns, not
-   licensed search-volume data — labelled as such in the UI. */
-const KW_CLUSTERS=[
-{c:'Dates and notifications',stage:'Awareness',tier:'Very high',peak:'Dec to Feb, and again May to Jul',
- seeds:['cuet 2027 registration date','cuet 2027 exam date','cuet 2027 notification','cuet admit card','cuet result date','cuet 2027 last date','cuet correction window'],
- intent:'Informational, time-critical. Users return repeatedly, so freshness beats depth.',
- yt:['CUET 2027 Registration Date Out? Full Official Timeline','CUET 2027 Notification: Every Date You Need, Explained in 8 Minutes','CUET 2027 Last Date Extended? What NTA Actually Said'],
- blog:['CUET 2027 Registration Date, Application Form and Official Timeline','CUET 2027 Exam Date: Expected Schedule Based on the 2026 Calendar','CUET 2027 Admit Card: Release Date, Download Steps and Common Errors'],
- angle:'Lead with a dated table. Update the same URL rather than publishing a new post each time — accumulated authority on one URL outranks five thin ones.'},
-{c:'Course and college predictor',stage:'Consideration',tier:'Very high',peak:'Jun to Aug',
- seeds:['cuet college predictor','cuet course predictor','which college will i get in cuet','cuet marks vs college','du college predictor cuet','cuet score 700 which college'],
- intent:'Transactional. The user wants a tool, not an article. Articles that rank here always embed a tool or a score-to-college table.',
- yt:['CUET Score 700? Here Is Exactly Which DU College You Can Get','I Entered 50 CUET Scores Into a College Predictor: Here Is the Pattern','CUET Marks vs College: The Honest Score Bands for DU and BHU'],
- blog:['CUET College Predictor: Enter Your Score, See Your Realistic Options','CUET Score to College: Band-Wise DU and BHU Options for 2027','What College Can I Get With 650 in CUET? A Realistic Answer'],
- angle:'Build the tool first and write the article around it. Score-band tables (600 to 650, 650 to 700, and so on) capture an enormous long tail of specific-score queries.'},
-{c:'Cutoffs',stage:'Consideration',tier:'High',peak:'Jul to Sep',
- seeds:['du cutoff 2026','hindu college cutoff','srcc cutoff cuet','du cutoff obc sc st','bhu psms cutoff','du second cutoff'],
- intent:'Informational with high commercial value. Category-wise queries are badly underserved.',
- yt:['DU Cutoff 2026: Every Top College, Every Category','Why Your Category Cutoff Is Not What YouTubers Told You','Hindu vs SRCC vs Stephen’s: The Real Cutoff Gap'],
- blog:['DU CSAS 2026 Cutoff: College and Category-Wise Official List','Hindu College Cutoff 2026: All Programmes, All Categories','Category-Wise DU Cutoffs: Why the Gap Varies From 36 to 253 Points'],
- angle:'Category-wise cutoff data is the biggest content gap in this space. Most sites publish only the General column. Publishing the full matrix with the gap analysis is genuinely differentiated.'},
-{c:'Subject selection',stage:'Awareness',tier:'High',peak:'Nov to Feb',
- seeds:['cuet subject selection','which subjects to choose in cuet','cuet 5 subjects','cuet subject combination for du','is general test compulsory in cuet'],
- intent:'Informational, decision-critical, and the user is anxious. High dwell time if you answer properly.',
- yt:['CUET Subject Selection: The Order You Must Think In','Is the General Test Compulsory in CUET? The Honest Answer','These 3 Subjects Unlock 70% of DU Programmes'],
- blog:['CUET Subject Selection 2027: How to Choose Your Five Subjects','CUET Subject Combination for DU: Programme-Wise Requirement Table','Is the CUET General Test Compulsory? Programme-Wise Breakdown'],
- angle:'A programme-to-required-subject mapping table is the asset here. Nobody has published a complete clean one, and it earns links.'},
-{c:'Pattern, syllabus and marking',stage:'Awareness',tier:'High',peak:'Year round, peaks Jan to Apr',
- seeds:['cuet exam pattern','cuet marking scheme','cuet negative marking','cuet syllabus 2027','cuet normalisation','cuet ncert enough'],
- intent:'Informational, evergreen. Lower competition than dates and sustained traffic.',
- yt:['CUET Negative Marking: Should You Guess? The Maths Says No','CUET Normalisation Explained: Why Your 180 Is Not 180','Are NCERT Books Enough for CUET? Subject by Subject'],
- blog:['CUET Exam Pattern 2027: Sections, Marking and Duration','CUET Normalisation Explained With a Worked Example','CUET Syllabus 2027: Subject-Wise PDF and Preparation Weightage'],
- angle:'Evergreen and stable. Write once properly, refresh the year in the title annually. Normalisation is poorly explained everywhere and a clear worked example ranks well.'},
-{c:'University deep dives',stage:'Consideration',tier:'Medium to high',peak:'Jun to Aug',
- seeds:['du admission through cuet','bhu psms calculation','jnu ug admission cuet','jmi cuet admission','best central university for cuet','du vs bhu'],
- intent:'Comparative and informational. Users here are close to a decision.',
- yt:['DU vs BHU: Which Should You Actually Pick?','BHU PSMS Calculation: Do It With Me, Step by Step','JNU Undergraduate Admission: The Degrees Nobody Talks About'],
- blog:['DU vs BHU Through CUET: Admission Maths, Fees and Campus Compared','BHU PSMS Calculation: Formula, Weights and Worked Examples','Best Central Universities Through CUET: An Honest Comparison'],
- angle:'Comparison posts convert well and attract links. Be concrete about the admission mechanics, since that is where other sites stay vague.'},
-{c:'Reservation and quota',stage:'Consideration',tier:'Medium to high',peak:'Jun to Sep',
- seeds:['du reservation cuet','ews certificate cuet','obc ncl central list','pwbd cuet concession','single girl child quota du','cuet sports quota'],
- intent:'Informational, high stakes, and badly served. Many pages are outdated or wrong.',
- yt:['State OBC vs Central OBC-NCL: Why Your Certificate May Not Work','DU Single Girl Child Quota: Who Actually Qualifies','PwBD Concessions in CUET: What to Request and When'],
- blog:['DU Reservation 2027: Vertical, Horizontal and Supernumerary Explained','OBC-NCL for CUET: Why State Certificates Are Not Accepted','PwBD Provisions in CUET: Reservation, Scribe and Extra Time'],
- angle:'The horizontal versus vertical versus supernumerary distinction is almost universally explained badly. Getting it right is a trust signal and these pages age slowly.'},
-{c:'Preparation and strategy',stage:'Awareness',tier:'Medium',peak:'Jan to May',
- seeds:['how to prepare for cuet','cuet preparation without coaching','cuet mock test','cuet previous year paper','cuet 3 month study plan','cuet general test preparation'],
- intent:'Informational, high competition, best served with a concrete plan or downloadable asset.',
- yt:['CUET in 90 Days Without Coaching: A Realistic Day Plan','CUET General Test: The Only Section You Can Game','5 CUET Mistakes That Quietly Cost Students a College'],
- blog:['CUET 2027 Preparation Without Coaching: A 90-Day Plan','CUET Previous Year Question Papers: Subject-Wise With Analysis','CUET General Test Preparation: Syllabus, Sources and Strategy'],
- angle:'Crowded. Win with a downloadable study plan or an honest no-coaching argument rather than generic tips.'},
-{c:'Hindi medium',stage:'Awareness',tier:'Medium, underserved',peak:'Dec to Apr',
- seeds:['cuet hindi medium','cuet hindi me kaise de','cuet hindi syllabus','du hindi medium college','cuet hindi question paper'],
- intent:'Informational. Demand is real and competition is thin, which is unusual.',
- yt:['CUET Hindi Medium Se Kaise De? Puri Jankari','Hindi Medium Students Ke Liye Best DU Colleges','CUET Me Hindi Ya English Kaun Chune?'],
- blog:['CUET Hindi Medium: Complete Guide for Hindi-Medium Students','DU Hindi Medium Colleges and Programmes: Full List','CUET Hindi Syllabus and Preparation Strategy'],
- angle:'The most underserved cluster in CUET content relative to its demand. Write in Hindi or Hinglish, not translated English, because translated copy reads wrong and users bounce.'},
-{c:'Career outcomes',stage:'Decision',tier:'Medium',peak:'Jul to Sep',
- seeds:['bcom hons scope','ba economics career','bsc computer science vs btech','which course has best scope after cuet','ba programme scope'],
- intent:'Informational with decision weight. Parents search this cluster as much as students.',
- yt:['BCom Hons vs BBA: Which Actually Pays Off?','BA Programme Scope: Why It Is Not a Fallback','BSc Computer Science vs BTech: The Honest Comparison'],
- blog:['BCom (Hons) Scope, Career Options and Higher Study Routes','BA (Hons) Economics: Is It Worth It, and Who Should Avoid It','Course-Wise Career Outcomes After CUET: An Honest Guide'],
- angle:'Resist inventing salary figures. Most colleges do not publish audited placement data, and fabricated numbers are both a credibility risk and increasingly penalised by AI search engines that cross-check claims.'}
-];
 
-/* House-style rules for the AI blog writer. These shape the generated prompt. */
-const STYLES={
-adda:{n:'Adda247 house style',
- rules:[
- 'Conversational, human tone that reads like a teacher explaining, not a brochure.',
- 'Every H2 is keyword-led and reads as a query a student would actually type.',
- 'An overview table near the top summarising the key facts at a glance.',
- 'Short paragraphs, two to four sentences, with generous white space.',
- 'A dedicated FAQ section at the end using real question phrasing.',
- 'An "Important Links" block at the end linking to related articles and official pages.',
- 'Hinglish permitted in examples and asides where it aids clarity, but headings stay clean.',
- 'Bold the key figure or date in each section so a scanning reader catches it.'
- ]},
-testbook:{n:'Testbook house style',
- rules:[
- 'Direct answer in the first two sentences, before any preamble.',
- 'Heavy use of tables and bullet lists over prose paragraphs.',
- 'Numbered step-by-step blocks for any process (how to apply, how to download).',
- 'A "Key Highlights" table immediately under the introduction.',
- 'Short declarative sentences, minimal hedging.',
- 'Cross-links to related exam pages placed inline rather than only at the end.',
- 'A closing FAQ block with concise one-to-two-sentence answers.'
- ]},
-c360:{n:'Careers360 editorial style',
- rules:[
- 'Journalistic and measured, with explicit attribution for every figure ("according to the NTA notice dated...").',
- 'Longer analytical paragraphs with context and year-on-year comparison.',
- 'Data tables sourced and dated, with a note when a figure is provisional.',
- 'Quotes or references to official statements where available.',
- 'A clear distinction maintained between confirmed facts and expectations.',
- 'Related-article module referenced naturally in the body.',
- 'Author expertise and last-updated date surfaced prominently.'
- ]},
-neutral:{n:'Clean SEO and AEO optimised',
- rules:[
- 'Answer the title question completely within the first 60 words, so AI search engines can lift it as a direct answer.',
- 'One idea per H2, phrased as a natural-language question.',
- 'Facts stated as discrete, self-contained sentences that survive being quoted out of context.',
- 'Every figure carries its source and date inline.',
- 'A summary table and an FAQ section, both structured for schema markup.',
- 'No filler, no padding, no repeated keyword stuffing.',
- 'Explicit statements of uncertainty where data is unconfirmed, which AI engines increasingly reward over false confidence.'
- ]}
-};
 
 const CENTRAL=[['University of Allahabad','Uttar Pradesh'],['Aligarh Muslim University','Uttar Pradesh'],['Assam University','Assam'],['Babasaheb Bhimrao Ambedkar University','Uttar Pradesh'],['Banaras Hindu University','Uttar Pradesh'],['Central University of Andhra Pradesh','Andhra Pradesh'],['Central University of Gujarat','Gujarat'],['Central University of Haryana','Haryana'],['Central University of Himachal Pradesh','Himachal Pradesh'],['Central University of Jammu','Jammu & Kashmir'],['Central University of Jharkhand','Jharkhand'],['Central University of Karnataka','Karnataka'],['Central University of Kashmir','Jammu & Kashmir'],['Central University of Kerala','Kerala'],['Central University of Odisha','Odisha'],['Central University of Punjab','Punjab'],['Central University of Rajasthan','Rajasthan'],['Central University of South Bihar','Bihar'],['Central University of Tamil Nadu','Tamil Nadu'],['Central Sanskrit University','Delhi'],['Dr. Harisingh Gour Vishwavidyalaya','Madhya Pradesh'],['University of Delhi','Delhi'],['English & Foreign Languages University','Telangana'],['Guru Ghasidas Vishwavidyalaya','Chhattisgarh'],['HNB Garhwal University','Uttarakhand'],['Indira Gandhi National Open University','Delhi'],['Indira Gandhi National Tribal University','Madhya Pradesh'],['Jamia Millia Islamia','Delhi'],['Jawaharlal Nehru University','Delhi'],['Manipur University','Manipur'],['Maulana Azad National Urdu University','Telangana'],['Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya','Maharashtra'],['Mahatma Gandhi Central University','Bihar'],['Mizoram University','Mizoram'],['Nagaland University','Nagaland'],['North Eastern Hill University','Meghalaya'],['Pondicherry University','Puducherry'],['Rajiv Gandhi University','Arunachal Pradesh'],['Sikkim University','Sikkim'],['Tezpur University','Assam'],['Tripura University','Tripura'],['University of Hyderabad','Telangana'],['Visva-Bharati','West Bengal'],['National Sanskrit University','Andhra Pradesh'],['Shri Lal Bahadur Shastri National Sanskrit University','Delhi']];
 const STATE=[['Chaudhary Charan Singh University','Uttar Pradesh'],['Dr. B.R. Ambedkar University Delhi','Delhi'],['Gauhati University','Assam'],['Gujarat University','Gujarat'],['Himachal Pradesh University','Himachal Pradesh'],['University of Jammu','Jammu & Kashmir'],['University of Kashmir','Jammu & Kashmir'],['University of Kerala','Kerala'],['University of Lucknow','Uttar Pradesh'],['Maharshi Dayanand University Rohtak','Haryana'],['University of Mumbai','Maharashtra'],['Panjab University','Chandigarh'],['Patna University','Bihar'],['Punjabi University Patiala','Punjab'],['Ranchi University','Jharkhand'],['Shivaji University','Maharashtra'],['University of Calcutta','West Bengal'],['University of Madras','Tamil Nadu'],['University of Mysore','Karnataka'],['Kurukshetra University','Haryana'],['Osmania University','Telangana']];
@@ -1655,13 +1461,13 @@ function setLang(l){lang=l;document.body.classList.toggle('hi',l==='hi');
  document.getElementById('bEn').classList.toggle('on',l==='en');document.getElementById('bHi').classList.toggle('on',l==='hi');
  applyLang();
  document.getElementById('thTxt').textContent=theme==='light'?L('Dark','डार्क'):L('Light','लाइट');
- renderFaqs();renderBlog();renderCmp();renderNotif();renderQ();renderUnis();renderKyc();renderIdeas();renderFacts();if(last)renderRes();
+ renderFaqs();renderBlog();renderCmp();renderNotif();renderQ();renderUnis();renderKyc();if(last)renderRes();
  try{localStorage.setItem('cp_lang',l)}catch{}}
 function go(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
  scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id);
  if(id==='faqs')renderFaqs();if(id==='universities')renderUnis();if(id==='compare')renderCmp();
- if(id==='blog')renderBlog();if(id==='news'){renderNotif();syncNow('user')}if(id==='predictor')renderSubs();if(id==='kyc')renderKyc();if(id==='ideas')renderIdeas();if(id==='writer')renderFacts();applyLang();}
+ if(id==='blog')renderBlog();if(id==='news'){renderNotif();syncNow('user')}if(id==='predictor')renderSubs();if(id==='kyc')renderKyc();applyLang();}
 
 function tgShare(e){e.stopPropagation();document.getElementById('shPop').classList.toggle('open')}
 document.addEventListener('click',()=>document.getElementById('shPop').classList.remove('open'));
@@ -2142,144 +1948,9 @@ function renderKyc(){
  }
 }
 
-/* ===== CONTENT IDEAS ===== */
-let ideaStage='all';
-document.addEventListener('click',e=>{const p=e.target.closest('#ideaFilters [data-st]');if(!p)return;
- ideaStage=p.dataset.st;document.querySelectorAll('#ideaFilters [data-st]').forEach(x=>x.classList.toggle('on',x===p));renderIdeas()});
-function renderIdeas(){
- const out=document.getElementById('ideaOut');if(!out)return;
- const q=(document.getElementById('ideaSearch')?.value||'').toLowerCase();
- const list=KW_CLUSTERS.filter(k=>(ideaStage==='all'||k.stage===ideaStage)&&(!q||(k.c+k.seeds.join(' ')+k.stage+k.angle+k.yt.join(' ')+k.blog.join(' ')).toLowerCase().includes(q)));
- const tierTag=t=>t.startsWith('Very high')?'<span class="tg r">'+t+'</span>':t.startsWith('High')?'<span class="tg b">'+t+'</span>':'<span class="tg">'+t+'</span>';
- out.innerHTML=`<p class="muted">${list.length} ${L('clusters','क्लस्टर')}</p>`+(list.map(k=>`
- <div class="unigrp"><div class="unigrp-h"><div>
-  <div class="unigrp-n">${k.c}</div>
-  <div class="muted">${L('Funnel','फ़नल')}: <b>${k.stage}</b> &middot; ${L('Demand','माँग')}: ${tierTag(k.tier)} &middot; ${L('Peak','पीक')}: ${k.peak}</div>
- </div></div>
- <p><b>${L('Search intent','सर्च इंटेंट')}:</b> ${k.intent}</p>
- <h4>${L('Seed keywords','सीड कीवर्ड')}</h4>
- <div>${k.seeds.map(s=>`<span class="tg" style="cursor:pointer" onclick="useKeyword('${s.replace(/'/g,"\\'")}')">${s}</span>`).join('')}</div>
- <h4>${L('YouTube angles','YouTube एंगल')}</h4>
- <ul style="padding-left:19px;line-height:1.8;color:var(--t2)">${k.yt.map(t=>`<li>${t} <button class="btn btn-sm" onclick="useTopic('${t.replace(/'/g,"\\'")}','yt')">${L('Write script','स्क्रिप्ट लिखें')}</button></li>`).join('')}</ul>
- <h4>${L('Blog angles','ब्लॉग एंगल')}</h4>
- <ul style="padding-left:19px;line-height:1.8;color:var(--t2)">${k.blog.map(t=>`<li>${t} <button class="btn btn-sm" onclick="useTopic('${t.replace(/'/g,"\\'")}','blog')">${L('Write blog','ब्लॉग लिखें')}</button></li>`).join('')}</ul>
- <div class="alert alert-b" style="margin:10px 0 0"><i class="ai">&#128161;</i><div><b>${L('How to win this cluster','इस क्लस्टर को कैसे जीतें')}:</b> ${k.angle}</div></div>
- </div>`).join('')||`<p class="muted center">${L('No clusters match.','कोई क्लस्टर मैच नहीं।')}</p>`);
-}
-function useKeyword(k){useTopic(k,'blog')}
-function useTopic(t,fmt){go('writer');setTimeout(()=>{
- document.getElementById('wTopic').value=t;
- document.getElementById('wFormat').value=fmt;
- buildPrompt();
- document.getElementById('wOut').scrollIntoView({behavior:'smooth',block:'center'});},180)}
-
-/* ===== AI BLOG WRITER ===== */
-const FACTS=[
-{id:'cal26',en:'CUET 2026 confirmed calendar',hi:'CUET 2026 पुष्ट कैलेंडर',
- txt:'CUET UG 2026 confirmed calendar: Information Bulletin released 2 January 2026. Registration opened 3 January 2026, original deadline 30 January, extended to 4 February 2026, fee payment to 7 February. Correction window 9 to 11 February 2026. Registration reopened 23 to 26 February 2026. Exam held 11 to 31 May 2026 plus 6 and 7 June 2026. Result declared 23 June 2026, sixteen days after the exam concluded and fourteen days faster than 2025. DU CSAS portal opened 27 June 2026. Source: NTA public notices and result press release.'},
-{id:'stats26',en:'CUET 2026 official statistics',hi:'CUET 2026 आधिकारिक आँकड़े',
- txt:'CUET UG 2026 official statistics from NTA: 15,68,867 unique candidates registered and 11,64,098 appeared, an attendance of 74.2 per cent. 67,56,327 subject tests registered across 12,906 unique subject combinations. Gender, registered: male 7,94,257, female 7,74,607, third gender 3. Gender, appeared: male 5,78,500, female 5,85,596, third gender 2, so more females appeared despite fewer registering. Category, registered: General 6,86,419, OBC-NCL 5,28,838, SC 1,71,397, ST 95,464, EWS 86,749. CUET UG 2025 comparison: 13,54,699 registered and 10,71,735 appeared, so 2026 registrations rose 15.8 per cent.'},
-{id:'ducut',en:'Verified DU CSAS 2026 cutoffs',hi:'सत्यापित DU CSAS 2026 कटऑफ़',
- txt:'Verified DU CSAS 2026 Round 1 General-category cutoffs: Hindu College BA (Hons) Political Science 958.7147, which was the highest in the university. SRCC BCom (Hons) 924.30. Hindu College BCom (Hons) 919.8738. LSR BCom (Hons) 912.54. Hindu College BA (Hons) History 908.7995. Hindu College BA Programme English plus Economics 907.6822. Hansraj College BCom (Hons) 907.50. SRCC BA (Hons) Economics 897.44. Hindu College BA (Hons) English 889.42. Hindu College BA (Hons) Economics 880.7698. Hindu College lowest Round 1 cutoff 464.42 for BSc Physical Science with Electronics. Round 2 movement at the top was under one point: SRCC BCom fell to 923.84 and Hindu BCom to 919.22. Important: the 958.7147 figure belongs to Political Science, not Economics.'},
-{id:'catgap',en:'Category-wise cutoff gaps',hi:'श्रेणीवार कटऑफ़ अंतराल',
- txt:'Verified category-wise DU CSAS 2026 Round 1 cutoffs showing that relaxation is not uniform. Hindu College BA (Hons) Economics: UR 880.7698, EWS 818.4642, OBC-NCL 772.5051, SC 714.7061, ST 627.6719, so gaps from UR of 62, 108, 166 and 253 points. Hindu College BA Programme English plus Economics: UR 907.6822, EWS 874.8303, OBC-NCL 828.2035, SC 794.8335, ST 742.2196. By contrast SRCC BCom (Hons) UR 924.30 and EWS 887.91, a gap of only 36 points. Any single fixed relaxation figure applied across programmes can therefore be wrong by over 100 points.'},
-{id:'nirf',en:'NIRF 2026 rankings',hi:'NIRF 2026 रैंकिंग',
- txt:'NIRF 2026 college category, Ministry of Education: 1 Hindu College Delhi score 84.01, 2 Miranda House Delhi 83.20, 3 Hans Raj College Delhi 81.75, 4 Kirori Mal College Delhi 80.33, 5 St. Stephens College Delhi 79.41, 7 Atma Ram Sanatan Dharma College 76.09. Hindu College taking first place ended Miranda House multi-year run at number one. University of Delhi is ranked 5 in the University category and 15 overall with a score of 66.19. JNU is ranked 9 overall with 69.62 and 2 in the University category. BHU is ranked 6 in the University category.'},
-{id:'pattern',en:'Pattern, marking and fees',hi:'पैटर्न, अंकन और शुल्क',
- txt:'CUET pattern: computer-based test only, 60 minutes per subject, 50 compulsory MCQs per subject, maximum 250 marks per subject, marking plus 5 for correct, minus 1 for wrong and 0 for unattempted, maximum 5 subjects since 2024. Sections: IA with 13 languages, IB with 20 further languages, II with 27 domain subjects, III the General Test. Application fees for 2026: General 1,000 rupees for up to three subjects plus 400 per extra subject, OBC-NCL and EWS 900 plus 375, SC, ST, PwBD and third gender 800 plus 350, candidates outside India 4,500 plus 1,800. Fees are non-refundable and payable online only.'},
-{id:'psms',en:'BHU PSMS mechanism',hi:'BHU PSMS तंत्र',
- txt:'BHU admits through CAP-UG using PSMS, a Programme-Specific Merit Score. PSMS equals the sum of each subject weight multiplied by the normalised CUET marks in that subject, then scaled to the programme maximum. For BSc (Hons) Physics the commonly reported weighting is Physics times 2.0, Chemistry times 1.0 and Mathematics times 1.0. Class 12 marks carry zero weight in BHU merit and decide eligibility only. Weights differ for every programme and are published in the BHU Information Bulletin each cycle. BTech at IIT-BHU is through JEE Advanced and MBBS, BDS and BAMS at IMS-BHU are through NEET, not CUET.'},
-{id:'resv',en:'Reservation framework',hi:'आरक्षण ढाँचा',
- txt:'DU reservation framework: vertical reservation of UR 40.5, OBC-NCL 27, SC 15, ST 7.5 and EWS 10 per cent. Horizontal reservation of PwBD 5 per cent and CW Armed Forces 5 per cent, which apply within every vertical category rather than as separate pools. Supernumerary seats: Kashmiri Migrant plus 5 per cent, Sports plus 5 per cent, ECA plus 5 per cent, Single Girl Child one seat per programme per college and Orphan one seat per programme per college, both introduced in the 2024 cycle. Only the Central OBC-NCL list is accepted at Central universities; state OBC certificates are not valid. EWS requires family income under 8 lakh rupees per year plus asset conditions.'},
-{id:'unver',en:'What is NOT confirmed (important)',hi:'जो पुष्ट नहीं है (महत्वपूर्ण)',
- txt:'Explicitly unconfirmed, do not state these as fact: DU 2026 total seat count, where published figures range from roughly 70,000 to 93,033 and college counts are given variously as 69, 77 or 91; the 2025 official figure was 71,624 seats. BHU 2026 seat totals and programme-wise PSMS closing scores. The total number of participating CUET universities and its breakdown by type. Per-college placement or median salary figures, because most DU and BHU colleges do not publish audited placement data. Anything about CUET 2027 dates, fees or pattern, since NTA had released nothing as of 7 December 2026.'}
-];
-let promptText='';
-function renderFacts(){const b=document.getElementById('wFacts');if(!b)return;
- b.innerHTML=FACTS.map(f=>`<label class="chk ${f.on?'on':''}" onclick="tgFact('${f.id}')"><input type="checkbox" ${f.on?'checked':''} onclick="event.stopPropagation()" readonly>${lang==='hi'?f.hi:f.en}</label>`).join('')}
-function tgFact(id){const f=FACTS.find(x=>x.id===id);f.on=!f.on;renderFacts()}
-function buildPrompt(){
- const topic=(document.getElementById('wTopic').value||'').trim();
- if(!topic){alert(L('Enter a topic or target keyword first.','पहले कोई विषय या लक्षित कीवर्ड डालें।'));return}
- const fmt=document.getElementById('wFormat').value,sty=STYLES[document.getElementById('wStyle').value];
- const lg=document.getElementById('wLang').value,wc=document.getElementById('wWords').value,aud=document.getElementById('wAud').value;
- const picked=FACTS.filter(f=>f.on);
- const LGN={en:'English',hi:'Hindi (Devanagari script)',hinglish:'Hinglish, Roman script, natural Delhi-NCR student register'}[lg];
- const AUD={student:'a Class 12 student sitting CUET for the first time',parent:'a parent researching options for their child, who needs plain explanations and cost clarity',dropper:'a dropper or repeater who already sat CUET once and knows the basics',hindimed:'a Hindi-medium student who may find dense English difficult'}[aud];
- const FMT={blog:`an SEO blog article of about ${wc} words`,yt:`a YouTube video script of about ${wc} words, written to be spoken aloud`,short:'a 45 to 60 second YouTube Shorts or Instagram Reel script',meta:'a complete title, meta description, slug and JSON-LD schema pack, plus an H2 outline'}[fmt];
-
- let p=`You are a senior education content writer for an Indian exam-prep publisher. Write ${FMT} in ${LGN}.\n\nTOPIC / TARGET KEYWORD: ${topic}\nAUDIENCE: ${AUD}\n\n`;
- p+=`HOUSE STYLE — ${sty.n}. Follow every rule:\n`+sty.rules.map((r,i)=>`${i+1}. ${r}`).join('\n')+'\n\n';
- p+=`SEARCH AND AI-ANSWER OPTIMISATION — these are non-negotiable:\n`
- +`1. Answer the title question completely within the first 60 words, before any introduction. Answer engines lift self-contained opening passages and skip long preambles.\n`
- +`2. Make every H2 a natural-language question a student would actually type.\n`
- +`3. State one fact per sentence, with its source and date inline, so each sentence survives being quoted in isolation.\n`
- +`4. Include one summary table near the top and an FAQ section at the end, both structured so FAQPage and Article schema can be applied.\n`
- +`5. Place the target keyword in the H1, the first 100 words, at least two H2s and the meta description. Do not stuff it anywhere else.\n`
- +`6. Where data is genuinely unconfirmed, say so explicitly. Do not paper over a gap with a confident guess. Answer engines cross-check claims and reward stated uncertainty over false precision.\n`
- +`7. Surface a last-updated date and suggest a named author byline.\n\n`;
- if(picked.length){
-  p+=`VERIFIED FACTS — use these exact figures. Do not alter, round or supplement them with numbers of your own:\n\n`;
-  picked.forEach((f,i)=>{p+=`[${i+1}] ${f.txt}\n\n`});
- }
- p+=`HARD RULES:\n`
- +`1. Invent no dates, cutoffs, seat counts, fees or statistics. If a figure is not in the verified block above, either omit it or write "not yet announced by NTA" or "not published".\n`
- +`2. Quote no placement or salary figures for any specific college. Most DU and BHU colleges do not publish audited placement data, and inventing these is the fastest way to lose credibility and search visibility.\n`
- +`3. Treat CUET 2027 as unannounced. Any 2027 date is a projection from the confirmed 2026 calendar and must be labelled as such.\n`
- +`4. Attribute every figure to its source: NTA public notice, DU CSAS allocation data, NIRF 2026, or the specific university bulletin.\n`
- +`5. Never claim a Claude or ChatGPT consumer subscription includes API access. It does not.\n\n`;
- if(fmt==='yt'||fmt==='short'){
-  p+=`SCRIPT STRUCTURE:\n- Hook in the first 5 seconds that names the single most useful fact, not a greeting.\n- Spoken register: short sentences, second person, no written-English constructions.\n- Mark [ON SCREEN: ...] cues where a table, number or date should appear as a graphic.\n- Close with one specific action, not a generic subscribe request.\n`
-  +(fmt==='short'?`- Hard limit 60 seconds. One idea only. Cut every clause that is not the idea.\n\n`:`- Include a mid-video retention beat around the 40 per cent mark that previews what is still to come.\n\n`);
- } else if(fmt==='meta'){
-  p+=`DELIVER:\n1. Five title options, each under 60 characters, with the target keyword near the front.\n2. A meta description under 155 characters containing the keyword and a concrete number.\n3. A clean URL slug.\n4. Complete JSON-LD for Article plus FAQPage, with five real FAQs.\n5. An H2 outline of 8 to 12 headings.\n6. Five internal-link anchor suggestions and three authoritative external links.\n\n`;
- } else {
-  p+=`ARTICLE STRUCTURE:\n1. H1 containing the target keyword.\n2. A direct 50 to 60 word answer immediately under the H1.\n3. A key-facts summary table.\n4. 6 to 10 H2 sections, each a question, each self-contained.\n5. An FAQ section with 6 to 8 questions in real user phrasing.\n6. An "Important Links" block with official sources.\n7. A last-updated line and a source list.\n\n`;
- }
- p+=`Write the ${fmt==='meta'?'pack':'full piece'} now. Output only the deliverable, with no commentary about your approach.`;
- promptText=p;
- const esc=p.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- document.getElementById('wOut').innerHTML=`
- <div class="sum" style="margin-top:14px"><h3 style="margin:0 0 6px"><i class="ic ic-b">&#9881;</i>${L('Prompt ready','प्रॉम्प्ट तैयार')}</h3>
-  <p class="muted" style="margin:0">${p.length.toLocaleString()} ${L('characters','अक्षर')} &middot; ${picked.length} ${L('verified fact blocks included','सत्यापित तथ्य ब्लॉक शामिल')} &middot; ${sty.n}
-  ${picked.length?'':`<br><span class="tg e">${L('No verified facts selected — the model will have nothing factual to anchor to and will likely invent figures. Tick at least one fact block above.','कोई सत्यापित तथ्य नहीं चुना — मॉडल के पास टिकने के लिए कोई तथ्य नहीं होगा और वह संख्याएँ गढ़ सकता है। ऊपर कम-से-कम एक तथ्य ब्लॉक चुनें।')}</span>`}</p>
- </div>
- <div class="tw" style="padding:0"><pre id="wPre" style="margin:0;padding:14px;white-space:pre-wrap;font-size:.78rem;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--t2);max-height:430px;overflow:auto">${esc}</pre></div>
- <div class="vrow"><button class="btn btn-b" onclick="copyPrompt()"><i class="ic">&#128203;</i>${L('Copy prompt','प्रॉम्प्ट कॉपी करें')}</button>
- <button class="btn" onclick="openAI('claude')"><i class="ic ic-b">&#10140;</i>${L('Paste into Claude','Claude में पेस्ट करें')}</button>
- <button class="btn" onclick="openAI('chatgpt')"><i class="ic ic-b">&#10140;</i>${L('Paste into ChatGPT','ChatGPT में पेस्ट करें')}</button></div>`;
-}
-function copyPrompt(){if(!promptText){buildPrompt();if(!promptText)return}
- navigator.clipboard.writeText(promptText).then(()=>alert(L('Prompt copied. Paste it into Claude or ChatGPT.','प्रॉम्प्ट कॉपी हो गया। Claude या ChatGPT में पेस्ट करें।')),
- ()=>alert(L('Copy failed. Select the prompt text manually.','कॉपी असफल। प्रॉम्प्ट टेक्स्ट मैन्युअली चुनें।')))}
-function openAI(which){
- if(!promptText)buildPrompt();
- if(promptText)navigator.clipboard.writeText(promptText).catch(()=>{});
- open(which==='claude'?'https://claude.ai/new':'https://chatgpt.com/','_blank');
-}
-async function genApi(){
- if(!promptText)buildPrompt();
- if(!promptText)return;
- const o=document.getElementById('wOut');
- const note=document.createElement('div');note.className='alert alert-b';
- note.innerHTML=`<i class="ai">&#9881;</i><div>${L('Calling the API endpoint…','API एंडपॉइंट कॉल कर रहे हैं…')}</div>`;
- o.prepend(note);
- try{
-  const r=await fetch(CONFIG.CHAT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:promptText,lang:document.getElementById('wLang').value,mode:'longform'})});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json();
-  if(!d.answer)throw new Error('empty');
-  note.className='alert alert-o';
-  note.innerHTML=`<i class="ai">&#10003;</i><div><b>${L('Generated','जनरेट हुआ')}</b><div style="margin-top:9px;white-space:pre-wrap;font-size:.86rem">${d.answer.replace(/[<>]/g,c=>({'<':'&lt;','>':'&gt;'}[c]))}</div></div>`;
- }catch(e){
-  note.className='alert alert-w';
-  note.innerHTML=`<i class="ai">&#9888;</i><div><b>${L('API not available here','API यहाँ उपलब्ध नहीं')}</b><br>${L('No serverless endpoint is responding, which is expected until you deploy the included Vercel function with a Gemini API key. Nothing is broken. Use <b>Copy prompt</b> and paste into the free Claude or ChatGPT web app instead — that route costs nothing and gives the same output quality.','कोई सर्वरलेस एंडपॉइंट जवाब नहीं दे रहा, जो अपेक्षित है जब तक आप Gemini API की के साथ शामिल Vercel फ़ंक्शन तैनात न करें। कुछ टूटा नहीं है। <b>प्रॉम्प्ट कॉपी करें</b> और मुफ़्त Claude या ChatGPT वेब ऐप में पेस्ट करें।')}</div>`;
- }
-}
-
 /* ===== INIT ===== */
 try{if(localStorage.getItem('cp_th')==='dark')tgTheme();if(localStorage.getItem('cp_lang')==='hi')setLang('hi')}catch{}
-renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();renderIdeas();renderFacts();applyLang();startSync();
+renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();applyLang();startSync();
 const hs=location.hash.slice(1);if(hs&&document.getElementById(hs))go(hs);
 </script>
 </body>
