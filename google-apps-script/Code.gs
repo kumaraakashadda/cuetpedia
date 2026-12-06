@@ -4,30 +4,41 @@
  * Free. No paid service, no API key, no token. Google Apps Script runs on
  * your own Google account at no cost.
  *
- * SETUP (about 4 minutes)
+ * SETUP (about 3 minutes — the sheet already exists and is pinned below)
  * ----------------------------------------------------------------------
- * 1. Create a new Google Sheet. Name it e.g. "CUETPedia Subscribers".
- * 2. In that sheet: Extensions -> Apps Script.
- * 3. Delete whatever is in Code.gs and paste this whole file in.
- * 4. Click Save.
- * 5. Click Deploy -> New deployment.
+ * Target sheet: "CUETPedia Data"
+ * https://docs.google.com/spreadsheets/d/1gbrOWcyIZsc_QlFa3MYKIgPPHoqD1tLr2kRO0WDeClc/edit
+ *
+ * 1. Open that sheet, then: Extensions -> Apps Script.
+ * 2. Delete whatever is in Code.gs and paste this whole file in. Save.
+ * 3. Deploy -> New deployment.
  *      Select type:  Web app
  *      Description:  CUETPedia subscribe
  *      Execute as:   Me
- *      Who has access: Anyone            <-- must be "Anyone", not "Anyone with Google account"
- *    Click Deploy. Authorise when prompted (it will warn the script is
- *    unverified because you just wrote it — that is expected; continue).
- * 6. Copy the Web app URL. It ends in /exec
- * 7. In public/index.html find:   SHEET_URL:''
- *    and paste the URL between the quotes. Redeploy the site.
+ *      Who has access: Anyone      <-- "Anyone", NOT "Anyone with Google account"
+ *    Deploy, then authorise. Google warns the script is unverified because
+ *    you just wrote it; that is expected — continue through it.
+ * 4. Copy the Web app URL. It ends in /exec
+ * 5. In public/index.html find:   SHEET_URL:''
+ *    paste the URL between the quotes, then commit and push. Vercel
+ *    redeploys on its own.
  *
- * The sheet gets a header row automatically on the first submission.
- * Every later submission appends one row with IST date and time.
+ * Step 3's "Who has access: Anyone" is the one that people get wrong. The
+ * website posts without a Google login, so anything stricter returns a
+ * sign-in page instead of writing the row, and entries silently queue in
+ * the visitor's browser instead of reaching the sheet.
+ *
+ * Header row is already in place. Every submission appends one row with
+ * IST date and time. A repeat email updates its existing row rather than
+ * adding a duplicate.
  *
  * TO TEST without the website: run testAppend() from the Apps Script editor.
  */
 
-var SHEET_NAME = 'Subscribers';
+/* Aakash's CUETPedia Data sheet. Pinned by ID so this script writes to
+   that exact spreadsheet whether it is bound to the sheet or standalone. */
+var SPREADSHEET_ID = '1gbrOWcyIZsc_QlFa3MYKIgPPHoqD1tLr2kRO0WDeClc';
+var SHEET_NAME = 'Sheet1';
 
 var HEADERS = [
   'Date (IST)', 'Time (IST)', 'Name', 'Email', 'Email status',
@@ -35,7 +46,7 @@ var HEADERS = [
 ];
 
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) {
@@ -55,6 +66,11 @@ function json_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* The spreadsheet this script writes to. */
+function book_() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
 function doPost(e) {

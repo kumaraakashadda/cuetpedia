@@ -153,7 +153,10 @@ volume.
 
 **Setup (one time, about three minutes)**
 
-1. Create a new Google Sheet. Name it anything.
+1. Open the **CUETPedia Data** sheet:
+   <https://docs.google.com/spreadsheets/d/1gbrOWcyIZsc_QlFa3MYKIgPPHoqD1tLr2kRO0WDeClc/edit>
+   Its ID is already pinned in `Code.gs`, so the script writes to this
+   sheet and no other. The header row is already in place.
 2. In that Sheet: **Extensions → Apps Script**.
 3. Delete the placeholder code, paste the whole of
    `google-apps-script/Code.gs` from this repo, and save.
