@@ -315,7 +315,7 @@ table.rep tr{page-break-inside:avoid}
   <div class="hdr-actions">
     <button class="btn" id="thBtn" onclick="tgTheme()"><i class="ic ic-b">&#9728;</i><span id="thTxt" data-en="Dark" data-hi="डार्क">Dark</span></button>
     <div class="seg"><button id="bEn" class="on" onclick="setLang('en')">EN</button><button id="bHi" onclick="setLang('hi')">हिंदी</button></div>
-    <a href="https://wa.me/919999999999?text=Subscribe%20me%20to%20CUETPedia%20updates" target="_blank" class="btn"><i class="ic ic-r">&#9993;</i><span data-en="Subscribe" data-hi="सब्सक्राइब">Subscribe</span></a>
+    <button class="btn" onclick="openSub()"><i class="ic ic-r">&#9993;</i><span data-en="Subscribe" data-hi="सब्सक्राइब">Subscribe</span></button>
     <div class="rel"><button class="btn" onclick="tgShare(event)"><i class="ic ic-b">&#128279;</i><span data-en="Share" data-hi="शेयर">Share</span></button>
       <div class="pop" id="shPop">
         <button onclick="shNat()"><i class="ic ic-b">&#128241;</i>Share&hellip;</button>
@@ -343,7 +343,6 @@ table.rep tr{page-break-inside:avoid}
   <button class="tab" data-tab="blog" onclick="go('blog')"><i class="ic">&#128240;</i><span data-en="Guides" data-hi="गाइड">Guides</span></button>
   <button class="tab" data-tab="news" onclick="go('news')"><i class="ic">&#128276;</i><span data-en="Live Updates" data-hi="लाइव अपडेट">Live Updates</span></button>
   <button class="tab hot" data-tab="kyc" onclick="go('kyc')"><i class="ic">&#127979;</i><span data-en="Know Your College" data-hi="अपना कॉलेज जानें">Know Your College</span></button>
-  <button class="tab" data-tab="sources" onclick="go('sources')"><i class="ic">&#128193;</i><span data-en="Sources" data-hi="स्रोत">Sources</span></button>
 </div></nav>
 
 <main>
@@ -892,10 +891,93 @@ table.rep tr{page-break-inside:avoid}
 </div>
 </main>
 
+<style>
+/* ===== SUBSCRIBE MODAL ===== */
+.ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);padding:18px;overflow-y:auto}
+.ov.on{display:flex;align-items:flex-start;justify-content:center}
+.mod{background:var(--panel);border:2px solid var(--t);border-radius:12px;max-width:560px;width:100%;margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mod-h{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:2px solid var(--border)}
+.mod-t{font-weight:900;font-size:1.1rem;flex:1}
+.mod-x{background:var(--panel2);border:2px solid var(--border2);color:var(--t);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:1rem;font-weight:900;line-height:1}
+.mod-x:hover{background:var(--red);border-color:var(--red);color:#fff}
+.mod-b{padding:17px 18px}
+.mod-f{padding:13px 18px;border-top:1px solid var(--border);background:var(--panel2);border-radius:0 0 10px 10px}
+.steps{display:flex;gap:6px;margin-bottom:15px}
+.sdot{flex:1;height:5px;border-radius:3px;background:var(--panel3)}
+.sdot.on{background:var(--blue)}
+.sdot.done{background:var(--ok)}
+.fld{margin-bottom:12px}
+.fld .err{color:var(--red);font-size:.77rem;font-weight:700;margin-top:3px;display:none}
+.fld.bad input{border-color:var(--red)}
+.fld.bad .err{display:block}
+.fld.good input{border-color:var(--ok)}
+.hint{font-size:.75rem;color:var(--t3);margin-top:3px;font-weight:600}
+.otpbox{display:flex;gap:7px;justify-content:center;margin:13px 0}
+.otpbox input{width:44px;height:52px;text-align:center;font-size:1.3rem;font-weight:900;padding:0;font-variant-numeric:tabular-nums}
+.vstat{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;border:1px solid;margin-bottom:10px;font-size:.84rem;font-weight:700}
+.vstat.wait{border-color:var(--warn);background:var(--warnBg);color:var(--t)}
+.vstat.ok{border-color:var(--ok);background:var(--okBg);color:var(--t)}
+.vstat.no{border-color:var(--border2);background:var(--panel2);color:var(--t2)}
+.codebig{font-size:1.7rem;font-weight:900;letter-spacing:.22em;text-align:center;padding:12px;background:var(--panel2);border:2px dashed var(--blue);border-radius:8px;margin:11px 0;color:var(--t);font-variant-numeric:tabular-nums}
+</style>
+
+<div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
+<div class="mod">
+ <div class="mod-h">
+  <span class="card-ico" style="width:32px;height:32px">&#9993;</span>
+  <span class="mod-t" data-en="Subscribe to CUET updates" data-hi="CUET अपडेट के लिए सब्सक्राइब करें">Subscribe to CUET updates</span>
+  <button class="mod-x" onclick="closeSub()" title="Close">&times;</button>
+ </div>
+ <div class="mod-b">
+  <div class="steps"><div class="sdot on" id="sd1"></div><div class="sdot" id="sd2"></div><div class="sdot" id="sd3"></div></div>
+
+  <!-- STEP 1 -->
+  <div id="sub1">
+   <p class="muted" style="margin-bottom:13px" data-en="Get notified the moment NTA releases the CUET 2027 bulletin, dates or result. No spam, and you can unsubscribe by replying once." data-hi="NTA जैसे ही CUET 2027 बुलेटिन, तिथियाँ या परिणाम जारी करे, सूचना पाएँ। कोई स्पैम नहीं, और एक बार जवाब देकर अनसब्सक्राइब कर सकते हैं।">Get notified the moment NTA releases the CUET 2027 bulletin, dates or result. No spam, and you can unsubscribe by replying once.</p>
+   <div class="fld" id="fN">
+    <label data-en="Full name" data-hi="पूरा नाम">Full name</label>
+    <input id="iName" placeholder="e.g. Kumar Aakash" autocomplete="name" oninput="vName()">
+    <div class="err" id="eN"></div>
+   </div>
+   <div class="fld" id="fE">
+    <label data-en="Email address" data-hi="ईमेल पता">Email address</label>
+    <input id="iEmail" type="email" placeholder="you@example.com" autocomplete="email" oninput="vEmail()">
+    <div class="err" id="eE"></div>
+    <div class="hint" data-en="Checked for format and against a disposable-domain list. You will confirm ownership in the next step." data-hi="फ़ॉर्मैट और डिस्पोज़ेबल-डोमेन सूची के विरुद्ध जाँचा जाता है। अगले चरण में आप स्वामित्व की पुष्टि करेंगे।">Checked for format and against a disposable-domain list. You will confirm ownership in the next step.</div>
+   </div>
+   <div class="fld" id="fP">
+    <label data-en="Mobile number (optional)" data-hi="मोबाइल नंबर (वैकल्पिक)">Mobile number (optional)</label>
+    <input id="iPhone" type="tel" placeholder="10 digits, e.g. 9876543210" autocomplete="tel" maxlength="13" oninput="vPhone()">
+    <div class="err" id="eP"></div>
+    <div class="hint" data-en="Indian mobile only. Leave blank to skip. Verified by a WhatsApp message you send &mdash; no SMS service involved." data-hi="केवल भारतीय मोबाइल। छोड़ने के लिए खाली रखें। आपके भेजे WhatsApp संदेश से सत्यापित &mdash; कोई SMS सेवा शामिल नहीं।">Indian mobile only. Leave blank to skip. Verified by a WhatsApp message you send &mdash; no SMS service involved.</div>
+   </div>
+   <div class="fld">
+    <label data-en="What do you want updates on?" data-hi="आप किस पर अपडेट चाहते हैं?">What do you want updates on?</label>
+    <div class="chkg" id="iTopics"></div>
+   </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="sub2" style="display:none">
+   <div id="otpMode"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="sub3" style="display:none"></div>
+ </div>
+ <div class="mod-f">
+  <div class="vrow" style="margin:0" id="subBtns"></div>
+ </div>
+</div>
+</div>
+
 <button class="fab" onclick="go('predictor')"><i class="ic">&#127919;</i><span data-en="Predict" data-hi="प्रीडिक्ट">Predict</span></button>
 <div id="printArea"></div>
 <script>
-const CONFIG={CHAT:'/api/chat',CONTENT:'/data/content.json',NOTIF:'/data/notifications.json',WA:'919999999999'};
+const CONFIG={CHAT:'/api/chat',CONTENT:'/data/content.json',NOTIF:'/data/notifications.json',WA:'919999999999',
+ /* Google Apps Script web-app URL ending in /exec. Free, no API key.
+    Setup steps are in google-apps-script/Code.gs in the repo. */
+ SHEET_URL:''};
 const SUBJECTS=['English','Hindi','General Test','Mathematics','Physics','Chemistry','Biology','Accountancy','Business Studies','Economics','Computer Science','History','Political Science','Geography','Psychology','Sociology','Sanskrit','Legal Studies','Home Science','Physical Education','Fine Arts','Performing Arts','Entrepreneurship','Agriculture','Anthropology','Mass Media','Environmental Studies','Teaching Aptitude','Urdu','Bengali','Tamil','Telugu','Marathi','Punjabi','Gujarati','Kannada','Malayalam','Odia','Assamese'];
 const CODES=[['101','English','IA Language'],['102','Hindi','IA Language'],['103','Assamese','IA Language'],['104','Bengali','IA Language'],['105','Gujarati','IA Language'],['106','Kannada','IA Language'],['107','Malayalam','IA Language'],['108','Marathi','IA Language'],['109','Odia','IA Language'],['110','Punjabi','IA Language'],['111','Tamil','IA Language'],['112','Telugu','IA Language'],['113','Urdu','IA Language'],['301','Accountancy','II Domain'],['302','Agriculture','II Domain'],['303','Anthropology','II Domain'],['304','Biology','II Domain'],['305','Business Studies','II Domain'],['306','Chemistry','II Domain'],['307','Computer Science','II Domain'],['308','Economics','II Domain'],['309','Engineering Graphics','II Domain'],['310','Entrepreneurship','II Domain'],['311','Environmental Studies','II Domain'],['312','Fine Arts','II Domain'],['313','Geography','II Domain'],['314','History','II Domain'],['315','Home Science','II Domain'],['316','Knowledge Tradition','II Domain'],['317','Legal Studies','II Domain'],['318','Mass Media','II Domain'],['319','Mathematics','II Domain'],['320','Performing Arts','II Domain'],['321','Physical Education','II Domain'],['322','Physics','II Domain'],['323','Political Science','II Domain'],['324','Psychology','II Domain'],['325','Sanskrit','II Domain'],['326','Sociology','II Domain'],['327','Teaching Aptitude','II Domain'],['501','General Test','III General']];
 const QUOTAS=[{id:'pwbd',en:'PwBD (40% benchmark disability)',hi:'दिव्यांग (40% बेंचमार्क)',r:80},{id:'km',en:'Kashmiri Migrant',hi:'कश्मीरी प्रवासी',r:55},{id:'cw',en:'CW / Defence ward',hi:'CW / रक्षा वार्ड',r:45},{id:'sgc',en:'Single Girl Child',hi:'एकल बालिका',r:40},{id:'sports',en:'Sports or ECA',hi:'खेल या ECA',r:95},{id:'orphan',en:'Orphan',hi:'अनाथ',r:40}];
@@ -1461,7 +1543,7 @@ function setLang(l){lang=l;document.body.classList.toggle('hi',l==='hi');
  document.getElementById('bEn').classList.toggle('on',l==='en');document.getElementById('bHi').classList.toggle('on',l==='hi');
  applyLang();
  document.getElementById('thTxt').textContent=theme==='light'?L('Dark','डार्क'):L('Light','लाइट');
- renderFaqs();renderBlog();renderCmp();renderNotif();renderQ();renderUnis();renderKyc();if(last)renderRes();
+ renderFaqs();renderBlog();renderCmp();renderNotif();renderQ();renderUnis();renderKyc();if(document.getElementById('iTopics'))renderTopics();if(last)renderRes();
  try{localStorage.setItem('cp_lang',l)}catch{}}
 function go(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
@@ -1948,9 +2030,243 @@ function renderKyc(){
  }
 }
 
+
+/* ===== SUBSCRIBE: validation + ownership verification =====
+   Honest design note. A browser cannot send email or SMS. Any claim of
+   "automated OTP with no service" is false. So there are two modes:
+
+   A. SEND-TO-VERIFY (default, zero cost, zero keys)
+      We generate a code and hand you a pre-filled email or WhatsApp message
+      addressed to the site owner. You send it from your own account.
+      Receiving it proves you control that inbox or number, because only the
+      owner of an address can send from it. Stronger proof than typing back a
+      code we showed you on screen, which proves nothing.
+
+   B. AUTOMATED OTP (optional, needs one free API key)
+      If /api/otp is deployed, we post the address there, the function emails
+      a code, and you type it in. This is a true OTP. The included function
+      runs on a free email-provider tier. Nothing here uses AI tokens.
+
+   The UI never says "verified" for something it has not actually verified. */
+const SUB_OWNER_EMAIL='subscribe@cuetpedia.in';   // change to your address
+const SUB_OWNER_WA=CONFIG.WA;                      // your WhatsApp number
+const SUB_KEY='cp_subs_v1';
+const DISPOSABLE=['mailinator.com','10minutemail.com','guerrillamail.com','tempmail.com','temp-mail.org','throwawaymail.com','yopmail.com','trashmail.com','sharklasers.com','getnada.com','dispostable.com','maildrop.cc','fakeinbox.com','mintemail.com','mohmal.com','emailondeck.com','tempr.email','discard.email','spamgourmet.com','mytemp.email','burnermail.io','tempmailo.com','email-temp.com','1secmail.com'];
+const TOPICS=[{id:'dates',en:'Dates and notifications',hi:'तिथियाँ और सूचनाएँ'},{id:'cutoff',en:'Cutoffs and results',hi:'कटऑफ़ और परिणाम'},{id:'du',en:'DU admission',hi:'DU प्रवेश'},{id:'bhu',en:'BHU admission',hi:'BHU प्रवेश'},{id:'prep',en:'Preparation tips',hi:'तैयारी टिप्स'}];
+let subStep=1,subCode='',subPhoneCode='',subTopics=new Set(['dates']),subApi=null,subSent={email:false,phone:false},subVerified={email:false,phone:false};
+
+function openSub(){subStep=1;subSent={email:false,phone:false};subVerified={email:false,phone:false};
+ document.getElementById('subOv').classList.add('on');renderTopics();paintSub();
+ setTimeout(()=>document.getElementById('iName').focus(),120)}
+function closeSub(){document.getElementById('subOv').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSub()});
+
+function renderTopics(){document.getElementById('iTopics').innerHTML=TOPICS.map(t=>
+ `<label class="chk ${subTopics.has(t.id)?'on':''}" onclick="tgTopic('${t.id}')"><input type="checkbox" ${subTopics.has(t.id)?'checked':''} onclick="event.stopPropagation()" readonly>${lang==='hi'?t.hi:t.en}</label>`).join('')}
+function tgTopic(id){subTopics.has(id)?subTopics.delete(id):subTopics.add(id);renderTopics()}
+
+/* ---- validation ---- */
+function setFld(id,ok,msg){const f=document.getElementById(id);
+ f.classList.toggle('bad',ok===false);f.classList.toggle('good',ok===true);
+ if(msg!=null)f.querySelector('.err').textContent=msg;return ok}
+function vName(){const v=document.getElementById('iName').value.trim();
+ if(!v)return setFld('fN',null,'');
+ if(v.length<2)return setFld('fN',false,L('Please enter at least 2 characters.','कम-से-कम 2 अक्षर डालें।'));
+ if(!/^[\p{L}\p{M}\s.'-]+$/u.test(v))return setFld('fN',false,L('Letters, spaces, apostrophes and hyphens only.','केवल अक्षर, स्पेस, apostrophe और hyphen।'));
+ return setFld('fN',true,'')}
+function vEmail(){const v=document.getElementById('iEmail').value.trim().toLowerCase();
+ if(!v)return setFld('fE',null,'');
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v))return setFld('fE',false,L('That does not look like a valid email address.','यह वैध ईमेल पता नहीं लगता।'));
+ const dom=v.split('@')[1];
+ if(DISPOSABLE.includes(dom))return setFld('fE',false,L('Disposable email addresses are not accepted. Please use a real inbox you check.','डिस्पोज़ेबल ईमेल स्वीकार्य नहीं। कृपया अपना वास्तविक इनबॉक्स उपयोग करें।'));
+ if(dom.split('.').some(p=>!p))return setFld('fE',false,L('Check the domain part of the address.','पते के डोमेन भाग की जाँच करें।'));
+ return setFld('fE',true,'')}
+function vPhone(){let v=document.getElementById('iPhone').value.replace(/[^\d]/g,'');
+ if(v.startsWith('91')&&v.length>10)v=v.slice(2);
+ if(v.startsWith('0'))v=v.slice(1);
+ if(!v)return setFld('fP',null,'');
+ if(v.length!==10)return setFld('fP',false,L('An Indian mobile number is exactly 10 digits.','भारतीय मोबाइल नंबर ठीक 10 अंकों का होता है।'));
+ if(!/^[6-9]/.test(v))return setFld('fP',false,L('Indian mobile numbers start with 6, 7, 8 or 9.','भारतीय मोबाइल नंबर 6, 7, 8 या 9 से शुरू होते हैं।'));
+ if(/^(\d)\1{9}$/.test(v))return setFld('fP',false,L('That is not a real number.','यह वास्तविक नंबर नहीं है।'));
+ return setFld('fP',true,'')}
+
+/* ---- is an automated-OTP endpoint deployed? ---- */
+async function probeApi(){
+ if(subApi!==null)return subApi;
+ try{const r=await fetch('/api/otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({probe:true})});
+  subApi=r.ok||r.status===400;}catch{subApi=false}
+ return subApi}
+
+const code6=()=>String(Math.floor(100000+Math.random()*900000));
+
+/* ---- step machine ---- */
+function paintSub(){
+ [1,2,3].forEach(n=>{document.getElementById('sub'+n).style.display=subStep===n?'':'none';
+  const d=document.getElementById('sd'+n);d.className='sdot'+(subStep===n?' on':subStep>n?' done':'')});
+ const b=document.getElementById('subBtns');
+ if(subStep===1){
+  b.innerHTML=`<button class="btn" onclick="closeSub()">${L('Cancel','रद्द करें')}</button>
+   <button class="btn btn-r" style="margin-left:auto" onclick="subNext()">${L('Continue','आगे बढ़ें')} &rarr;</button>`;
+ } else if(subStep===2){
+  b.innerHTML=`<button class="btn" onclick="subStep=1;paintSub()">&larr; ${L('Back','पीछे')}</button>
+   <button class="btn btn-b" style="margin-left:auto" onclick="subFinish()">${L('Finish','पूरा करें')} &rarr;</button>`;
+ } else {
+  b.innerHTML=`<button class="btn btn-r" style="margin-left:auto" onclick="closeSub()">${L('Done','ठीक है')}</button>`;
+ }
+}
+async function subNext(){
+ const okN=vName(),okE=vEmail(),phv=document.getElementById('iPhone').value.trim(),okP=phv?vPhone():null;
+ if(!okN||!okE||okP===false){
+  if(!okN&&!document.getElementById('iName').value.trim())setFld('fN',false,L('Name is required.','नाम आवश्यक है।'));
+  if(!okE&&!document.getElementById('iEmail').value.trim())setFld('fE',false,L('Email is required.','ईमेल आवश्यक है।'));
+  return;
+ }
+ if(!subTopics.size){alert(L('Pick at least one update topic.','कम-से-कम एक अपडेट विषय चुनें।'));return}
+ subCode=code6();subPhoneCode=code6();
+ subStep=2;paintSub();
+ await renderVerify();
+}
+async function renderVerify(){
+ const nm=document.getElementById('iName').value.trim();
+ const em=document.getElementById('iEmail').value.trim().toLowerCase();
+ let ph=document.getElementById('iPhone').value.replace(/[^\d]/g,'');
+ if(ph.startsWith('91')&&ph.length>10)ph=ph.slice(2); if(ph.startsWith('0'))ph=ph.slice(1);
+ const box=document.getElementById('otpMode');
+ box.innerHTML=`<p class="muted">${L('Checking for an OTP service…','OTP सेवा की जाँच…')}</p>`;
+ const api=await probeApi();
+
+ if(api){
+  box.innerHTML=`<div class="vstat wait"><i class="ic ic-b">&#9993;</i>${L('Sending a 6-digit code to','6-अंकीय कोड भेज रहे हैं')} <b>${em}</b></div>
+   <div class="otpbox">${[0,1,2,3,4,5].map(i=>`<input id="o${i}" maxlength="1" inputmode="numeric" oninput="otpHop(${i})">`).join('')}</div>
+   <div class="vrow" style="justify-content:center"><button class="btn btn-sm" onclick="sendOtp()"><i class="ic ic-b">&#8635;</i>${L('Resend code','कोड फिर भेजें')}</button>
+   <button class="btn btn-sm btn-b" onclick="checkOtp()">${L('Verify','सत्यापित करें')}</button></div>
+   <div id="otpMsg"></div>`;
+  sendOtp();
+  return;
+ }
+
+ // zero-cost send-to-verify
+ const subj=encodeURIComponent('CUETPedia subscribe '+subCode);
+ const body=encodeURIComponent(`Please add me to CUETPedia updates.\n\nName: ${nm}\nEmail: ${em}\n${ph?'Mobile: +91 '+ph+'\n':''}Topics: ${[...subTopics].join(', ')}\nVerification code: ${subCode}\n\n(Sent from my own address, which confirms I control this inbox.)`);
+ const waMsg=encodeURIComponent(`CUETPedia subscribe\nName: ${nm}\nEmail: ${em}\nMobile: +91 ${ph}\nVerification code: ${subPhoneCode}`);
+ box.innerHTML=`
+ <div class="alert alert-b" style="margin-top:0"><i class="ai">&#8505;</i><div>${L('No OTP service is connected, so we verify a different way that costs nothing and is actually <b>stronger</b> than a typed-back code: you send us a one-line message from your own account. Only the owner of an address can send from it, so receiving it proves the address is yours.','कोई OTP सेवा जुड़ी नहीं है, इसलिए हम एक अलग तरीक़े से सत्यापित करते हैं जो मुफ़्त है और टाइप किए कोड से <b>मज़बूत</b> है: आप अपने ही खाते से एक-पंक्ति संदेश भेजते हैं। किसी पते से केवल उसका स्वामी भेज सकता है।')}</div></div>
+
+ <h4><i class="ic ic-b">&#9993;</i>${L('Step A — confirm your email','चरण A — अपना ईमेल पुष्ट करें')}</h4>
+ <div class="codebig">${subCode}</div>
+ <p class="muted">${L('This code is already filled into the message. Just press send in your mail app.','यह कोड संदेश में पहले से भरा है। अपने मेल ऐप में बस भेजें दबाएँ।')}</p>
+ <div class="vrow"><a class="btn btn-r" href="mailto:${SUB_OWNER_EMAIL}?subject=${subj}&body=${body}" onclick="subSent.email=true;setTimeout(renderVerify,900)"><i class="ic">&#9993;</i>${L('Open mail app and send','मेल ऐप खोलकर भेजें')}</a>
+ <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${SUB_OWNER_EMAIL}');alert('${L('Address copied','पता कॉपी हुआ')}')"><i class="ic ic-b">&#128203;</i>${L('Copy address','पता कॉपी करें')}</button></div>
+ <div class="vstat ${subSent.email?'ok':'no'}" style="margin-top:9px"><i class="ic">${subSent.email?'&#10003;':'&#9675;'}</i>${subSent.email?L('Mail app opened. Confirmed once we receive it.','मेल ऐप खुला। प्राप्त होने पर पुष्ट।'):L('Not sent yet','अभी भेजा नहीं')}</div>
+
+ ${ph?`<h4 style="margin-top:14px"><i class="ic ic-b">&#128241;</i>${L('Step B — confirm your mobile (optional)','चरण B — अपना मोबाइल पुष्ट करें (वैकल्पिक)')}</h4>
+ <div class="codebig">${subPhoneCode}</div>
+ <div class="vrow"><a class="btn btn-b" href="https://wa.me/${SUB_OWNER_WA}?text=${waMsg}" target="_blank" onclick="subSent.phone=true;setTimeout(renderVerify,900)"><i class="ic">&#128172;</i>${L('Send on WhatsApp','WhatsApp पर भेजें')}</a></div>
+ <div class="vstat ${subSent.phone?'ok':'no'}" style="margin-top:9px"><i class="ic">${subSent.phone?'&#10003;':'&#9675;'}</i>${subSent.phone?L('WhatsApp opened. Confirmed once we receive it.','WhatsApp खुला। प्राप्त होने पर पुष्ट।'):L('Optional, not sent','वैकल्पिक, भेजा नहीं')}</div>
+ <p class="hint">${L('This uses a normal WhatsApp message from your phone. No SMS gateway, no paid service.','यह आपके फ़ोन से सामान्य WhatsApp संदेश है। कोई SMS गेटवे या सशुल्क सेवा नहीं।')}</p>`:''}
+
+ <div class="alert alert-w" style="margin-bottom:0"><i class="ai">&#9888;</i><div>${L('To be straight with you: until that message arrives at our end, your email shows as <b>pending</b>, not verified. A browser cannot send email or SMS on its own, so any site claiming instant automated OTP with no service behind it is not telling you the truth. If you want true one-click OTP, the deployment package includes a serverless function that does it on a free email tier.','सीधी बात: जब तक वह संदेश हमारे पास नहीं पहुँचता, आपका ईमेल <b>लंबित</b> दिखेगा, सत्यापित नहीं। ब्राउज़र स्वयं ईमेल या SMS नहीं भेज सकता, इसलिए बिना किसी सेवा के तत्काल स्वचालित OTP का दावा करने वाली कोई भी साइट सच नहीं बता रही।')}</div></div>`;
+}
+function otpHop(i){const el=document.getElementById('o'+i);el.value=el.value.replace(/\D/g,'');
+ if(el.value&&i<5)document.getElementById('o'+(i+1)).focus();
+ if(i===5&&el.value)checkOtp()}
+async function sendOtp(){
+ const em=document.getElementById('iEmail').value.trim().toLowerCase();
+ const m=document.getElementById('otpMsg');if(m)m.innerHTML=`<p class="muted">${L('Sending…','भेज रहे हैं…')}</p>`;
+ try{const r=await fetch('/api/otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send',email:em})});
+  const d=await r.json();
+  if(m)m.innerHTML=r.ok?`<div class="vstat wait"><i class="ic">&#9993;</i>${L('Code sent. Check your inbox and spam folder.','कोड भेजा गया। इनबॉक्स और स्पैम जाँचें।')}</div>`
+   :`<div class="vstat no"><i class="ic">&#9888;</i>${d.error||L('Could not send the code.','कोड नहीं भेज सके।')}</div>`;
+ }catch{if(m)m.innerHTML=`<div class="vstat no"><i class="ic">&#9888;</i>${L('Service unreachable.','सेवा अनुपलब्ध।')}</div>`}
+}
+async function checkOtp(){
+ const em=document.getElementById('iEmail').value.trim().toLowerCase();
+ const code=[0,1,2,3,4,5].map(i=>document.getElementById('o'+i).value).join('');
+ const m=document.getElementById('otpMsg');
+ if(code.length<6){m.innerHTML=`<div class="vstat no"><i class="ic">&#9888;</i>${L('Enter all six digits.','सभी छह अंक डालें।')}</div>`;return}
+ try{const r=await fetch('/api/otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',email:em,code})});
+  const d=await r.json();
+  if(r.ok&&d.verified){subVerified.email=true;
+   m.innerHTML=`<div class="vstat ok"><i class="ic">&#10003;</i>${L('Email verified.','ईमेल सत्यापित।')}</div>`}
+  else m.innerHTML=`<div class="vstat no"><i class="ic">&#9888;</i>${d.error||L('That code did not match. Try again or resend.','कोड मेल नहीं खाया। फिर कोशिश करें।')}</div>`;
+ }catch{m.innerHTML=`<div class="vstat no"><i class="ic">&#9888;</i>${L('Service unreachable.','सेवा अनुपलब्ध।')}</div>`}
+}
+function subFinish(){
+ const nm=document.getElementById('iName').value.trim();
+ const em=document.getElementById('iEmail').value.trim().toLowerCase();
+ let ph=document.getElementById('iPhone').value.replace(/[^\d]/g,'');
+ if(ph.startsWith('91')&&ph.length>10)ph=ph.slice(2); if(ph.startsWith('0'))ph=ph.slice(1);
+ const now=new Date();
+ const rec={name:nm,email:em,phone:ph||'',topics:[...subTopics],
+  emailState:subVerified.email?'verified':subSent.email?'pending':'unconfirmed',
+  phoneState:subVerified.phone?'verified':subSent.phone?'pending':ph?'unconfirmed':'not given',
+  lang:lang,source:'cuetpedia.web',
+  dateIST:now.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}),
+  timeIST:now.toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),
+  at:now.toISOString()};
+ try{const all=JSON.parse(localStorage.getItem(SUB_KEY)||'[]');all.push(rec);localStorage.setItem(SUB_KEY,JSON.stringify(all))}catch{}
+ const badge=s=>s==='verified'?`<span class="tg v">${L('Verified','सत्यापित')}</span>`
+  :s==='pending'?`<span class="tg e">${L('Pending — waiting for your message','लंबित — आपके संदेश की प्रतीक्षा')}</span>`
+  :s==='not given'?`<span class="tg">${L('Not given','नहीं दिया')}</span>`
+  :`<span class="tg w">${L('Not confirmed','पुष्ट नहीं')}</span>`;
+ subStep=3;paintSub();
+ document.getElementById('sub3').innerHTML=`
+ <div class="alert alert-o" style="margin-top:0"><i class="ai">&#10003;</i><div><b>${L('You are on the list','आप सूची में हैं')}, ${nm.split(' ')[0]}.</b> ${L('We will notify you when NTA releases anything on your selected topics.','आपके चुने विषयों पर NTA कुछ जारी करे तो हम सूचित करेंगे।')}</div></div>
+ <div class="tw"><table class="tight"><tbody>
+  <tr><td style="color:var(--blue);font-weight:700;width:32%">${L('Name','नाम')}</td><td><b>${nm}</b></td></tr>
+  <tr><td style="color:var(--blue);font-weight:700">${L('Email','ईमेल')}</td><td>${em}<br>${badge(rec.emailState)}</td></tr>
+  <tr><td style="color:var(--blue);font-weight:700">${L('Mobile','मोबाइल')}</td><td>${ph?'+91 '+ph:'—'}<br>${badge(rec.phoneState)}</td></tr>
+  <tr><td style="color:var(--blue);font-weight:700">${L('Topics','विषय')}</td><td>${[...subTopics].map(t=>{const x=TOPICS.find(y=>y.id===t);return `<span class="tg b">${x?(lang==='hi'?x.hi:x.en):t}</span>`}).join('')}</td></tr>
+  <tr><td style="color:var(--blue);font-weight:700">${L('Recorded at','दर्ज समय')}</td><td>${rec.dateIST} &middot; ${rec.timeIST} IST</td></tr>
+  <tr><td style="color:var(--blue);font-weight:700">${L('Saved to sheet','शीट में सेव')}</td><td id="shStat"><span class="tg">${L('sending…','भेज रहे हैं…')}</span></td></tr>
+ </tbody></table></div>
+ ${rec.emailState!=='verified'?`<div class="alert alert-w"><i class="ai">&#9888;</i><div>${L('Your email is not fully verified yet. If you did not send the confirmation message, go back one step and send it — otherwise we have no way to prove the address is yours, and we will not add an unconfirmed address to a mailing list.','आपका ईमेल पूरी तरह सत्यापित नहीं है। यदि आपने पुष्टि संदेश नहीं भेजा, तो एक चरण पीछे जाकर भेजें।')}</div></div>`:''}`;
+ pushSheet(rec);
+}
+
+/* Append the entry to the Google Sheet via an Apps Script web app.
+   Free, no API key. Apps Script does not send CORS headers, so we post
+   text/plain (a CORS-safelisted content type, which avoids a preflight)
+   and treat an opaque response as success. Anything that fails is queued
+   in localStorage and retried on the next page load, so nothing is lost. */
+const SUB_QUEUE='cp_subq_v1';
+function queueAdd(rec){try{const q=JSON.parse(localStorage.getItem(SUB_QUEUE)||'[]');q.push(rec);localStorage.setItem(SUB_QUEUE,JSON.stringify(q))}catch{}}
+function queueDrop(at){try{const q=JSON.parse(localStorage.getItem(SUB_QUEUE)||'[]').filter(r=>r.at!==at);localStorage.setItem(SUB_QUEUE,JSON.stringify(q))}catch{}}
+async function postSheet(rec){
+ if(!CONFIG.SHEET_URL)throw new Error('no-endpoint');
+ const r=await fetch(CONFIG.SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec),redirect:'follow'});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ return true;
+}
+async function pushSheet(rec){
+ const el=document.getElementById('shStat');
+ const set=h=>{if(el)el.innerHTML=h};
+ if(!CONFIG.SHEET_URL){
+  queueAdd(rec);
+  set(`<span class="tg w">${L('Sheet not connected','शीट जुड़ी नहीं')}</span> <span class="muted">${L('saved in this browser and queued','ब्राउज़र में सेव और क़तार में')}</span>`);
+  return;
+ }
+ try{await postSheet(rec);set(`<span class="tg v">${L('Added to the sheet','शीट में जोड़ा गया')}</span>`)}
+ catch(e){queueAdd(rec);set(`<span class="tg w">${L('Could not reach the sheet — queued for retry','शीट तक नहीं पहुँच सके — पुनः प्रयास के लिए क़तार में')}</span>`)}
+}
+async function flushQueue(){
+ if(!CONFIG.SHEET_URL)return;
+ let q=[];try{q=JSON.parse(localStorage.getItem(SUB_QUEUE)||'[]')}catch{}
+ for(const rec of q){try{await postSheet(rec);queueDrop(rec.at)}catch{break}}
+}
+/* owner-side: export collected entries from this browser */
+function exportSubs(){
+ let all=[];try{all=JSON.parse(localStorage.getItem(SUB_KEY)||'[]')}catch{}
+ if(!all.length){alert(L('No subscriptions stored in this browser.','इस ब्राउज़र में कोई सब्सक्रिप्शन नहीं।'));return}
+ const rows=[['Name','Email','Email state','Phone','Phone state','Topics','When'],
+  ...all.map(r=>[r.name,r.email,r.emailState,r.phone,r.phoneState,(r.topics||[]).join(' '),r.at])];
+ const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+ navigator.clipboard.writeText(csv).then(()=>alert(L(`${all.length} entries copied as CSV. Paste into a spreadsheet.`,`${all.length} प्रविष्टियाँ CSV के रूप में कॉपी हुईं।`)),()=>{});
+}
+
 /* ===== INIT ===== */
 try{if(localStorage.getItem('cp_th')==='dark')tgTheme();if(localStorage.getItem('cp_lang')==='hi')setLang('hi')}catch{}
-renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();applyLang();startSync();
+renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();applyLang();startSync();flushQueue();
 const hs=location.hash.slice(1);if(hs&&document.getElementById(hs))go(hs);
 </script>
 </body>
