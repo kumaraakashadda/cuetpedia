@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M32 15 L53 24 L32 33 L11 24 Z' fill='%230b57d0'/%3E%3Cpath d='M19 28 v9 c0 5 6 8 13 8 s13-3 13-8 V28' fill='none' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='50' cy='31' r='4' fill='%23c62828'/%3E%3C/svg%3E">
+<title>CUET Assistant: Ask Any CUET Question in Hindi or English</title>
+<meta name="description" content="Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://cuetpedia.vercel.app/cuet-assistant">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CUETPedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="CUET Assistant: Ask Any CUET Question in Hindi or English">
+<meta property="og:description" content="Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.">
+<meta property="og:url" content="https://cuetpedia.vercel.app/cuet-assistant">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CUET Assistant: Ask Any CUET Question in Hindi or English">
+<meta name="twitter:description" content="Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CUETPedia","item":"https://cuetpedia.vercel.app/"},{"@type":"ListItem","position":2,"name":"CUET Assistant","item":"https://cuetpedia.vercel.app/cuet-assistant"}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <a href="#home" class="brand" onclick="go('home');return false">
+    <span class="brand-ico">&#127891;</span>
+    <span><span class="logo">CUET<em>Pedia</em></span><br><span class="logo-sub" data-en="Course Predictor &middot; Verified Cutoffs &middot; CUET Guide" data-hi="कोर्स प्रीडिक्टर &middot; सत्यापित कटऑफ़ &middot; CUET गाइड">Course Predictor &middot; Verified Cutoffs &middot; CUET Guide</span></span>
+  </a>
+  <div class="hdr-actions">
+    <button class="btn" id="thBtn" onclick="tgTheme()"><i class="ic ic-b">&#9728;</i><span id="thTxt" data-en="Dark" data-hi="डार्क">Dark</span></button>
+    <div class="seg"><button id="bEn" class="on" onclick="setLang('en')">EN</button><button id="bHi" onclick="setLang('hi')">हिंदी</button></div>
+    <button class="btn" onclick="openSub()"><i class="ic ic-r">&#9993;</i><span data-en="Subscribe" data-hi="सब्सक्राइब">Subscribe</span></button>
+    <div class="rel"><button class="btn" onclick="tgShare(event)"><i class="ic ic-b">&#128279;</i><span data-en="Share" data-hi="शेयर">Share</span></button>
+      <div class="pop" id="shPop">
+        <button onclick="shNat()"><i class="ic ic-b">&#128241;</i>Share&hellip;</button>
+        <button onclick="shCopy()"><i class="ic ic-b">&#128203;</i>Copy link</button>
+        <button onclick="shWA()"><i class="ic ic-b">&#9993;</i>WhatsApp</button>
+        <button onclick="shTG()"><i class="ic ic-b">&#9992;</i>Telegram</button>
+        <button onclick="shTW()"><i class="ic ic-b">&#120143;</i>Twitter / X</button>
+      </div></div>
+    <button class="btn btn-r" onclick="go('predictor')"><i class="ic">&#127919;</i><span data-en="Predict" data-hi="प्रीडिक्ट">Predict</span></button>
+  </div>
+</div></header>
+<nav class="nav"><div class="nav-in">
+  <a class="tab" data-tab="home" href="/"><i class="ic">&#127968;</i><span data-en="Home" data-hi="होम">Home</span></a>
+  <a class="tab hot" data-tab="predictor" href="/cuet-course-predictor"><i class="ic">&#127919;</i><span data-en="Course Predictor" data-hi="कोर्स प्रीडिक्टर">Course Predictor</span></a>
+  <a class="tab" data-tab="cuet2027" href="/cuet-2027"><i class="ic">&#128226;</i><span data-en="CUET 2027" data-hi="CUET 2027">CUET 2027</span></a>
+  <a class="tab" data-tab="cuet2026" href="/cuet-2026-data"><i class="ic">&#128202;</i><span data-en="CUET 2026 Data" data-hi="CUET 2026 डेटा">CUET 2026 Data</span></a>
+  <a class="tab" data-tab="pattern" href="/cuet-exam-pattern-syllabus"><i class="ic">&#128221;</i><span data-en="Pattern &amp; Syllabus" data-hi="पैटर्न व पाठ्यक्रम">Pattern &amp; Syllabus</span></a>
+  <a class="tab" data-tab="du" href="/du-csas-cutoffs"><i class="ic">&#127963;</i><span data-en="Delhi University" data-hi="दिल्ली विश्वविद्यालय">Delhi University</span></a>
+  <a class="tab" data-tab="bhu" href="/bhu-cuet-admission"><i class="ic">&#127963;</i><span data-en="BHU Varanasi" data-hi="BHU वाराणसी">BHU Varanasi</span></a>
+  <a class="tab" data-tab="universities" href="/cuet-participating-universities"><i class="ic">&#127979;</i><span data-en="Universities" data-hi="विश्वविद्यालय">Universities</span></a>
+  <a class="tab" data-tab="compare" href="/compare-cuet-colleges"><i class="ic">&#9878;</i><span data-en="Compare" data-hi="तुलना">Compare</span></a>
+  <a class="tab" data-tab="chatbot" href="/cuet-assistant" aria-current="page"><i class="ic">&#128172;</i><span data-en="AI Assistant" data-hi="AI असिस्टेंट">AI Assistant</span></a>
+  <a class="tab" data-tab="faqs" href="/cuet-faqs"><i class="ic">&#10067;</i><span data-en="FAQs" data-hi="सामान्य प्रश्न">FAQs</span></a>
+  <a class="tab" data-tab="blog" href="/cuet-guides"><i class="ic">&#128240;</i><span data-en="Guides" data-hi="गाइड">Guides</span></a>
+  <a class="tab" data-tab="news" href="/cuet-news"><i class="ic">&#128276;</i><span data-en="Live Updates" data-hi="लाइव अपडेट">Live Updates</span></a>
+  <a class="tab hot" data-tab="kyc" href="/know-your-college"><i class="ic">&#127979;</i><span data-en="Know Your College" data-hi="अपना कॉलेज जानें">Know Your College</span></a>
+</div></nav>
+<main>
+<section id="chatbot" class="panel on">
+<h1><i class="ic ic-b">💬</i><span data-en="AI Assistant" data-hi="AI असिस्टेंट">AI Assistant</span> <span class="tg b" id="aiMode">Knowledge Base</span></h1>
+<p class="muted" data-en="Ask in English or Hindi. The assistant answers from a verified knowledge base first. If it has no verified answer it falls back to Gemini when deployed, and otherwise points you to official sources rather than guessing." data-hi="अंग्रेज़ी या हिंदी में पूछें। असिस्टेंट पहले सत्यापित नॉलेज बेस से उत्तर देता है। यदि सत्यापित उत्तर न हो, तैनात होने पर Gemini पर जाता है, अन्यथा अनुमान लगाने के बजाय आधिकारिक स्रोत बताता है।">Ask in English or Hindi. The assistant answers from a verified knowledge base first. If it has no verified answer it falls back to Gemini when deployed, and otherwise points you to official sources rather than guessing.</p>
+<div class="cw">
+<aside class="cside">
+<h4 data-en="Try asking" data-hi="पूछकर देखें">Try asking</h4>
+<div class="sug">
+<button class="sugc" onclick="ask('When will CUET 2027 registration start?')">CUET 2027 start date</button>
+<button class="sugc" onclick="ask('CUET exam pattern and marking scheme')">Pattern and marking</button>
+<button class="sugc" onclick="ask('What was the highest DU cutoff in 2026?')">Highest DU cutoff 2026</button>
+<button class="sugc" onclick="ask('Hindu College BA Economics cutoff all categories')">Hindu BA Eco, all categories</button>
+<button class="sugc" onclick="ask('How does BHU PSMS work?')">How BHU PSMS works</button>
+<button class="sugc" onclick="ask('CUET application fees for all categories')">Fees by category</button>
+<button class="sugc" onclick="ask('Reservation at DU')">DU reservation</button>
+<button class="sugc" onclick="ask('CUET 2026 registration and exam dates')">CUET 2026 actual dates</button>
+<button class="sugc" onclick="ask('What is CUET normalisation?')">Normalisation</button>
+<button class="sugc" onclick="ask('CUET eligibility and age limit')">Eligibility and age</button>
+</div>
+<h4 data-en="Ask in Hindi" data-hi="हिंदी में पूछें">Ask in Hindi</h4>
+<div class="sug">
+<button class="sugc" onclick="ask('CUET 2027 कब शुरू होगा?')">CUET 2027 कब शुरू होगा?</button>
+<button class="sugc" onclick="ask('CUET का शुल्क क्या है?')">शुल्क क्या है?</button>
+<button class="sugc" onclick="ask('DU का सबसे ऊँचा कटऑफ़ क्या था?')">DU का उच्चतम कटऑफ़?</button>
+<button class="sugc" onclick="ask('BHU का PSMS क्या है?')">BHU का PSMS?</button>
+<button class="sugc" onclick="ask('आरक्षण कितना है?')">आरक्षण कितना है?</button>
+</div>
+</aside>
+<div class="cmain">
+<div class="chdr"><i class="ic">🤖</i><span data-en="CUETPedia Assistant" data-hi="CUETPedia असिस्टेंट">CUETPedia Assistant</span></div>
+<div class="cbody" id="cBody">
+<div class="msg msg-b"><h4 data-en="Hello. I answer from verified data." data-hi="नमस्ते। मैं सत्यापित डेटा से उत्तर देता हूँ।">Hello. I answer from verified data.</h4><span data-en="Ask about CUET 2027, the confirmed CUET 2026 calendar and statistics, DU CSAS cutoffs, BHU PSMS, pattern, fees, reservation or eligibility — in English or Hindi.&lt;br&gt;&lt;br&gt;If I do not have a verified answer, I will say so and point you to the official source rather than guess. For a course recommendation, use the &lt;b&gt;Course Predictor&lt;/b&gt; tab." data-hi="CUET 2027, पुष्ट CUET 2026 कैलेंडर और आँकड़े, DU CSAS कटऑफ़, BHU PSMS, पैटर्न, शुल्क, आरक्षण या पात्रता के बारे में पूछें — अंग्रेज़ी या हिंदी में।&lt;br&gt;&lt;br&gt;यदि मेरे पास सत्यापित उत्तर नहीं है, तो मैं यह बताऊँगा और अनुमान लगाने के बजाय आधिकारिक स्रोत बताऊँगा। कोर्स सुझाव के लिए &lt;b&gt;कोर्स प्रीडिक्टर&lt;/b&gt; टैब उपयोग करें।">Ask about CUET 2027, the confirmed CUET 2026 calendar and statistics, DU CSAS cutoffs, BHU PSMS, pattern, fees, reservation or eligibility — in English or Hindi.<br><br>If I do not have a verified answer, I will say so and point you to the official source rather than guess. For a course recommendation, use the <b>Course Predictor</b> tab.</span></div>
+</div>
+<div class="cin"><input id="cIn" placeholder="Type in English or Hindi…" onkeydown="if(event.key==='Enter')send()"><button onclick="send()"><i class="ic">✉</i><span data-en="Send" data-hi="भेजें">Send</span></button></div>
+</div>
+</div>
+</section>
+<div class="footer">
+<p><b>CUETPedia</b> · <span data-en="Course Predictor and Complete CUET Guide" data-hi="कोर्स प्रीडिक्टर और संपूर्ण CUET गाइड">Course Predictor and Complete CUET Guide</span></p>
+<p data-en="Figures labelled Verified are confirmed against NTA, DU CSAS and official notices. Figures labelled Estimated are not official. No placement or salary data appears on this site because most participating colleges do not publish audited figures. Not affiliated with NTA or any university." data-hi="सत्यापित लेबल वाले आँकड़े NTA, DU CSAS और आधिकारिक सूचनाओं से पुष्ट हैं। अनुमानित लेबल वाले आँकड़े आधिकारिक नहीं हैं। इस साइट पर प्लेसमेंट या वेतन डेटा नहीं है क्योंकि अधिकांश भागीदार कॉलेज ऑडिटेड आँकड़े प्रकाशित नहीं करते। NTA या किसी विश्वविद्यालय से संबद्ध नहीं।">Figures labelled Verified are confirmed against NTA, DU CSAS and official notices. Figures labelled Estimated are not official. No placement or salary data appears on this site because most participating colleges do not publish audited figures. Not affiliated with NTA or any university.</p>
+<p><a href="https://nta.gov.in/exams/cuet" target="_blank" data-en="Official NTA CUET page" data-hi="आधिकारिक NTA CUET पृष्ठ">Official NTA CUET page</a> · <a href="#sources" onclick="go('sources');return false" data-en="Full source audit" data-hi="पूर्ण स्रोत ऑडिट">Full source audit</a></p>
+</div>
+</main>
+<script src="/assets/app.js" charset="utf-8" defer></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""
+Build real pages out of the single-file app.
+
+src/app.html stays the one place you edit. This splits it into one
+HTML document per section, each with its own URL, title, description,
+canonical and structured data, sharing one cached CSS and JS bundle.
+
+Why separate documents rather than a rewrite rule: serving the same
+document at fifteen addresses is duplicate content. Fifteen documents
+that each contain only their own section are fifteen pages that can
+each rank for their own query.
+
+    python3 build.py        # writes public/
+"""
+import re, json, os, shutil, sys
+
+SRC  = 'src/app.html'
+OUT  = 'public'
+BASE = 'https://cuetpedia.vercel.app'
+
+# slug, nav label (en/hi come from the source), title, description
+PAGES = [
+ ('home', '', 'CUETPedia: CUET 2027 Course Predictor, DU Cutoffs and Full Guide',
+  'Find the best CUET course for your score. Verified DU CSAS 2026 cutoffs, 142 courses across 52 colleges, CUET 2027 dates and a bilingual assistant.'),
+ ('predictor', 'cuet-course-predictor', 'CUET Course Predictor 2027: Best Course and College for Your Score',
+  'Enter your subjects, score, category and quota to see which of 142 CUET courses across 52 colleges you can realistically get, with probability and fees.'),
+ ('cuet2027', 'cuet-2027', 'CUET 2027: Exam Date, Registration, Notification and Latest Updates',
+  'Everything confirmed so far about CUET UG 2027 from NTA: registration window, exam dates, result timeline and what has changed from 2026.'),
+ ('cuet2026', 'cuet-2026-data', 'CUET 2026 Data: Registrations, Result Statistics and Cutoff Trends',
+  'What actually happened in CUET UG 2026. Registration figures, result statistics and the cutoff movement that tells you what to expect in 2027.'),
+ ('pattern', 'cuet-exam-pattern-syllabus', 'CUET Exam Pattern and Syllabus 2027: Sections, Marks, Marking Scheme',
+  'CUET UG exam pattern and syllabus: section structure, question count, duration, marking scheme and normalisation, with what changed this cycle.'),
+ ('du', 'du-csas-cutoffs', 'DU CSAS Cutoffs 2026: Verified College and Course Wise CUET Marks',
+  'Verified Delhi University CSAS 2026 closing scores by college and course, with category gaps and how far the cutoff moved between rounds.'),
+ ('bhu', 'bhu-cuet-admission', 'BHU CUET Admission: PSMS Process, Courses and Cutoffs',
+  'How admission to Banaras Hindu University works through CUET: the PSMS process, available courses, category rules and what the cutoffs looked like.'),
+ ('universities', 'cuet-participating-universities', 'CUET Participating Universities: Full List with Courses and Seats',
+  'Which universities accept CUET UG scores, what they offer, and how their admission processes differ. Central, state, deemed and private.'),
+ ('compare', 'compare-cuet-colleges', 'Compare CUET Colleges Side by Side: Cutoffs, Fees and Courses',
+  'Put CUET colleges next to each other on closing score, annual fee, course and seats, so the trade-off is visible instead of guessed.'),
+ ('kyc', 'know-your-college', 'Know Your College: Verified CUET College Details, Courses and Fees',
+  'Verified detail on CUET colleges: courses offered, published fees, seats and admission route. Figures are labelled verified or estimated, never mixed.'),
+ ('faqs', 'cuet-faqs', 'CUET FAQs: 31 Questions on Eligibility, Pattern, Cutoffs and CSAS',
+  '31 CUET questions answered in English and Hindi: eligibility, attempts, exam mode, marking, DU CSAS, category cutoffs, fees and reservation.'),
+ ('chatbot', 'cuet-assistant', 'CUET Assistant: Ask Any CUET Question in Hindi or English',
+  'Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.'),
+ ('news', 'cuet-news', 'CUET News and Official NTA Notifications',
+  'CUET updates as NTA publishes them, with the official source named for every item and nothing reported as confirmed before it is.'),
+ ('blog', 'cuet-guides', 'CUET Guides and Articles',
+  'Practical CUET guides on choosing subjects, reading cutoffs, filling CSAS preferences and deciding between colleges.'),
+ ('sources', 'sources', 'Sources and Data Audit',
+  'Every figure on CUETPedia with the source it came from and the date it was checked, including what is verified, what is estimated and what is disputed.'),
+]
+
+def read(p):
+    with open(p, encoding='utf-8') as f: return f.read()
+
+def main():
+    if not os.path.exists(SRC):
+        sys.exit('missing %s — the single-file app is the build input' % SRC)
+    d = read(SRC)
+
+    # ---- 1. pull the shared bundles out ----
+    css = '\n'.join(re.findall(r'<style>(.*?)</style>', d, re.S))
+    js_blocks = [m.group(1) for m in re.finditer(r'<script>(.*?)</script>', d, re.S)]
+    js = '\n'.join(js_blocks)
+
+    # ---- 2. the page chrome ----
+    head_src = d[d.index('<head>')+6 : d.index('</head>')]
+    nav = re.search(r'<nav class="nav">.*?</nav>', d, re.S).group(0)
+    footer = re.search(r'<div class="footer">.*?</div>\s*</main>', d, re.S).group(0)
+    footer = footer.replace('</main>', '').rstrip()
+    header = ''
+    m = re.search(r'<header.*?</header>', d, re.S)
+    if m: header = m.group(0)
+
+    # per-panel markup
+    panels = {}
+    for pm in re.finditer(r'<section id="([a-zA-Z0-9_-]+)" class="panel[^"]*">', d):
+        pid = pm.group(1)
+        start = pm.start()
+        depth = 0; i = start
+        while True:
+            nxt = re.search(r'</?section\b', d[i:])
+            if not nxt: break
+            pos = i + nxt.start()
+            if d[pos:pos+2] == '</':
+                depth -= 1
+                i = pos + 10          # len('</section>') is 10, not 9:
+                                      # a short count truncates the closing
+                                      # tag and the parser silently recovers
+                if depth == 0:
+                    panels[pid] = d[start:i]; break
+            else:
+                depth += 1; i = pos + 8
+    missing = [p[0] for p in PAGES if p[0] not in panels]
+    if missing: sys.exit('panels not found in source: %s' % missing)
+
+    # nav with real links instead of go() calls
+    slug_of = {pid: slug for pid, slug, _t, _d in PAGES}
+    def navfor(cur):
+        out = nav
+        for pid, slug in slug_of.items():
+            out = out.replace('onclick="go(\'%s\')"' % pid, 'href="/%s"' % slug if slug else 'href="/"')
+        out = out.replace('<button class="tab on"', '<button class="tab"')
+        out = re.sub(r'<button ([^>]*?)href="([^"]*)"([^>]*)>(.*?)</button>',
+                     r'<a \1href="\2"\3>\4</a>', out, flags=re.S)
+        cs = slug_of.get(cur, '')
+        out = out.replace('href="/%s"' % cs if cs else 'href="/"',
+                          ('href="/%s"' % cs if cs else 'href="/"') + ' aria-current="page"', 1)
+        return out
+
+    os.makedirs(OUT + '/assets', exist_ok=True)
+    open(OUT + '/assets/app.css', 'w', encoding='utf-8').write(css)
+    open(OUT + '/assets/app.js', 'w', encoding='utf-8').write(patch_js(js, slug_of))
+
+    # keep non-generated assets that live in public/
+    for extra in ('data',):
+        if os.path.isdir(extra) and not os.path.isdir(OUT + '/' + extra):
+            shutil.copytree(extra, OUT + '/' + extra)
+
+    ld_faq = extract_faq_ld(d)
+    for pid, slug, title, desc in PAGES:
+        url = BASE + '/' + slug if slug else BASE + '/'
+        head = build_head(head_src, title, desc, url, pid, slug, ld_faq)
+        body = ('<body>\n' + header + '\n' + navfor(pid) + '\n<main>\n'
+                + panels[pid].replace('class="panel"', 'class="panel on"', 1)
+                + '\n' + footer + '\n</main>\n'
+                + '<script src="/assets/app.js" charset="utf-8" defer></script>\n</body>')
+        html = ('<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n'
+                + head + '\n</head>\n' + body + '\n</html>\n')
+        name = (slug or 'index') + '.html'
+        open(OUT + '/' + name, 'w', encoding='utf-8').write(html)
+
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for pid, slug, _t, _d in PAGES:
+        loc = BASE + '/' + slug if slug else BASE + '/'
+        pr = '1.0' if not slug else ('0.9' if pid in ('predictor', 'du', 'cuet2027') else '0.7')
+        freq = 'daily' if pid in ('news', 'cuet2027') else 'weekly'
+        sm.append(' <url><loc>%s</loc><changefreq>%s</changefreq><priority>%s</priority></url>' % (loc, freq, pr))
+    sm.append('</urlset>')
+    open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+    open(OUT + '/robots.txt', 'w', encoding='utf-8').write(
+        'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
+
+    print('built %d pages into %s/' % (len(PAGES), OUT))
+    print('  app.css %d KB   app.js %d KB' % (len(css)//1024, len(js)//1024))
+
+    if '--no-prerender' not in sys.argv:
+        prerender([(p[1] or 'index') for p in PAGES])
+
+
+def prerender(names):
+    """Bake the JS-rendered DOM into the HTML.
+
+    Without this the FAQ page ships 488 characters and grows to 31
+    answers only after the bundle runs. Google renders JavaScript, but
+    it queues rendering and AI answer engines frequently do not, so
+    anything that only exists after JS is content you may not be
+    credited for. The bundle still loads and re-renders on top, which
+    keeps the live data fresh; this only changes what arrives in the
+    first response.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print('  prerender skipped: playwright not installed')
+        return
+    import http.server, functools, threading, os as _os
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            p = super().translate_path(path.split('?')[0])
+            if _os.path.isdir(p):
+                i = _os.path.join(p, 'index.html')
+                if _os.path.exists(i): return i
+            if not _os.path.exists(p) and _os.path.exists(p + '.html'): return p + '.html'
+            return p
+        def log_message(self, *a): pass
+
+    srv = http.server.HTTPServer(('127.0.0.1', 0), functools.partial(H, directory=OUT))
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+    done = 0
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        pg = br.new_page()
+        for name in names:
+            url = 'http://127.0.0.1:%d/%s' % (port, '' if name == 'index' else name)
+            pg.goto(url, wait_until='networkidle')
+            pg.wait_for_timeout(500)
+            main_html = pg.evaluate("()=>{const m=document.querySelector('main');return m?m.innerHTML:null}")
+            if not main_html: continue
+            path = _os.path.join(OUT, name + '.html')
+            src = read(path)
+            a, b_ = src.index('<main>') + 6, src.index('</main>')
+            before = len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', src[a:b_])).strip())
+            out = src[:a] + main_html + src[b_:]
+            after = len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main_html)).strip())
+            open(path, 'w', encoding='utf-8').write(out)
+            if after > before * 1.2:
+                print('  prerendered %-34s %d -> %d chars' % (name, before, after))
+            done += 1
+        br.close()
+    srv.shutdown()
+    print('  prerendered %d pages' % done)
+
+
+def extract_faq_ld(d):
+    """FAQPage schema generated from the page's own FAQS data, so the
+    schema and the visible answers cannot drift apart."""
+    m = re.search(r'const FAQS?\s*=\s*\[', d)
+    if not m: return None
+    i = m.end()-1; depth = 0
+    for j in range(i, len(d)):
+        if d[j] == '[': depth += 1
+        elif d[j] == ']':
+            depth -= 1
+            if depth == 0: break
+    body = d[i:j+1]
+    pairs = []
+    for mm in re.finditer(r"q:(['\"])((?:(?!\1)[^\\]|\\.)*)\1.*?,a:(['\"])((?:(?!\3)[^\\]|\\.)*)\3", body, re.S):
+        q = re.sub(r'<[^>]+>', '', mm.group(2)).replace('\\"', '"').replace("\\'", "'").strip()
+        a = re.sub(r'<[^>]+>', '', mm.group(4)).replace('\\"', '"').replace("\\'", "'").strip()
+        if q and a and len(a) > 40: pairs.append((q, a))
+    if not pairs: return None
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+
+
+def build_head(head_src, title, desc, url, pid, slug, ld_faq):
+    keep = []
+    for tag in re.findall(r'<(?:meta|link)[^>]*>', head_src):
+        if re.search(r'name="(description|robots|twitter:[^"]*)"|property="og:[^"]*"|rel="canonical"', tag):
+            continue
+        if 'rel="icon"' in tag or 'charset' in tag or 'viewport' in tag or 'theme-color' in tag:
+            keep.append(tag)
+    # charset first, always, and before any other tag. Without it the
+    # browser guesses, mis-decodes the Devanagari, and a character-class
+    # regex in the bundle throws before init ever runs.
+    h = ['<meta charset="UTF-8">']
+    h += [k for k in keep if 'charset' not in k]
+    h += ['<title>%s</title>' % esc(title),
+          '<meta name="description" content="%s">' % esc(desc),
+          '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+          '<link rel="canonical" href="%s">' % url,
+          '<meta property="og:type" content="website">',
+          '<meta property="og:site_name" content="CUETPedia">',
+          '<meta property="og:locale" content="en_IN">',
+          '<meta property="og:title" content="%s">' % esc(title),
+          '<meta property="og:description" content="%s">' % esc(desc),
+          '<meta property="og:url" content="%s">' % url,
+          '<meta name="twitter:card" content="summary_large_image">',
+          '<meta name="twitter:title" content="%s">' % esc(title),
+          '<meta name="twitter:description" content="%s">' % esc(desc),
+          '<link rel="stylesheet" href="/assets/app.css">']
+
+    lds = []
+    if pid == 'home':
+        lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": "CUETPedia",
+                    "url": BASE + '/', "inLanguage": ["en-IN", "hi-IN"], "description": desc})
+        lds.append({"@context": "https://schema.org", "@type": "EducationalOrganization",
+                    "name": "CUETPedia", "url": BASE + '/',
+                    "description": "CUET course predictor and verified cutoff reference"})
+    else:
+        lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "CUETPedia", "item": BASE + '/'},
+                        {"@type": "ListItem", "position": 2, "name": title.split(':')[0], "item": url}]})
+    if pid == 'faqs' and ld_faq:
+        lds.append(ld_faq)
+    for l in lds:
+        h.append('<script type="application/ld+json">%s</script>'
+                 % json.dumps(l, separators=(',', ':'), ensure_ascii=False))
+    return '\n'.join(x for x in h if x)
+
+
+def patch_js(js, slug_of):
+    """Three changes the split needs:
+       1. go() leaves the page when the section lives elsewhere
+       2. init survives elements that are not on this page
+       3. the active tab comes from the URL, not from a click"""
+    mapping = json.dumps(slug_of, separators=(',', ':'))
+    head = ('/* generated by build.py — edit src/app.html, not this file */\n'
+            'const PAGE_SLUG=%s;\n'
+            'function pageUrl(id){const s=PAGE_SLUG[id];return s===undefined?null:(s?"/"+s:"/")}\n' % mapping)
+
+    # go(): navigate when the target section is not in this document
+    js = re.sub(r'function go\(([a-zA-Z0-9_]+)\)\{',
+                lambda m: ('function go(%s){\n'
+                           ' if(!document.getElementById(%s)){const u=pageUrl(%s);'
+                           'if(u){location.href=u;return}}\n'
+                           % (m.group(1), m.group(1), m.group(1))), js, count=1)
+
+    # init: never let one missing element stop the rest
+    js = js.replace(
+        'renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();applyLang();startSync();flushQueue();',
+        'function safe(f){try{f()}catch(e){}}\n'
+        '[renderSubs,renderQ,renderUnis,renderFaqs,renderBlog,renderCmp,renderNotif,renderKyc,'
+        'applyLang,startSync,flushQueue].forEach(safe);')
+
+    # Elements that used to be guaranteed are now page-specific. Optional
+    # chaining turns "not on this page" into a no-op instead of a thrown
+    # error that stops the rest of the bundle. Only method calls and
+    # classList are chained: `a?.b = c` is a syntax error, so assignment
+    # targets are left alone.
+    js = re.sub(r"document\.getElementById\((['\"][^'\"]+['\"])\)\.(addEventListener|classList|scrollIntoView|focus|click|remove|setAttribute|querySelector|querySelectorAll)\b",
+                r"document.getElementById(\1)?.\2", js)
+
+    # Assignment targets cannot be optional-chained (`a?.b = c` is a
+    # syntax error), so page-specific write targets get an empty-object
+    # fallback instead. Writing to a discarded object is a no-op.
+    js = re.sub(r"document\.getElementById\((['\"][^'\"]+['\"])\)\.(textContent|innerHTML|innerText|value|checked|src|href)\s*=",
+                r"(document.getElementById(\1)||{}).\2=", js)
+
+    # hash routing is replaced by real URLs. Matched by shape rather than
+    # exact text: the two sites spell this line with different variable
+    # names, and an exact-string replace silently did nothing on one.
+    nav_init = (
+      "(function(){const p=location.pathname.replace(/^\\//,'').replace(/\\.html$/,'').replace(/\\/$/,'');\n"
+      " const id=Object.keys(PAGE_SLUG).find(k=>PAGE_SLUG[k]===p);\n"
+      " document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));\n"
+      " const hs=location.hash.slice(1);const el=hs&&document.getElementById(hs);\n"
+      " if(el) el.scrollIntoView({behavior:'smooth'});})();")
+    js, n = re.subn(r"const (\w+)=location\.hash\.slice\(1\);if\(\1&&document\.getElementById\(\1\)\)go\(\1\);",
+                    lambda m: nav_init, js)
+    if n == 0:
+        js += '\n' + nav_init      # never leave the active tab unmarked
+    return head + js
+
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+if __name__ == '__main__':
+    main()

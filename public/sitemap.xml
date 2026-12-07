@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
- <url><loc>https://cuetpedia.vercel.app/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-course-predictor</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-2027</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-2026-data</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-exam-pattern-syllabus</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/du-csas-cutoffs</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/bhu-cuet-admission</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-participating-universities</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/compare-cuet-colleges</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/know-your-college</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-faqs</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-assistant</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-news</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/cuet-guides</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/sources</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

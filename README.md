@@ -188,3 +188,24 @@ The header row is created automatically on the first entry:
 - For true automated OTP, set the `RESEND_API_KEY` environment variable
   in Vercel; `api/otp.js` then takes over and the front end switches
   automatically. Resend's free tier is 3,000 emails/month with no card.
+
+## Build
+
+`src/app.html` is the single file you edit. `python3 build.py` splits it
+into one real page per section:
+
+    python3 build.py                 # build + prerender
+    python3 build.py --no-prerender  # faster, for a quick check
+
+Why separate documents rather than a rewrite rule: serving one document
+at fifteen addresses is duplicate content. Fifteen documents that each
+contain only their own section are fifteen pages that can each rank.
+
+The build also prerenders. Without it the FAQ page ships 488 characters
+and reaches 31 answers only after the bundle runs; Google renders
+JavaScript but queues it, and AI answer engines frequently do not. After
+prerendering the same page ships 8,481 characters. The bundle still
+loads and re-renders on top, so live data stays current.
+
+Shared `assets/app.css` and `assets/app.js` are emitted once and cached
+across pages, so each HTML file is 9-30 KB instead of 382 KB.
