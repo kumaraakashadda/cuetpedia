@@ -102,6 +102,85 @@
 <p><a href="https://nta.gov.in/exams/cuet" target="_blank" rel="noopener noreferrer" data-en="Official NTA CUET page" data-hi="आधिकारिक NTA CUET पृष्ठ">Official NTA CUET page</a> &middot; <a href="#sources" onclick="go('sources');return false" data-en="Full source audit" data-hi="पूर्ण स्रोत ऑडिट">Full source audit</a></p>
 </div>
 </main>
+<style>
+/* ===== SUBSCRIBE MODAL ===== */
+.ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);padding:18px;overflow-y:auto}
+.ov.on{display:flex;align-items:flex-start;justify-content:center}
+.mod{background:var(--panel);border:2px solid var(--t);border-radius:12px;max-width:560px;width:100%;margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mod-h{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:2px solid var(--border)}
+.mod-t{font-weight:900;font-size:1.1rem;flex:1}
+.mod-x{background:var(--panel2);border:2px solid var(--border2);color:var(--t);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:1rem;font-weight:900;line-height:1}
+.mod-x:hover{background:var(--red);border-color:var(--red);color:#fff}
+.mod-b{padding:17px 18px}
+.mod-f{padding:13px 18px;border-top:1px solid var(--border);background:var(--panel2);border-radius:0 0 10px 10px}
+.steps{display:flex;gap:6px;margin-bottom:15px}
+.sdot{flex:1;height:5px;border-radius:3px;background:var(--panel3)}
+.sdot.on{background:var(--blue)}
+.sdot.done{background:var(--ok)}
+.fld{margin-bottom:12px}
+.fld .err{color:var(--red);font-size:.77rem;font-weight:700;margin-top:3px;display:none}
+.fld.bad input{border-color:var(--red)}
+.fld.bad .err{display:block}
+.fld.good input{border-color:var(--ok)}
+.hint{font-size:.75rem;color:var(--t3);margin-top:3px;font-weight:600}
+.otpbox{display:flex;gap:7px;justify-content:center;margin:13px 0}
+.otpbox input{width:44px;height:52px;text-align:center;font-size:1.3rem;font-weight:900;padding:0;font-variant-numeric:tabular-nums}
+.vstat{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;border:1px solid;margin-bottom:10px;font-size:.84rem;font-weight:700}
+.vstat.wait{border-color:var(--warn);background:var(--warnBg);color:var(--t)}
+.vstat.ok{border-color:var(--ok);background:var(--okBg);color:var(--t)}
+.vstat.no{border-color:var(--border2);background:var(--panel2);color:var(--t2)}
+.codebig{font-size:1.7rem;font-weight:900;letter-spacing:.22em;text-align:center;padding:12px;background:var(--panel2);border:2px dashed var(--blue);border-radius:8px;margin:11px 0;color:var(--t);font-variant-numeric:tabular-nums}
+</style>
+
+<div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
+<div class="mod">
+ <div class="mod-h">
+  <span class="card-ico" style="width:32px;height:32px">&#9993;</span>
+  <span class="mod-t" data-en="Subscribe to CUET updates" data-hi="CUET अपडेट के लिए सब्सक्राइब करें">Subscribe to CUET updates</span>
+  <button class="mod-x" onclick="closeSub()" title="Close">&times;</button>
+ </div>
+ <div class="mod-b">
+  <div class="steps"><div class="sdot on" id="sd1"></div><div class="sdot" id="sd2"></div><div class="sdot" id="sd3"></div></div>
+
+  <!-- STEP 1 -->
+  <div id="sub1">
+   <p class="muted" style="margin-bottom:13px" data-en="Get notified the moment NTA releases the CUET 2027 bulletin, dates or result. No spam, and you can unsubscribe by replying once." data-hi="NTA जैसे ही CUET 2027 बुलेटिन, तिथियाँ या परिणाम जारी करे, सूचना पाएँ। कोई स्पैम नहीं, और एक बार जवाब देकर अनसब्सक्राइब कर सकते हैं।">Get notified the moment NTA releases the CUET 2027 bulletin, dates or result. No spam, and you can unsubscribe by replying once.</p>
+   <div class="fld" id="fN">
+    <label data-en="Full name" data-hi="पूरा नाम" for="iName">Full name</label><input id="iName" placeholder="e.g. Kumar Aakash" autocomplete="name" oninput="vName()">
+    <div class="err" id="eN"></div>
+   </div>
+   <div class="fld" id="fE">
+    <label data-en="Email address" data-hi="ईमेल पता" for="iEmail">Email address</label><input id="iEmail" type="email" placeholder="you@example.com" autocomplete="email" oninput="vEmail()">
+    <div class="err" id="eE"></div>
+    <div class="hint" data-en="Checked for format and against a disposable-domain list. You will confirm ownership in the next step." data-hi="फ़ॉर्मैट और डिस्पोज़ेबल-डोमेन सूची के विरुद्ध जाँचा जाता है। अगले चरण में आप स्वामित्व की पुष्टि करेंगे।">Checked for format and against a disposable-domain list. You will confirm ownership in the next step.</div>
+   </div>
+   <div class="fld" id="fP">
+    <label data-en="Mobile number (optional)" data-hi="मोबाइल नंबर (वैकल्पिक)" for="iPhone">Mobile number (optional)</label><input id="iPhone" type="tel" placeholder="10 digits, e.g. 9876543210" autocomplete="tel" maxlength="13" oninput="vPhone()">
+    <div class="err" id="eP"></div>
+    <div class="hint" data-en="Indian mobile only. Leave blank to skip. Verified by a WhatsApp message you send &mdash; no SMS service involved." data-hi="केवल भारतीय मोबाइल। छोड़ने के लिए खाली रखें। आपके भेजे WhatsApp संदेश से सत्यापित &mdash; कोई SMS सेवा शामिल नहीं।">Indian mobile only. Leave blank to skip. Verified by a WhatsApp message you send &mdash; no SMS service involved.</div>
+   </div>
+   <div class="fld">
+    <label data-en="What do you want updates on?" data-hi="आप किस पर अपडेट चाहते हैं?">What do you want updates on?</label>
+    <div class="chkg" id="iTopics"></div>
+   </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="sub2" style="display:none">
+   <div id="otpMode"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="sub3" style="display:none"></div>
+ </div>
+ <div class="mod-f">
+  <div class="vrow" style="margin:0" id="subBtns"></div>
+ </div>
+</div>
+</div>
+
+<button class="fab" onclick="go('predictor')"><i class="ic">&#127919;</i><span data-en="Predict" data-hi="प्रीडिक्ट">Predict</span></button>
+<div id="printArea"></div>
 <script src="/assets/app.4447046ff1.js" charset="utf-8" defer></script>
 </body>
 </html>

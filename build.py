@@ -79,6 +79,16 @@ def main():
     m = re.search(r'<header.*?</header>', d, re.S)
     if m: header = m.group(0)
 
+    # Everything between </main> and the first <script> — the subscribe
+    # modal overlay, the floating Predict button, the print target. These
+    # sit outside <main>, so assembling a page from header+nav+panel+footer
+    # dropped them: the Subscribe button shipped on all 15 pages while the
+    # #subOv overlay it opens shipped on none, leaving the CTA dead.
+    after_main = ''
+    _mi = d.index('</main>') + len('</main>')
+    _si = d.index('<script>', _mi)
+    after_main = d[_mi:_si].strip()
+
     # per-panel markup
     panels = {}
     for pm in re.finditer(r'<section id="([a-zA-Z0-9_-]+)" class="panel[^"]*">', d):
@@ -141,6 +151,7 @@ def main():
         body = ('<body>\n' + header + '\n' + navfor(pid) + '\n<main>\n'
                 + panels[pid].replace('class="panel"', 'class="panel on"', 1)
                 + '\n' + footer + '\n</main>\n'
+                + after_main + '\n'
                 + '<script src="/assets/' + js_name + '" charset="utf-8" defer></script>\n</body>')
         html = ('<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n'
                 + head + '\n</head>\n' + body + '\n</html>\n')
