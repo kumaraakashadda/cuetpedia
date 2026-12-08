@@ -13,11 +13,15 @@ each rank for their own query.
 
     python3 build.py        # writes public/
 """
+import hashlib
 import re, json, os, shutil, sys
 
 SRC  = 'src/app.html'
 OUT  = 'public'
 BASE = 'https://cuetpedia.vercel.app'
+
+# Set by build() once the stylesheet is hashed; helpers below read it.
+CSS_NAME = 'app.css'
 
 # slug, nav label (en/hi come from the source), title, description
 PAGES = [
@@ -111,9 +115,19 @@ def main():
                           ('href="/%s"' % cs if cs else 'href="/"') + ' aria-current="page"', 1)
         return out
 
+    global CSS_NAME
+    if os.path.isdir(OUT + '/assets'):
+        shutil.rmtree(OUT + '/assets')   # drop hashed files from earlier builds
     os.makedirs(OUT + '/assets', exist_ok=True)
-    open(OUT + '/assets/app.css', 'w', encoding='utf-8').write(css)
-    open(OUT + '/assets/app.js', 'w', encoding='utf-8').write(patch_js(js, slug_of))
+    js_out = patch_js(js, slug_of)
+    # /assets/* is served immutable for a year, so a fixed filename would
+    # pin every returning visitor to the JS they first downloaded. Put a
+    # content hash in the name: the URL changes whenever the bytes do.
+    css_name = 'app.%s.css' % hashlib.sha256(css.encode('utf-8')).hexdigest()[:10]
+    js_name = 'app.%s.js' % hashlib.sha256(js_out.encode('utf-8')).hexdigest()[:10]
+    CSS_NAME = css_name
+    open(OUT + '/assets/' + css_name, 'w', encoding='utf-8').write(css)
+    open(OUT + '/assets/' + js_name, 'w', encoding='utf-8').write(js_out)
 
     # keep non-generated assets that live in public/
     for extra in ('data',):
@@ -127,7 +141,7 @@ def main():
         body = ('<body>\n' + header + '\n' + navfor(pid) + '\n<main>\n'
                 + panels[pid].replace('class="panel"', 'class="panel on"', 1)
                 + '\n' + footer + '\n</main>\n'
-                + '<script src="/assets/app.js" charset="utf-8" defer></script>\n</body>')
+                + '<script src="/assets/' + js_name + '" charset="utf-8" defer></script>\n</body>')
         html = ('<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n'
                 + head + '\n</head>\n' + body + '\n</html>\n')
         html = harden(html)
@@ -249,7 +263,7 @@ def write404(outdir, base, title):
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>Page not found &mdash; ' + title + '</title>\n'
             '<meta name="robots" content="noindex,follow">\n'
-            '<link rel="stylesheet" href="/assets/app.css">\n</head>\n<body>\n'
+            '<link rel="stylesheet" href="/assets/' + CSS_NAME + '">\n</head>\n<body>\n'
             '<main id="main" style="max-width:760px;margin:12vh auto;padding:0 20px">\n'
             '<h1>That page is not here</h1>\n'
             '<p class="muted">The address may have changed, or the link that brought you '
@@ -311,7 +325,7 @@ def build_head(head_src, title, desc, url, pid, slug, ld_faq):
           '<meta name="twitter:card" content="summary_large_image">',
           '<meta name="twitter:title" content="%s">' % esc(title),
           '<meta name="twitter:description" content="%s">' % esc(desc),
-          '<link rel="stylesheet" href="/assets/app.css">']
+          '<link rel="stylesheet" href="/assets/' + CSS_NAME + '">']
 
     lds = []
     if pid == 'home':
