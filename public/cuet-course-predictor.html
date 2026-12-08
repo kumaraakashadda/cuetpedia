@@ -62,7 +62,12 @@
 </div></nav>
 <main id="main" tabindex="-1">
 <section id="predictor" class="panel on">
-<h1><i class="ic ic-r">🎯</i><span data-en="Best Course Predictor" data-hi="बेस्ट कोर्स प्रीडिक्टर">Best Course Predictor</span></h1>
+<h1><i class="ic ic-r">🎯</i><span data-en="Best Course Predictor" data-hi="बेस्ट कोर्स प्रीडिक्टर">Best Course Predictor</span></h1><div class="vst">
+  <span class="tg v">Last verified: 6 December 2026</span>
+  <span class="muted">DU and BHU bulletins, plus published fee schedules</span>
+  <div class="muted vnote">Fees are annual tuition as published; hostel and other charges are separate.</div>
+  <div class="muted vnote">checked 3 days ago. If an official source has changed since, the source link in the footer is the one to trust.</div>
+ </div>
 <p class="muted" data-en="Only subject marks are required. Everything else refines the shortlist. The engine checks subject eligibility, applies category and quota relaxation derived from real DU category-wise cutoff gaps, then ranks courses four ways." data-hi="केवल विषय अंक आवश्यक हैं। बाक़ी सब शॉर्टलिस्ट को परिष्कृत करता है। इंजन विषय पात्रता जाँचता है, वास्तविक DU श्रेणीवार कटऑफ़ अंतराल से प्राप्त श्रेणी व कोटा छूट लगाता है, फिर चार तरह से क्रमित करता है।">Only subject marks are required. Everything else refines the shortlist. The engine checks subject eligibility, applies category and quota relaxation derived from real DU category-wise cutoff gaps, then ranks courses four ways.</p>
 
 <div class="step">
@@ -156,6 +161,29 @@
  <button class="btn" onclick="resetP()"><i class="ic ic-b">↺</i><span data-en="Reset" data-hi="रीसेट">Reset</span></button>
 </div>
 <div id="pOut"></div>
+<div id="shareBar" class="shbar" hidden="">
+ <div><b data-en="Send this result to someone" data-hi="यह परिणाम किसी को भेजें">Send this result to someone</b>
+  <div class="muted" data-en="The link carries your marks and filters, so whoever opens it sees exactly this list. Nothing is stored on our side to make it work." data-hi="लिंक में आपके अंक और फ़िल्टर शामिल हैं, इसलिए खोलने वाले को यही सूची दिखेगी।">The link carries your marks and filters, so whoever opens it sees exactly this list. Nothing is stored on our side to make it work.</div></div>
+ <div class="row">
+  <button class="btn btn-b" onclick="copyShare()"><i class="ic">🔗</i><span data-en="Copy link" data-hi="लिंक कॉपी करें">Copy link</span></button>
+  <button class="btn" onclick="shareWA()"><i class="ic">➜</i><span data-en="Share on WhatsApp" data-hi="व्हाट्सएप पर भेजें">Share on WhatsApp</span></button>
+ </div>
+ <input id="shBox" class="shbox" readonly="" aria-label="Shareable result link" onclick="this.select()">
+</div>
+
+<div id="exitWrap" class="exwrap" hidden="" onclick="if(event.target===this)closeExit()">
+ <div class="exbox" role="dialog" aria-modal="true" aria-labelledby="exH">
+  <button class="exx" onclick="closeExit()" aria-label="Close">×</button>
+  <h3 id="exH" data-en="Keep this result?" data-hi="यह परिणाम सहेजें?">Keep this result?</h3>
+  <p class="muted" data-en="We will email you this exact college list, and tell you when DU or NTA changes something that affects it. No other mail." data-hi="हम आपको यही कॉलेज सूची ईमेल करेंगे, और जब DU या NTA कुछ बदले तो बताएंगे। कोई अन्य मेल नहीं।">We will email you this exact college list, and tell you when DU or NTA changes something that affects it. No other mail.</p>
+  <div class="row">
+   <input id="exEmail" type="email" placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+   <button class="btn btn-b" onclick="exitSave()" data-en="Save it" data-hi="सहेजें">Save it</button>
+  </div>
+  <div id="exMsg" style="margin-top:8px"></div>
+  <p class="muted exfine" data-en="You can also just copy the link instead — it works without giving us anything." data-hi="आप बिना कुछ दिए सिर्फ़ लिंक भी कॉपी कर सकते हैं।">You can also just copy the link instead — it works without giving us anything.</p>
+ </div>
+</div>
 
 <div class="alert alert-w" style="margin-top:20px"><i class="ai">⚠</i><div><span data-en="&lt;b&gt;What this predictor can and cannot do.&lt;/b&gt; Courses tagged &lt;span class='tg v'&gt;Verified&lt;/span&gt; carry an exact DU CSAS 2026 cutoff confirmed against official allocation data. Courses tagged &lt;span class='tg e'&gt;Estimated&lt;/span&gt; carry a cutoff inferred from comparable programmes at similar colleges — useful for shortlisting, not for final decisions. No per-college salary or placement figures appear anywhere on this site, because most DU and BHU colleges do not publish audited placement data and inventing those numbers would be dishonest. Fee ranges are drawn from published college fee structures and are indicative. Real cutoffs move every year with paper difficulty and applicant pool, sometimes by 30–80 points on a single programme. Always confirm against the official prospectus before filling CSAS or CAP preferences." data-hi="&lt;b&gt;यह प्रीडिक्टर क्या कर सकता है और क्या नहीं।&lt;/b&gt; &lt;span class='tg v'&gt;सत्यापित&lt;/span&gt; टैग वाले कोर्स में आधिकारिक आवंटन डेटा से पुष्ट सटीक DU CSAS 2026 कटऑफ़ है। &lt;span class='tg e'&gt;अनुमानित&lt;/span&gt; टैग वाले कोर्स में समान कॉलेजों के तुलनीय कार्यक्रमों से अनुमानित कटऑफ़ है — शॉर्टलिस्टिंग के लिए उपयोगी, अंतिम निर्णय के लिए नहीं। इस साइट पर कहीं भी प्रति-कॉलेज वेतन या प्लेसमेंट आँकड़े नहीं हैं, क्योंकि अधिकांश DU और BHU कॉलेज ऑडिटेड प्लेसमेंट डेटा प्रकाशित नहीं करते और वे संख्याएँ गढ़ना बेईमानी होगी। शुल्क सीमाएँ प्रकाशित कॉलेज शुल्क संरचनाओं से हैं और सांकेतिक हैं। वास्तविक कटऑफ़ हर साल बदलते हैं, कभी एक कार्यक्रम पर 30–80 अंक तक।"><b>What this predictor can and cannot do.</b> Courses tagged <span class="tg v">Verified</span> carry an exact DU CSAS 2026 cutoff confirmed against official allocation data. Courses tagged <span class="tg e">Estimated</span> carry a cutoff inferred from comparable programmes at similar colleges — useful for shortlisting, not for final decisions. No per-college salary or placement figures appear anywhere on this site, because most DU and BHU colleges do not publish audited placement data and inventing those numbers would be dishonest. Fee ranges are drawn from published college fee structures and are indicative. Real cutoffs move every year with paper difficulty and applicant pool, sometimes by 30–80 points on a single programme. Always confirm against the official prospectus before filling CSAS or CAP preferences.</span></div></div>
 </section>

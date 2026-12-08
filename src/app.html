@@ -184,6 +184,31 @@ main:focus{outline:none}
 :focus-visible{outline:2px solid var(--blue,#1d4ed8);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;
  animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.shbar{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:3px solid var(--blue);
+ border-radius:10px;background:var(--panel2);display:flex;flex-direction:column;gap:10px}
+.shbar .row{gap:8px}
+.shbox{width:100%;font-size:.8rem;padding:8px 10px;border:1px solid var(--border);border-radius:6px;
+ background:var(--panel);color:var(--t2);font-family:ui-monospace,Menlo,Consolas,monospace}
+.exwrap{position:fixed;inset:0;background:rgba(10,12,16,.55);z-index:200;display:flex;
+ align-items:center;justify-content:center;padding:20px}
+.exbox{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:14px;
+ padding:24px 26px;max-width:460px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.exbox h3{margin:0 0 8px;font-size:1.18rem}
+.exbox .row{gap:8px;margin-top:12px}
+.exbox input[type=email]{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--border);
+ border-radius:7px;background:var(--panel2);color:var(--t);font:inherit}
+.exx{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.5rem;line-height:1;
+ color:var(--t3);cursor:pointer;padding:4px 8px}
+.exx:hover{color:var(--t)}
+.exfine{font-size:.8rem;margin-top:10px}
+.vst{margin:.1rem 0 1rem;padding:8px 12px;border-left:3px solid var(--border2);background:var(--panel2);
+ border-radius:0 8px 8px 0;font-size:.84rem}
+.vnote{font-size:.8rem;margin-top:3px}
+.cptoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:300;
+ background:var(--t);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:.87rem;font-weight:600;
+ opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:90vw;text-align:center}
+.cptoast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.exbox .row{flex-direction:column}.exbox .row .btn{width:100%}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CUETPedia","url":"https://cuetpedia.vercel.app/","inLanguage":["en-IN","hi-IN"],"description":"CUET course predictor with verified DU CSAS cutoffs, BHU data, participating universities and a bilingual assistant."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is CUET?","acceptedAnswer":{"@type":"Answer","text":"CUET (Common University Entrance Test) is a single national entrance test conducted by the National Testing Agency for undergraduate admission to participating universities. It was launched in 2022 and replaced individual university entrance exams and Class 12 board-mark cutoffs at Central universities."}},{"@type":"Question","name":"Who conducts CUET?","acceptedAnswer":{"@type":"Answer","text":"The National Testing Agency (NTA), an autonomous body under the Ministry of Education, Government of India."}},{"@type":"Question","name":"Is CUET mandatory for every university?","acceptedAnswer":{"@type":"Answer","text":"It is mandatory at Central Universities. Participating State, Deemed, Private and Government institutions use it optionally, and some accept it alongside their own process. The participating list is republished by NTA each cycle."}},{"@type":"Question","name":"Is there an age limit?","acceptedAnswer":{"@type":"Answer","text":"No upper age limit. It was removed in 2022. You must have passed Class 12 or be appearing for it in the current year."}},{"@type":"Question","name":"How many attempts are allowed?","acceptedAnswer":{"@type":"Answer","text":"There is no cap. You may appear every year as long as you meet the eligibility conditions."}},{"@type":"Question","name":"Are NCERT books enough?","acceptedAnswer":{"@type":"Answer","text":"For domain subjects, yes, since the syllabus follows NCERT Class 12. The General Test needs separate current-affairs and reasoning practice. Add previous-year papers and the free NTA Abhyas app for mock tests."}},{"@type":"Question","name":"What is the exam mode?","acceptedAnswer":{"@type":"Answer","text":"Computer-Based Test (CBT) only. The 2024 cycle used a hybrid pen-and-paper format for some subjects, but 2025 and 2026 were full CBT."}},{"@type":"Question","name":"When was CUET 2026 actually held?","acceptedAnswer":{"@type":"Answer","text":"The exam ran from 11 to 31 May 2026, with additional dates on 6 and 7 June 2026. The result was declared on 23 June 2026, within 16 days of the exam concluding and 14 days faster than the 2025 cycle."}},{"@type":"Question","name":"How many subjects can I choose?","acceptedAnswer":{"@type":"Answer","text":"A maximum of five, reduced from ten in 2024. In 2026, candidates registered 67,56,327 subject tests across 12,906 unique subject combinations."}},{"@type":"Question","name":"What is the marking scheme?","acceptedAnswer":{"@type":"Answer","text":"Plus five for each correct answer, minus one for each wrong answer, and zero for unattempted. Each subject carries a maximum of 250 marks across 50 questions."}},{"@type":"Question","name":"Can I attempt the exam in Hindi?","acceptedAnswer":{"@type":"Answer","text":"Yes. Question papers are available in 13 languages including Hindi, English, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Odia, Punjabi, Assamese and Urdu."}},{"@type":"Question","name":"Is the General Test mandatory?","acceptedAnswer":{"@type":"Answer","text":"Not mandatory, but many programmes require or accept it, including BA Programme, BCom, BBA, BMS and most law programmes. Skipping it narrows your college list considerably. Treat it as a safety net."}},{"@type":"Question","name":"What if I miss my shift?","acceptedAnswer":{"@type":"Answer","text":"There is no re-exam. Read your admit card carefully and reach the centre at least 90 minutes before the reporting time, since gates close well before the exam starts."}},{"@type":"Question","name":"What is CSAS?","acceptedAnswer":{"@type":"Answer","text":"Common Seat Allocation System, DU's three-phase online admission portal. Phase 1 is registration, Phase 2 is filling programme and college preferences, and Phase 3 is allotment, fee payment and document upload. The 2026 portal opened on 27 June 2026."}},{"@type":"Question","name":"What was DU's highest cutoff in 2026?","acceptedAnswer":{"@type":"Answer","text":"958.7147, for BA (Hons) Political Science at Hindu College in Round 1, General category. Note that this was Political Science, not Economics — Hindu's BA (Hons) Economics closed considerably lower at 880.7698."}},{"@type":"Question","name":"How big are the category cutoff gaps at DU?","acceptedAnswer":{"@type":"Answer","text":"They vary enormously by programme, which is why fixed relaxation estimates are unreliable. At Hindu College BA (Hons) Economics the gaps from UR were 62 points for EWS, 108 for OBC-NCL, 166 for SC and 253 for ST. At SRCC BCom (Hons) the EWS gap was only 36 points. Always check the official category-wise list for your specific target."}},{"@type":"Question","name":"How much does the cutoff move in Round 2?","acceptedAnswer":{"@type":"Answer","text":"At the very top, barely at all. SRCC BCom (Hons) went from 924.30 in Round 1 to 923.84 in Round 2, and Hindu BCom (Hons) from 919.8738 to 919.22 — under one point each. Movement is much larger further down the cutoff ladder, so waiting for Round 2 to close a 20-point gap at a top college is not a realistic strategy."}},{"@type":"Question","name":"How many preferences should I fill in CSAS?","acceptedAnswer":{"@type":"Answer","text":"Fill at least 50 to 100, spread across ambitious, realistic and safe options. DU released 13,433 vacant seats across 67 colleges in Spot Round 1 in August 2026 — a large share of those vacancies exist because candidates filled too few preferences and went unallotted in the main rounds."}},{"@type":"Question","name":"Are Class 12 marks used in DU admission?","acceptedAnswer":{"@type":"Answer","text":"No. Since 2022, DU computes merit purely from your CUET score, out of 1000. Class 12 marks matter only for eligibility — meeting the minimum percentage and having the required subjects."}},{"@type":"Question","name":"How many seats and colleges does DU have?","acceptedAnswer":{"@type":"Answer","text":"DU's officially stated total for the 2025 cycle was 71,624 UG seats. For 2026, published figures range from roughly 70,000 to 93,033 depending on the source, and college counts are given as both 69 (participating in CSAS) and 91 (constituent colleges). This site does not state a single 2026 figure because none could be confirmed as authoritative."}}]}</script>
@@ -510,6 +535,29 @@ table.rep tr{page-break-inside:avoid}
  <button class="btn" onclick="resetP()"><i class="ic ic-b">&#8634;</i><span data-en="Reset" data-hi="रीसेट">Reset</span></button>
 </div>
 <div id="pOut"></div>
+<div id="shareBar" class="shbar" hidden>
+ <div><b data-en="Send this result to someone" data-hi="यह परिणाम किसी को भेजें">Send this result to someone</b>
+  <div class="muted" data-en="The link carries your marks and filters, so whoever opens it sees exactly this list. Nothing is stored on our side to make it work." data-hi="लिंक में आपके अंक और फ़िल्टर शामिल हैं, इसलिए खोलने वाले को यही सूची दिखेगी।">The link carries your marks and filters, so whoever opens it sees exactly this list. Nothing is stored on our side to make it work.</div></div>
+ <div class="row">
+  <button class="btn btn-b" onclick="copyShare()"><i class="ic">&#128279;</i><span data-en="Copy link" data-hi="लिंक कॉपी करें">Copy link</span></button>
+  <button class="btn" onclick="shareWA()"><i class="ic">&#10140;</i><span data-en="Share on WhatsApp" data-hi="व्हाट्सएप पर भेजें">Share on WhatsApp</span></button>
+ </div>
+ <input id="shBox" class="shbox" readonly aria-label="Shareable result link" onclick="this.select()">
+</div>
+
+<div id="exitWrap" class="exwrap" hidden onclick="if(event.target===this)closeExit()">
+ <div class="exbox" role="dialog" aria-modal="true" aria-labelledby="exH">
+  <button class="exx" onclick="closeExit()" aria-label="Close">&times;</button>
+  <h3 id="exH" data-en="Keep this result?" data-hi="यह परिणाम सहेजें?">Keep this result?</h3>
+  <p class="muted" data-en="We will email you this exact college list, and tell you when DU or NTA changes something that affects it. No other mail." data-hi="हम आपको यही कॉलेज सूची ईमेल करेंगे, और जब DU या NTA कुछ बदले तो बताएंगे। कोई अन्य मेल नहीं।">We will email you this exact college list, and tell you when DU or NTA changes something that affects it. No other mail.</p>
+  <div class="row">
+   <input id="exEmail" type="email" placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+   <button class="btn btn-b" onclick="exitSave()" data-en="Save it" data-hi="सहेजें">Save it</button>
+  </div>
+  <div id="exMsg" style="margin-top:8px"></div>
+  <p class="muted exfine" data-en="You can also just copy the link instead — it works without giving us anything." data-hi="आप बिना कुछ दिए सिर्फ़ लिंक भी कॉपी कर सकते हैं।">You can also just copy the link instead — it works without giving us anything.</p>
+ </div>
+</div>
 
 <div class="alert alert-w" style="margin-top:20px"><i class="ai">&#9888;</i><div><span data-en="<b>What this predictor can and cannot do.</b> Courses tagged <span class='tg v'>Verified</span> carry an exact DU CSAS 2026 cutoff confirmed against official allocation data. Courses tagged <span class='tg e'>Estimated</span> carry a cutoff inferred from comparable programmes at similar colleges &mdash; useful for shortlisting, not for final decisions. No per-college salary or placement figures appear anywhere on this site, because most DU and BHU colleges do not publish audited placement data and inventing those numbers would be dishonest. Fee ranges are drawn from published college fee structures and are indicative. Real cutoffs move every year with paper difficulty and applicant pool, sometimes by 30&ndash;80 points on a single programme. Always confirm against the official prospectus before filling CSAS or CAP preferences." data-hi="<b>यह प्रीडिक्टर क्या कर सकता है और क्या नहीं।</b> <span class='tg v'>सत्यापित</span> टैग वाले कोर्स में आधिकारिक आवंटन डेटा से पुष्ट सटीक DU CSAS 2026 कटऑफ़ है। <span class='tg e'>अनुमानित</span> टैग वाले कोर्स में समान कॉलेजों के तुलनीय कार्यक्रमों से अनुमानित कटऑफ़ है &mdash; शॉर्टलिस्टिंग के लिए उपयोगी, अंतिम निर्णय के लिए नहीं। इस साइट पर कहीं भी प्रति-कॉलेज वेतन या प्लेसमेंट आँकड़े नहीं हैं, क्योंकि अधिकांश DU और BHU कॉलेज ऑडिटेड प्लेसमेंट डेटा प्रकाशित नहीं करते और वे संख्याएँ गढ़ना बेईमानी होगी। शुल्क सीमाएँ प्रकाशित कॉलेज शुल्क संरचनाओं से हैं और सांकेतिक हैं। वास्तविक कटऑफ़ हर साल बदलते हैं, कभी एक कार्यक्रम पर 30&ndash;80 अंक तक।"><b>What this predictor can and cannot do.</b> Courses tagged <span class="tg v">Verified</span> carry an exact DU CSAS 2026 cutoff confirmed against official allocation data. Courses tagged <span class="tg e">Estimated</span> carry a cutoff inferred from comparable programmes at similar colleges &mdash; useful for shortlisting, not for final decisions. No per-college salary or placement figures appear anywhere on this site, because most DU and BHU colleges do not publish audited placement data and inventing those numbers would be dishonest. Fee ranges are drawn from published college fee structures and are indicative. Real cutoffs move every year with paper difficulty and applicant pool, sometimes by 30&ndash;80 points on a single programme. Always confirm against the official prospectus before filling CSAS or CAP preferences.</span></div></div>
 </section>
@@ -2251,8 +2299,8 @@ async function postSheet(rec){
  if(!r.ok)throw new Error('HTTP '+r.status);
  return true;
 }
-async function pushSheet(rec){
- const el=document.getElementById('shStat');
+async function pushSheet(rec,statusId){
+ const el=document.getElementById(statusId||'shStat');
  const set=h=>{if(el)el.innerHTML=h};
  if(!CONFIG.SHEET_URL){
   queueAdd(rec);
@@ -2277,9 +2325,256 @@ function exportSubs(){
  navigator.clipboard.writeText(csv).then(()=>alert(L(`${all.length} entries copied as CSV. Paste into a spreadsheet.`,`${all.length} प्रविष्टियाँ CSV के रूप में कॉपी हुईं।`)),()=>{});
 }
 
+/* ============================================================
+   LAST VERIFIED
+
+   Every competitor publishes cutoff tables. Almost none says when the
+   figures were last checked against the source, which is exactly what
+   a student deciding on a college wants to know. It is also the
+   cheapest trust signal available: the work is already done, it just
+   was not being shown.
+
+   One date per dataset. Update the date here when you re-check the
+   data, not when you edit the page.
+   ============================================================ */
+const VERIFIED={
+ duCutoff:{on:'2026-12-06',src:'DU CSAS 2026 published allotment data',
+   note:'Round-wise closing scores, cross-checked against the CSAS portal listings.'},
+ cuet2026:{on:'2026-12-06',src:'NTA CUET UG 2026 public notices and result statistics',
+   note:'Registration and result figures as published by NTA.'},
+ cuet2027:{on:'2026-12-07',src:'NTA public notices',
+   note:'Anything NTA has not announced is marked Expected, never stated as fact.'},
+ bhu:{on:'2026-12-06',src:'BHU admission bulletin and PSMS listings'},
+ unis:{on:'2026-12-06',src:'NTA list of CUET participating universities'},
+ courses:{on:'2026-12-06',src:'DU and BHU bulletins, plus published fee schedules',
+   note:'Fees are annual tuition as published; hostel and other charges are separate.'},
+ kyc:{on:'2026-12-06',src:'Institution bulletins and published fee schedules'}
+};
+function vStamp(key){
+ const v=VERIFIED[key]; if(!v) return '';
+ const d=new Date(v.on+'T00:00:00');
+ const when=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const days=Math.round((Date.now()-d.getTime())/86400000);
+ const age=days<=45?'v':days<=120?'w':'e';
+ const ageTxt=days<=1?L('checked today','आज जाँचा'):L('checked '+days+' days ago',days+' दिन पहले जाँचा');
+ return `<div class="vst">
+  <span class="tg ${age}">${L('Last verified','अंतिम सत्यापन')}: ${when}</span>
+  <span class="muted">${esc2(v.src)}</span>
+  ${v.note?`<div class="muted vnote">${esc2(v.note)}</div>`:''}
+  <div class="muted vnote">${ageTxt}. ${L('If an official source has changed since, the source link in the footer is the one to trust.','यदि इसके बाद कोई आधिकारिक स्रोत बदला है, तो फुटर में दिया स्रोत ही मान्य है।')}</div>
+ </div>`;
+}
+function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* stamp every panel that carries a dataset */
+function paintStamps(){
+ const map={du:'duCutoff',cuet2026:'cuet2026',cuet2027:'cuet2027',bhu:'bhu',
+            universities:'unis',predictor:'courses',kyc:'kyc',compare:'courses'};
+ Object.keys(map).forEach(pid=>{
+  const sec=document.getElementById(pid); if(!sec) return;
+  if(sec.querySelector('.vst')) return;
+  const h=sec.querySelector('h1'); if(!h) return;
+  const div=document.createElement('div');
+  div.innerHTML=vStamp(map[pid]);
+  const el=div.firstElementChild; if(el) h.insertAdjacentElement('afterend',el);
+ });
+}
+
+/* ============================================================
+   SHAREABLE PREDICTION
+
+   A student who has just seen their college list usually wants to show
+   it to a parent, and the parent is the one deciding. Encoding the
+   inputs in the URL means that share costs us nothing and arrives as a
+   working page rather than a screenshot.
+
+   Compact on purpose: these get pasted into WhatsApp, where a long URL
+   is truncated in the preview and looks untrustworthy.
+   ============================================================ */
+const SUBJ_CODE={}, CODE_SUBJ={};
+SUBJECTS.forEach((s,i)=>{ const c=i.toString(36); SUBJ_CODE[s]=c; CODE_SUBJ[c]=s; });
+
+const SHARE_KEYS=[['iCat','c'],['iStream','s'],['iGender','g'],['iCareer','r'],
+ ['iPrio','p'],['iBudget','b'],['iCity','y'],['iUni','u'],['iVerif','v'],['iMinP','m']];
+
+function shareState(){
+ const parts=[];
+ const marks=subs.filter(x=>x.m!=='').map(x=>(SUBJ_CODE[x.s]||'')+'-'+x.m).join('.');
+ if(marks) parts.push('k'+marks);
+ SHARE_KEYS.forEach(([id,k])=>{
+  const el=document.getElementById(id); if(!el) return;
+  const v=String(el.value||'');
+  if(v&&v!=='any'&&v!=='all'&&v!=='0') parts.push(k+encodeURIComponent(v));
+ });
+ if(quotas.size) parts.push('q'+[...quotas].join('.'));
+ if(typeof lang!=='undefined'&&lang==='hi') parts.push('lhi');
+ return parts.join('~');
+}
+function shareUrl(){
+ const s=shareState();
+ const base=location.origin+location.pathname.replace(/\/$/,'');
+ return s?base+'?r='+s:base;
+}
+/* Returns true when a shared state was found and applied, so the caller
+   knows to run the prediction instead of showing an empty form. */
+function applyShared(){
+ const q=new URLSearchParams(location.search).get('r');
+ if(!q) return false;
+ let applied=false;
+ q.split('~').forEach(tok=>{
+  const tag=tok[0], val=tok.slice(1);
+  if(tag==='k'){
+   const next=[];
+   val.split('.').forEach(pair=>{
+    const i=pair.lastIndexOf('-'); if(i<1) return;
+    const s=CODE_SUBJ[pair.slice(0,i)], m=pair.slice(i+1);
+    if(s&&/^\d{1,3}(\.\d+)?$/.test(m)) next.push({s,m});
+   });
+   if(next.length){ subs=next; applied=true }
+  } else if(tag==='q'){
+   quotas.clear(); val.split('.').forEach(x=>{ if(QUOTAS.some(Q=>Q.id===x)) quotas.add(x) }); applied=true;
+  } else if(tag==='l'){
+   if(val==='hi'&&typeof setLang==='function') setLang('hi');
+  } else {
+   const pair=SHARE_KEYS.find(([,k])=>k===tag);
+   if(!pair) return;
+   const el=document.getElementById(pair[0]);
+   if(!el) return;
+   const v=decodeURIComponent(val);
+   /* only accept a value the control actually offers */
+   if(el.tagName==='SELECT'){ if([...el.options].some(o=>o.value===v)){el.value=v;applied=true} }
+   else if(/^-?\d+(\.\d+)?$/.test(v)){ el.value=v; applied=true }
+  }
+ });
+ return applied;
+}
+
+function copyShare(){
+ const u=shareUrl();
+ navigator.clipboard.writeText(u).then(
+  ()=>toastCP(L('Link copied. Anyone who opens it sees exactly this result.','लिंक कॉपी हो गया। खोलने वाले को यही परिणाम दिखेगा।')),
+  ()=>{ const b=document.getElementById('shBox'); if(b){b.value=u;b.select()} });
+ const b=document.getElementById('shBox'); if(b) b.value=u;
+}
+function shareWA(){
+ const u=shareUrl();
+ const sc=document.getElementById('sbDu');
+ const msg=L('My CUET prediction'+(sc?' (DU scale '+sc.textContent+'/1000)':'')+' — open this link to see the full college list:\n',
+             'मेरा CUET अनुमान'+(sc?' (DU स्केल '+sc.textContent+'/1000)':'')+' — पूरी कॉलेज सूची इस लिंक पर:\n');
+ open('https://wa.me/?text='+encodeURIComponent(msg+u),'_blank','noopener');
+}
+function toastCP(msg){
+ let t=document.getElementById('cpToast');
+ if(!t){t=document.createElement('div');t.id='cpToast';t.className='cptoast';document.body.appendChild(t)}
+ t.textContent=msg; t.classList.add('on');
+ clearTimeout(toastCP._t); toastCP._t=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* ============================================================
+   SAVE YOUR RESULT
+
+   Shown once, after a prediction exists, when the visitor looks like
+   they are leaving. Deliberately restrained: one appearance per
+   browser, dismissable with Escape, a click outside or the close
+   button, and it never blocks the result underneath. On touch devices
+   there is no cursor to leave the viewport, so it waits for a real
+   signal instead of guessing.
+   ============================================================ */
+const EXIT_KEY='cp_exit_v1';
+let exitArmed=false, exitShown=false;
+
+function armExit(){
+ if(exitArmed) return;
+ try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
+ exitArmed=true;
+ const fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
+ if(fine){
+  document.addEventListener('mouseout',e=>{
+   if(e.relatedTarget||e.clientY>12) return;    /* only a real exit upward */
+   showExit();
+  });
+ } else {
+  /* touch: offer it after they have actually read the result */
+  let t=setTimeout(()=>{
+   const o=document.getElementById('pOut');
+   if(o&&o.innerText.length>400) showExit();
+  },45000);
+  window.addEventListener('pagehide',()=>clearTimeout(t),{once:true});
+ }
+}
+function showExit(){
+ if(exitShown) return;
+ /* armExit normally stops here by never attaching its listeners, but
+    guard inside too so any other caller cannot show this twice */
+ try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
+ const o=document.getElementById('pOut');
+ if(!o||o.innerText.length<400) return;         /* nothing worth saving yet */
+ exitShown=true;
+ try{ localStorage.setItem(EXIT_KEY,'1') }catch{}
+ const m=document.getElementById('exitWrap');
+ if(!m) return;
+ m.hidden=false;
+ const f=m.querySelector('input'); if(f) f.focus();
+}
+function closeExit(){
+ const m=document.getElementById('exitWrap'); if(m) m.hidden=true;
+}
+function exitSave(){
+ const em=(document.getElementById('exEmail').value||'').trim().toLowerCase();
+ const st=document.getElementById('exMsg');
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){
+  st.innerHTML=`<span class="tg w">${L('That email does not look right.','यह ईमेल सही नहीं लगता।')}</span>`;
+  return;
+ }
+ const now=new Date();
+ const rec={name:'',email:em,phone:'',topics:['cutoffs','dates'],
+  emailState:'unconfirmed',phoneState:'not given',lang:lang,
+  source:'predictor.save-result',
+  resultUrl:shareUrl(),
+  dateIST:now.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}),
+  timeIST:now.toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),
+  at:now.toISOString()};
+ try{const all=JSON.parse(localStorage.getItem(SUB_KEY)||'[]');all.push(rec);localStorage.setItem(SUB_KEY,JSON.stringify(all))}catch{}
+ st.innerHTML=`<span class="tg">${L('saving…','सेव हो रहा है…')}</span>`;
+ /* same path as the subscribe form: writes to the sheet with the result
+    link attached, and queues locally if the sheet cannot be reached */
+ pushSheet(rec,'exMsg');
+ setTimeout(closeExit,3200);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExit()});
+/* predict() hands the markup off to a helper, so rather than chase every
+   write, wrap the entry point: whatever path produced the output, the
+   share bar and the save prompt react to the result actually being there. */
+if(typeof predict==='function'){
+ const _predict=predict;
+ predict=function(){
+  const r=_predict.apply(this,arguments);
+  setTimeout(()=>{
+   const o=document.getElementById('pOut'), sb=document.getElementById('shareBar');
+   const has=!!(o&&o.innerText.trim().length>400);
+   if(sb) sb.hidden=!has;
+   if(has){ const b=document.getElementById('shBox'); if(b) b.value=shareUrl(); armExit(); }
+  },0);
+  return r;
+ };
+}
+
 /* ===== INIT ===== */
 try{if(localStorage.getItem('cp_th')==='dark')tgTheme();if(localStorage.getItem('cp_lang')==='hi')setLang('hi')}catch{}
-renderSubs();renderQ();renderUnis();renderFaqs();renderBlog();renderCmp();renderNotif();renderKyc();applyLang();startSync();flushQueue();
+function safeCP(f){try{f()}catch(e){}}
+[renderSubs,renderQ,renderUnis,renderFaqs,renderBlog,renderCmp,renderNotif,renderKyc,
+ paintStamps,applyLang,startSync,flushQueue].forEach(safeCP);
+/* a shared link arrives with the inputs in it: fill them, then run the
+   prediction so the visitor lands on the result, not an empty form */
+safeCP(()=>{
+ if(applyShared()){
+  renderSubs(); renderQ(); applyLang();
+  if(typeof predict==='function'){ predict(); }
+  const o=document.getElementById('pOut');
+  if(o) setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),250);
+ }
+});
+safeCP(armExit);
 const hs=location.hash.slice(1);if(hs&&document.getElementById(hs))go(hs);
 </script>
 </body>

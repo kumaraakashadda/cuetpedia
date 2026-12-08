@@ -40,10 +40,8 @@
 var SPREADSHEET_ID = '1gbrOWcyIZsc_QlFa3MYKIgPPHoqD1tLr2kRO0WDeClc';
 var SHEET_NAME = 'Sheet1';
 
-var HEADERS = [
-  'Date (IST)', 'Time (IST)', 'Name', 'Email', 'Email status',
-  'Phone', 'Phone status', 'Topics', 'Language', 'Source', 'Timestamp (ISO)'
-];
+var HEADERS = ['Date (IST)','Time (IST)','Name','Email','Email status',
+  'Phone','Phone status','Topics','Language','Source','Result link','Timestamp (ISO)'];
 
 function getSheet_() {
   var ss = book_();
@@ -114,6 +112,7 @@ function doPost(e) {
       (d.topics || []).join(', '),
       d.lang || 'en',
       d.source || 'cuetpedia.web',
+      d.resultUrl || '',
       now.toISOString()
     ];
 

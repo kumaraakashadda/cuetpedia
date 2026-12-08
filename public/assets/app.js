@@ -1268,8 +1268,8 @@ async function postSheet(rec){
  if(!r.ok)throw new Error('HTTP '+r.status);
  return true;
 }
-async function pushSheet(rec){
- const el=document.getElementById('shStat');
+async function pushSheet(rec,statusId){
+ const el=document.getElementById(statusId||'shStat');
  const set=h=>{if(el)el.innerHTML=h};
  if(!CONFIG.SHEET_URL){
   queueAdd(rec);
@@ -1294,10 +1294,256 @@ function exportSubs(){
  navigator.clipboard.writeText(csv).then(()=>alert(L(`${all.length} entries copied as CSV. Paste into a spreadsheet.`,`${all.length} प्रविष्टियाँ CSV के रूप में कॉपी हुईं।`)),()=>{});
 }
 
+/* ============================================================
+   LAST VERIFIED
+
+   Every competitor publishes cutoff tables. Almost none says when the
+   figures were last checked against the source, which is exactly what
+   a student deciding on a college wants to know. It is also the
+   cheapest trust signal available: the work is already done, it just
+   was not being shown.
+
+   One date per dataset. Update the date here when you re-check the
+   data, not when you edit the page.
+   ============================================================ */
+const VERIFIED={
+ duCutoff:{on:'2026-12-06',src:'DU CSAS 2026 published allotment data',
+   note:'Round-wise closing scores, cross-checked against the CSAS portal listings.'},
+ cuet2026:{on:'2026-12-06',src:'NTA CUET UG 2026 public notices and result statistics',
+   note:'Registration and result figures as published by NTA.'},
+ cuet2027:{on:'2026-12-07',src:'NTA public notices',
+   note:'Anything NTA has not announced is marked Expected, never stated as fact.'},
+ bhu:{on:'2026-12-06',src:'BHU admission bulletin and PSMS listings'},
+ unis:{on:'2026-12-06',src:'NTA list of CUET participating universities'},
+ courses:{on:'2026-12-06',src:'DU and BHU bulletins, plus published fee schedules',
+   note:'Fees are annual tuition as published; hostel and other charges are separate.'},
+ kyc:{on:'2026-12-06',src:'Institution bulletins and published fee schedules'}
+};
+function vStamp(key){
+ const v=VERIFIED[key]; if(!v) return '';
+ const d=new Date(v.on+'T00:00:00');
+ const when=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const days=Math.round((Date.now()-d.getTime())/86400000);
+ const age=days<=45?'v':days<=120?'w':'e';
+ const ageTxt=days<=1?L('checked today','आज जाँचा'):L('checked '+days+' days ago',days+' दिन पहले जाँचा');
+ return `<div class="vst">
+  <span class="tg ${age}">${L('Last verified','अंतिम सत्यापन')}: ${when}</span>
+  <span class="muted">${esc2(v.src)}</span>
+  ${v.note?`<div class="muted vnote">${esc2(v.note)}</div>`:''}
+  <div class="muted vnote">${ageTxt}. ${L('If an official source has changed since, the source link in the footer is the one to trust.','यदि इसके बाद कोई आधिकारिक स्रोत बदला है, तो फुटर में दिया स्रोत ही मान्य है।')}</div>
+ </div>`;
+}
+function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* stamp every panel that carries a dataset */
+function paintStamps(){
+ const map={du:'duCutoff',cuet2026:'cuet2026',cuet2027:'cuet2027',bhu:'bhu',
+            universities:'unis',predictor:'courses',kyc:'kyc',compare:'courses'};
+ Object.keys(map).forEach(pid=>{
+  const sec=document.getElementById(pid); if(!sec) return;
+  if(sec.querySelector('.vst')) return;
+  const h=sec.querySelector('h1'); if(!h) return;
+  const div=document.createElement('div');
+  div.innerHTML=vStamp(map[pid]);
+  const el=div.firstElementChild; if(el) h.insertAdjacentElement('afterend',el);
+ });
+}
+
+/* ============================================================
+   SHAREABLE PREDICTION
+
+   A student who has just seen their college list usually wants to show
+   it to a parent, and the parent is the one deciding. Encoding the
+   inputs in the URL means that share costs us nothing and arrives as a
+   working page rather than a screenshot.
+
+   Compact on purpose: these get pasted into WhatsApp, where a long URL
+   is truncated in the preview and looks untrustworthy.
+   ============================================================ */
+const SUBJ_CODE={}, CODE_SUBJ={};
+SUBJECTS.forEach((s,i)=>{ const c=i.toString(36); SUBJ_CODE[s]=c; CODE_SUBJ[c]=s; });
+
+const SHARE_KEYS=[['iCat','c'],['iStream','s'],['iGender','g'],['iCareer','r'],
+ ['iPrio','p'],['iBudget','b'],['iCity','y'],['iUni','u'],['iVerif','v'],['iMinP','m']];
+
+function shareState(){
+ const parts=[];
+ const marks=subs.filter(x=>x.m!=='').map(x=>(SUBJ_CODE[x.s]||'')+'-'+x.m).join('.');
+ if(marks) parts.push('k'+marks);
+ SHARE_KEYS.forEach(([id,k])=>{
+  const el=document.getElementById(id); if(!el) return;
+  const v=String(el.value||'');
+  if(v&&v!=='any'&&v!=='all'&&v!=='0') parts.push(k+encodeURIComponent(v));
+ });
+ if(quotas.size) parts.push('q'+[...quotas].join('.'));
+ if(typeof lang!=='undefined'&&lang==='hi') parts.push('lhi');
+ return parts.join('~');
+}
+function shareUrl(){
+ const s=shareState();
+ const base=location.origin+location.pathname.replace(/\/$/,'');
+ return s?base+'?r='+s:base;
+}
+/* Returns true when a shared state was found and applied, so the caller
+   knows to run the prediction instead of showing an empty form. */
+function applyShared(){
+ const q=new URLSearchParams(location.search).get('r');
+ if(!q) return false;
+ let applied=false;
+ q.split('~').forEach(tok=>{
+  const tag=tok[0], val=tok.slice(1);
+  if(tag==='k'){
+   const next=[];
+   val.split('.').forEach(pair=>{
+    const i=pair.lastIndexOf('-'); if(i<1) return;
+    const s=CODE_SUBJ[pair.slice(0,i)], m=pair.slice(i+1);
+    if(s&&/^\d{1,3}(\.\d+)?$/.test(m)) next.push({s,m});
+   });
+   if(next.length){ subs=next; applied=true }
+  } else if(tag==='q'){
+   quotas.clear(); val.split('.').forEach(x=>{ if(QUOTAS.some(Q=>Q.id===x)) quotas.add(x) }); applied=true;
+  } else if(tag==='l'){
+   if(val==='hi'&&typeof setLang==='function') setLang('hi');
+  } else {
+   const pair=SHARE_KEYS.find(([,k])=>k===tag);
+   if(!pair) return;
+   const el=document.getElementById(pair[0]);
+   if(!el) return;
+   const v=decodeURIComponent(val);
+   /* only accept a value the control actually offers */
+   if(el.tagName==='SELECT'){ if([...el.options].some(o=>o.value===v)){el.value=v;applied=true} }
+   else if(/^-?\d+(\.\d+)?$/.test(v)){ el.value=v; applied=true }
+  }
+ });
+ return applied;
+}
+
+function copyShare(){
+ const u=shareUrl();
+ navigator.clipboard.writeText(u).then(
+  ()=>toastCP(L('Link copied. Anyone who opens it sees exactly this result.','लिंक कॉपी हो गया। खोलने वाले को यही परिणाम दिखेगा।')),
+  ()=>{ const b=document.getElementById('shBox'); if(b){b.value=u;b.select()} });
+ const b=document.getElementById('shBox'); if(b) b.value=u;
+}
+function shareWA(){
+ const u=shareUrl();
+ const sc=document.getElementById('sbDu');
+ const msg=L('My CUET prediction'+(sc?' (DU scale '+sc.textContent+'/1000)':'')+' — open this link to see the full college list:\n',
+             'मेरा CUET अनुमान'+(sc?' (DU स्केल '+sc.textContent+'/1000)':'')+' — पूरी कॉलेज सूची इस लिंक पर:\n');
+ open('https://wa.me/?text='+encodeURIComponent(msg+u),'_blank','noopener');
+}
+function toastCP(msg){
+ let t=document.getElementById('cpToast');
+ if(!t){t=document.createElement('div');t.id='cpToast';t.className='cptoast';document.body.appendChild(t)}
+ t.textContent=msg; t.classList.add('on');
+ clearTimeout(toastCP._t); toastCP._t=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* ============================================================
+   SAVE YOUR RESULT
+
+   Shown once, after a prediction exists, when the visitor looks like
+   they are leaving. Deliberately restrained: one appearance per
+   browser, dismissable with Escape, a click outside or the close
+   button, and it never blocks the result underneath. On touch devices
+   there is no cursor to leave the viewport, so it waits for a real
+   signal instead of guessing.
+   ============================================================ */
+const EXIT_KEY='cp_exit_v1';
+let exitArmed=false, exitShown=false;
+
+function armExit(){
+ if(exitArmed) return;
+ try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
+ exitArmed=true;
+ const fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
+ if(fine){
+  document.addEventListener('mouseout',e=>{
+   if(e.relatedTarget||e.clientY>12) return;    /* only a real exit upward */
+   showExit();
+  });
+ } else {
+  /* touch: offer it after they have actually read the result */
+  let t=setTimeout(()=>{
+   const o=document.getElementById('pOut');
+   if(o&&o.innerText.length>400) showExit();
+  },45000);
+  window.addEventListener('pagehide',()=>clearTimeout(t),{once:true});
+ }
+}
+function showExit(){
+ if(exitShown) return;
+ /* armExit normally stops here by never attaching its listeners, but
+    guard inside too so any other caller cannot show this twice */
+ try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
+ const o=document.getElementById('pOut');
+ if(!o||o.innerText.length<400) return;         /* nothing worth saving yet */
+ exitShown=true;
+ try{ localStorage.setItem(EXIT_KEY,'1') }catch{}
+ const m=document.getElementById('exitWrap');
+ if(!m) return;
+ m.hidden=false;
+ const f=m.querySelector('input'); if(f) f.focus();
+}
+function closeExit(){
+ const m=document.getElementById('exitWrap'); if(m) m.hidden=true;
+}
+function exitSave(){
+ const em=(document.getElementById('exEmail').value||'').trim().toLowerCase();
+ const st=document.getElementById('exMsg');
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){
+  st.innerHTML=`<span class="tg w">${L('That email does not look right.','यह ईमेल सही नहीं लगता।')}</span>`;
+  return;
+ }
+ const now=new Date();
+ const rec={name:'',email:em,phone:'',topics:['cutoffs','dates'],
+  emailState:'unconfirmed',phoneState:'not given',lang:lang,
+  source:'predictor.save-result',
+  resultUrl:shareUrl(),
+  dateIST:now.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}),
+  timeIST:now.toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),
+  at:now.toISOString()};
+ try{const all=JSON.parse(localStorage.getItem(SUB_KEY)||'[]');all.push(rec);localStorage.setItem(SUB_KEY,JSON.stringify(all))}catch{}
+ st.innerHTML=`<span class="tg">${L('saving…','सेव हो रहा है…')}</span>`;
+ /* same path as the subscribe form: writes to the sheet with the result
+    link attached, and queues locally if the sheet cannot be reached */
+ pushSheet(rec,'exMsg');
+ setTimeout(closeExit,3200);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExit()});
+/* predict() hands the markup off to a helper, so rather than chase every
+   write, wrap the entry point: whatever path produced the output, the
+   share bar and the save prompt react to the result actually being there. */
+if(typeof predict==='function'){
+ const _predict=predict;
+ predict=function(){
+  const r=_predict.apply(this,arguments);
+  setTimeout(()=>{
+   const o=document.getElementById('pOut'), sb=document.getElementById('shareBar');
+   const has=!!(o&&o.innerText.trim().length>400);
+   if(sb) sb.hidden=!has;
+   if(has){ const b=document.getElementById('shBox'); if(b) b.value=shareUrl(); armExit(); }
+  },0);
+  return r;
+ };
+}
+
 /* ===== INIT ===== */
 try{if(localStorage.getItem('cp_th')==='dark')tgTheme();if(localStorage.getItem('cp_lang')==='hi')setLang('hi')}catch{}
-function safe(f){try{f()}catch(e){}}
-[renderSubs,renderQ,renderUnis,renderFaqs,renderBlog,renderCmp,renderNotif,renderKyc,applyLang,startSync,flushQueue].forEach(safe);
+function safeCP(f){try{f()}catch(e){}}
+[renderSubs,renderQ,renderUnis,renderFaqs,renderBlog,renderCmp,renderNotif,renderKyc,
+ paintStamps,applyLang,startSync,flushQueue].forEach(safeCP);
+/* a shared link arrives with the inputs in it: fill them, then run the
+   prediction so the visitor lands on the result, not an empty form */
+safeCP(()=>{
+ if(applyShared()){
+  renderSubs(); renderQ(); applyLang();
+  if(typeof predict==='function'){ predict(); }
+  const o=document.getElementById('pOut');
+  if(o) setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),250);
+ }
+});
+safeCP(armExit);
 (function(){const p=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'');
  const id=Object.keys(PAGE_SLUG).find(k=>PAGE_SLUG[k]===p);
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
