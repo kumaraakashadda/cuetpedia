@@ -153,6 +153,13 @@ label{display:block;font-size:.75rem;color:var(--t2);margin-bottom:3px;font-weig
 .vrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
 /* Bilingual text is swapped in JS (see applyLang). No display toggling:
    CSS display cannot switch <option> text and breaks <td>, <th> and <li>. */
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:var(--blue,#1d4ed8);color:#fff;
+ padding:10px 16px;border-radius:0 0 8px 0;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+main:focus{outline:none}
+:focus-visible{outline:2px solid var(--blue,#1d4ed8);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;
+ animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
 /* PREDICTOR */

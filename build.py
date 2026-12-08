@@ -47,9 +47,9 @@ PAGES = [
   'Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.'),
  ('news', 'cuet-news', 'CUET News and Official NTA Notifications',
   'CUET updates as NTA publishes them, with the official source named for every item and nothing reported as confirmed before it is.'),
- ('blog', 'cuet-guides', 'CUET Guides and Articles',
+ ('blog', 'cuet-guides', 'CUET Guides and Articles: Subject Choice, Cutoffs and CSAS Explained',
   'Practical CUET guides on choosing subjects, reading cutoffs, filling CSAS preferences and deciding between colleges.'),
- ('sources', 'sources', 'Sources and Data Audit',
+ ('sources', 'sources', 'Sources and Data Audit: Where Every CUETPedia Figure Comes From',
   'Every figure on CUETPedia with the source it came from and the date it was checked, including what is verified, what is estimated and what is disputed.'),
 ]
 
@@ -130,8 +130,11 @@ def main():
                 + '<script src="/assets/app.js" charset="utf-8" defer></script>\n</body>')
         html = ('<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n'
                 + head + '\n</head>\n' + body + '\n</html>\n')
+        html = harden(html)
         name = (slug or 'index') + '.html'
         open(OUT + '/' + name, 'w', encoding='utf-8').write(html)
+
+    write404(OUT, BASE, 'CUETPedia' if 'cuetpedia' in BASE else 'ContentForge')
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -196,9 +199,16 @@ def prerender(names):
             if not main_html: continue
             path = _os.path.join(OUT, name + '.html')
             src = read(path)
-            a, b_ = src.index('<main>') + 6, src.index('</main>')
+            # match the opening tag by pattern: harden() adds attributes
+            # to it, and a literal '<main>' lookup broke the moment it did
+            mo = re.search(r'<main\b[^>]*>', src)
+            if not mo: continue
+            a, b_ = mo.end(), src.index('</main>')
             before = len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', src[a:b_])).strip())
-            out = src[:a] + main_html + src[b_:]
+            # harden again: links the page builds with JavaScript did not
+            # exist when the file was first written, so they never passed
+            # through harden() the first time
+            out = harden(src[:a] + main_html + src[b_:])
             after = len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main_html)).strip())
             open(path, 'w', encoding='utf-8').write(out)
             if after > before * 1.2:
@@ -208,6 +218,50 @@ def prerender(names):
     srv.shutdown()
     print('  prerendered %d pages' % done)
 
+
+
+def harden(html):
+    """Fixes applied to every generated page.
+
+    noopener: a target=_blank link without it hands the opened page a
+    window.opener handle back to yours. Modern browsers imply it, older
+    and in-app browsers do not, and a chunk of this audience is on
+    exactly those. Cheap to be explicit.
+
+    skip link: keyboard and screen-reader users otherwise tab through
+    the whole nav on every page before reaching content.
+    """
+    html = re.sub(r"<a ([^>]*?)target='_blank'((?:(?!rel=)[^>])*?)>",
+                  lambda m: ("<a %starget='_blank' rel='noopener noreferrer'%s>"
+                             % (m.group(1), m.group(2))), html)
+    html = re.sub(r'<a ([^>]*?)target="_blank"((?:(?!rel=)[^>])*?)>',
+                  lambda m: ('<a %starget="_blank" rel="noopener noreferrer"%s>'
+                             % (m.group(1), m.group(2))), html)
+    html = html.replace('<body>',
+        '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
+    html = html.replace('<main>', '<main id="main" tabindex="-1">', 1)
+    return html
+
+
+def write404(outdir, base, title):
+    body = ('<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n'
+            '<meta charset="UTF-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            '<title>Page not found &mdash; ' + title + '</title>\n'
+            '<meta name="robots" content="noindex,follow">\n'
+            '<link rel="stylesheet" href="/assets/app.css">\n</head>\n<body>\n'
+            '<main id="main" style="max-width:760px;margin:12vh auto;padding:0 20px">\n'
+            '<h1>That page is not here</h1>\n'
+            '<p class="muted">The address may have changed, or the link that brought you '
+            'here may be out of date. Nothing is broken on your side.</p>\n'
+            '<p>Start from the <a href="/">home page</a>, or pick a section:</p>\n'
+            '<ul class="bl">%s</ul>\n'
+            '<p class="muted" style="margin-top:2rem">If you followed a link from inside this '
+            'site, it is our mistake and worth reporting.</p>\n'
+            '</main>\n</body>\n</html>\n')
+    links = '\n'.join('<li><a href="/%s">%s</a></li>' % (s, t.split(':')[0])
+                      for _i, s, t, _d in PAGES if s)
+    open(outdir + '/404.html', 'w', encoding='utf-8').write(body % links)
 
 def extract_faq_ld(d):
     """FAQPage schema generated from the page's own FAQS data, so the
