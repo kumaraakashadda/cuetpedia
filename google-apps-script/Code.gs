@@ -86,6 +86,18 @@ function upgradeHeader_(sh) {
   sh.setFrozenRows(1);
 }
 
+/* topics arrives as an array from the site's own forms, but a hand-built
+   or queued payload may send a single string. Coerce rather than throw:
+   a malformed field should not cost us the whole record. */
+function topicList_(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Array]') {
+    return v.filter(function (x) { return x !== null && x !== undefined && x !== ''; })
+            .join(', ');
+  }
+  return String(v);
+}
+
 function json_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
@@ -135,7 +147,7 @@ function doPost(e) {
       d.emailState || 'unconfirmed',
       d.phone ? ("'+91 " + d.phone) : '',
       d.phoneState || 'not given',
-      (d.topics || []).join(', '),
+      topicList_(d.topics),
       d.lang || 'en',
       d.source || 'cuetpedia.web',
       d.resultUrl || '',
