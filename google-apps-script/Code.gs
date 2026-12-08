@@ -56,8 +56,34 @@ function getSheet_() {
     sh.setColumnWidth(3, 170);  // Name
     sh.setColumnWidth(4, 230);  // Email
     sh.setColumnWidth(8, 240);  // Topics
+  } else {
+    upgradeHeader_(sh);
   }
   return sh;
+}
+
+/* A sheet created before a column was added still carries the old header.
+   Appending the new, wider row against it would silently shift every value
+   right of the inserted column, so bring the header up to date first and
+   move existing data across to match. Runs as a no-op once aligned. */
+function upgradeHeader_(sh) {
+  var width = sh.getLastColumn();
+  if (width >= HEADERS.length) return;
+
+  var have = sh.getRange(1, 1, 1, width).getValues()[0];
+  for (var i = 0; i < HEADERS.length; i++) {
+    if (String(have[i] || '') === HEADERS[i]) continue;
+
+    /* HEADERS[i] is new at this position: open a gap for it so the
+       columns already populated keep their own headings. */
+    sh.insertColumnBefore(i + 1);
+    sh.getRange(1, i + 1).setValue(HEADERS[i]);
+    have.splice(i, 0, HEADERS[i]);
+  }
+  sh.getRange(1, 1, 1, HEADERS.length)
+    .setFontWeight('bold')
+    .setBackground('#f1f3f4');
+  sh.setFrozenRows(1);
 }
 
 function json_(obj) {
