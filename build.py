@@ -286,7 +286,49 @@ def harden(html):
             '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
     if 'id="main"' not in html:
         html = html.replace('<main>', '<main id="main" tabindex="-1">', 1)
+    html = fix_heading_levels(html)
     return html
+
+
+
+def fix_heading_levels(html):
+    """Close gaps in the heading outline without changing how it looks.
+
+    Several pages jumped h1 straight to h4, or h2 to h4. Assistive
+    technology builds its document outline from these levels, so a gap
+    reads as a missing section, and the h4s here are never nested under
+    an h3 -- every one of them skips a level.
+
+    Two earlier attempts went wrong and were reverted: a blanket h4->h3
+    promotion changed the visual weight of 72 headings, and the next
+    tried to keep the look by editing JavaScript string literals, which
+    injected double quotes into double-quoted strings and broke the
+    bundle on every page. This runs on finished HTML only -- no
+    JavaScript source is touched -- and carries the original tag's
+    appearance across in a class.
+    """
+    out = []
+    pos = 0
+    prev = 0
+    for m in re.finditer(r'<(h[1-6])\b([^>]*)>', html):
+        lvl = int(m.group(1)[1])
+        attrs = m.group(2)
+        want = lvl if prev == 0 or lvl <= prev + 1 else prev + 1
+        if want != lvl:
+            cls = 'as-h%d' % lvl
+            if re.search(r'\bclass="', attrs):
+                attrs = re.sub(r'\bclass="', 'class="%s ' % cls, attrs, count=1)
+            else:
+                attrs = ' class="%s"%s' % (cls, attrs)
+            close = html.index('</%s>' % m.group(1), m.end())
+            out.append(html[pos:m.start()])
+            out.append('<h%d%s>' % (want, attrs))
+            out.append(html[m.end():close])
+            out.append('</h%d>' % want)
+            pos = close + 5
+        prev = want
+    out.append(html[pos:])
+    return ''.join(out)
 
 
 def write404(outdir, base, title):

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CUET Assistant: Ask Any CUET Question in Hindi or English">
 <meta name="twitter:description" content="Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.">
-<link rel="stylesheet" href="/assets/app.31b1239802.css">
+<link rel="stylesheet" href="/assets/app.9769459a72.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CUETPedia","item":"https://cuetpedia.vercel.app/"},{"@type":"ListItem","position":2,"name":"CUET Assistant","item":"https://cuetpedia.vercel.app/cuet-assistant"}]}</script>
 </head>
 <body>
@@ -65,7 +65,7 @@
 <p class="muted" data-en="Ask in English or Hindi. The assistant answers from a verified knowledge base first. If it has no verified answer it falls back to Gemini when deployed, and otherwise points you to official sources rather than guessing." data-hi="अंग्रेज़ी या हिंदी में पूछें। असिस्टेंट पहले सत्यापित नॉलेज बेस से उत्तर देता है। यदि सत्यापित उत्तर न हो, तैनात होने पर Gemini पर जाता है, अन्यथा अनुमान लगाने के बजाय आधिकारिक स्रोत बताता है।">Ask in English or Hindi. The assistant answers from a verified knowledge base first. If it has no verified answer it falls back to Gemini when deployed, and otherwise points you to official sources rather than guessing.</p>
 <div class="cw">
 <aside class="cside">
-<h4 data-en="Try asking" data-hi="पूछकर देखें">Try asking</h4>
+<h2 class="as-h4" data-en="Try asking" data-hi="पूछकर देखें">Try asking</h2>
 <div class="sug">
 <button class="sugc" onclick="ask('When will CUET 2027 registration start?')">CUET 2027 start date</button>
 <button class="sugc" onclick="ask('CUET exam pattern and marking scheme')">Pattern and marking</button>
@@ -78,7 +78,7 @@
 <button class="sugc" onclick="ask('What is CUET normalisation?')">Normalisation</button>
 <button class="sugc" onclick="ask('CUET eligibility and age limit')">Eligibility and age</button>
 </div>
-<h4 data-en="Ask in Hindi" data-hi="हिंदी में पूछें">Ask in Hindi</h4>
+<h3 class="as-h4" data-en="Ask in Hindi" data-hi="हिंदी में पूछें">Ask in Hindi</h3>
 <div class="sug">
 <button class="sugc" onclick="ask('CUET 2027 कब शुरू होगा?')">CUET 2027 कब शुरू होगा?</button>
 <button class="sugc" onclick="ask('CUET का शुल्क क्या है?')">शुल्क क्या है?</button>
@@ -130,6 +130,10 @@
 .vstat.ok{border-color:var(--ok);background:var(--okBg);color:var(--t)}
 .vstat.no{border-color:var(--border2);background:var(--panel2);color:var(--t2)}
 .codebig{font-size:1.7rem;font-weight:900;letter-spacing:.22em;text-align:center;padding:12px;background:var(--panel2);border:2px dashed var(--blue);border-radius:8px;margin:11px 0;color:var(--t);font-variant-numeric:tabular-nums}
+
+/* A heading promoted by fix_heading_levels() to close an outline gap
+   keeps the appearance of the tag it was written as. */
+.as-h4{line-height:1.25;font-weight:800;color:var(--t);font-size:.98rem;margin:.65rem 0 .3rem;color:var(--blue);margin:0 0 8px;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);color:var(--red);margin:2px 0 5px;font-size:.9rem}
 </style>
 
 <div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">

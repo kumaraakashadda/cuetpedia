@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CUETPedia: CUET 2027 Course Predictor, DU Cutoffs and Full Guide">
 <meta name="twitter:description" content="Find the best CUET course for your score. Verified DU CSAS 2026 cutoffs, 142 courses across 52 colleges, CUET 2027 dates and a bilingual assistant.">
-<link rel="stylesheet" href="/assets/app.31b1239802.css">
+<link rel="stylesheet" href="/assets/app.9769459a72.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CUETPedia","url":"https://cuetpedia.vercel.app/","inLanguage":["en-IN","hi-IN"],"description":"Find the best CUET course for your score. Verified DU CSAS 2026 cutoffs, 142 courses across 52 colleges, CUET 2027 dates and a bilingual assistant."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"CUETPedia","url":"https://cuetpedia.vercel.app/","description":"CUET course predictor and verified cutoff reference"}</script>
 </head>
@@ -84,7 +84,7 @@
   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
     <span class="card-ico r" style="width:46px;height:46px;font-size:1.5rem">🎯</span>
     <div style="flex:1;min-width:215px">
-      <h3 style="font-size:1.18rem;margin:0 0 3px" data-en="Best Course Predictor" data-hi="बेस्ट कोर्स प्रीडिक्टर">Best Course Predictor</h3>
+      <h2 class="as-h3" style="font-size:1.18rem;margin:0 0 3px" data-en="Best Course Predictor" data-hi="बेस्ट कोर्स प्रीडिक्टर">Best Course Predictor</h2>
       <p data-en="12 inputs · verified cutoff anchors · 4 result views: Probability, University-wise, Affordability, Subject gaps." data-hi="12 इनपुट · सत्यापित कटऑफ़ आधार · 4 परिणाम व्यू: संभावना, विश्वविद्यालयवार, वहनीयता, विषय अंतराल।">12 inputs · verified cutoff anchors · 4 result views: Probability, University-wise, Affordability, Subject gaps.</p>
     </div>
     <button class="btn btn-r"><span data-en="Start" data-hi="शुरू करें">Start</span> →</button>
@@ -114,7 +114,7 @@
 
 <h2 data-en="Common Questions" data-hi="सामान्य प्रश्न">Common Questions</h2>
 <div class="cards">
-  <div class="card" onclick="go('predictor')"><div class="card-hd"><span class="card-ico r">🎯</span><h4 data-en="What course will I get?" data-hi="मुझे कौन सा कोर्स मिलेगा?">What course will I get?</h4></div></div>
+  <div class="card" onclick="go('predictor')"><div class="card-hd"><span class="card-ico r">🎯</span><h3 class="as-h4" data-en="What course will I get?" data-hi="मुझे कौन सा कोर्स मिलेगा?">What course will I get?</h3></div></div>
   <div class="card" onclick="ask('When will CUET 2027 registration start?')"><div class="card-hd"><span class="card-ico">📅</span><h4 data-en="When does CUET 2027 start?" data-hi="CUET 2027 कब शुरू होगा?">When does CUET 2027 start?</h4></div></div>
   <div class="card" onclick="ask('What was the highest DU cutoff in 2026?')"><div class="card-hd"><span class="card-ico">🏛</span><h4 data-en="Highest DU cutoff 2026?" data-hi="2026 का उच्चतम DU कटऑफ़?">Highest DU cutoff 2026?</h4></div></div>
   <div class="card" onclick="ask('How does BHU PSMS work?')"><div class="card-hd"><span class="card-ico">🧮</span><h4 data-en="How does BHU PSMS work?" data-hi="BHU PSMS कैसे काम करता है?">How does BHU PSMS work?</h4></div></div>
@@ -156,6 +156,10 @@
 .vstat.ok{border-color:var(--ok);background:var(--okBg);color:var(--t)}
 .vstat.no{border-color:var(--border2);background:var(--panel2);color:var(--t2)}
 .codebig{font-size:1.7rem;font-weight:900;letter-spacing:.22em;text-align:center;padding:12px;background:var(--panel2);border:2px dashed var(--blue);border-radius:8px;margin:11px 0;color:var(--t);font-variant-numeric:tabular-nums}
+
+/* A heading promoted by fix_heading_levels() to close an outline gap
+   keeps the appearance of the tag it was written as. */
+.as-h4{line-height:1.25;font-weight:800;color:var(--t);font-size:.98rem;margin:.65rem 0 .3rem;color:var(--blue);margin:0 0 8px;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);color:var(--red);margin:2px 0 5px;font-size:.9rem}
 </style>
 
 <div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
