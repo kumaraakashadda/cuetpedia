@@ -140,9 +140,25 @@ def main():
     open(OUT + '/assets/' + js_name, 'w', encoding='utf-8').write(js_out)
 
     # keep non-generated assets that live in public/
-    for extra in ('data',):
-        if os.path.isdir(extra) and not os.path.isdir(OUT + '/' + extra):
-            shutil.copytree(extra, OUT + '/' + extra)
+    # Copy unconditionally. The old guard skipped the copy whenever the
+    # destination already existed, so data/ was published once and never
+    # again: the daily NTA sync wrote 16 fresh notices into data/ while
+    # the site kept serving the 4 placeholders from the first build, and
+    # the Live Updates page has never shown live data in production.
+    # static/ holds files served as-is, such as the offline handbook.
+    for extra in ('data', 'static'):
+        if not os.path.isdir(extra):
+            continue
+        dest = OUT + '/' + extra if extra == 'data' else OUT
+        if extra == 'data':
+            if os.path.isdir(dest):
+                shutil.rmtree(dest)
+            shutil.copytree(extra, dest)
+        else:
+            for f in sorted(os.listdir(extra)):
+                src_f = os.path.join(extra, f)
+                if os.path.isfile(src_f):
+                    shutil.copy2(src_f, os.path.join(OUT, f))
 
     ld_faq = extract_faq_ld(d)
     for pid, slug, title, desc in PAGES:
@@ -168,6 +184,14 @@ def main():
         pr = '1.0' if not slug else ('0.9' if pid in ('predictor', 'du', 'cuet2027') else '0.7')
         freq = 'daily' if pid in ('news', 'cuet2027') else 'weekly'
         sm.append(' <url><loc>%s</loc><changefreq>%s</changefreq><priority>%s</priority></url>' % (loc, freq, pr))
+    # Anything served from static/ is a real URL people can land on, so
+    # list it too. Written here rather than edited into public/sitemap.xml,
+    # which this function overwrites on every build.
+    if os.path.isdir('static'):
+        for f in sorted(os.listdir('static')):
+            if os.path.isfile(os.path.join('static', f)):
+                sm.append(' <url><loc>%s/%s</loc><changefreq>monthly</changefreq>'
+                          '<priority>0.6</priority></url>' % (BASE, f))
     sm.append('</urlset>')
     open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
     open(OUT + '/robots.txt', 'w', encoding='utf-8').write(

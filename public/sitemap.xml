@@ -15,4 +15,5 @@
  <url><loc>https://cuetpedia.vercel.app/cuet-news</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
  <url><loc>https://cuetpedia.vercel.app/cuet-guides</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
  <url><loc>https://cuetpedia.vercel.app/sources</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://cuetpedia.vercel.app/CUETPedia-Complete-CUET-Handbook.pdf</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

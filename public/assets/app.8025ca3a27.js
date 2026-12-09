@@ -730,12 +730,38 @@ function preset(k){const P={sci:['English','Physics','Chemistry','Mathematics','
  com:['English','Mathematics','Accountancy','Business Studies','General Test'],
  arts:['English','Political Science','History','Economics','General Test']};
  subs=P[k].map(s=>({s,m:''}));renderSubs()}
+/* Each CUET subject is marked out of 250. The number inputs carry
+   min and max, but those only bind the spinner: a typed 500 — an easy
+   slip when a student is thinking in the 1000-point total — sailed
+   through and produced a confident prediction built on a score that
+   cannot exist. Report the out-of-range entries so predict() can
+   refuse rather than answer a question nobody asked. */
+const MARK_MAX=250;
+function badMarks(){
+ const bad=[];
+ subs.forEach((s,i)=>{
+  if(s.m===''||s.m==null)return;
+  const v=Number(s.m);
+  if(!isFinite(v)||v<0||v>MARK_MAX)bad.push({i,s:s.s,m:s.m});
+ });
+ return bad;}
 function calc(){
  const vals=subs.map(s=>parseFloat(s.m)||0).filter((v,i)=>subs[i].m!=='');
  const n=vals.length,tot=vals.reduce((a,b)=>a+b,0);
  const best4=vals.slice().sort((a,b)=>b-a).slice(0,4);
  const du=best4.length?Math.round(best4.reduce((a,b)=>a+b,0)/(best4.length*250)*1000*10)/10:0;
  const bhu=Math.round(du*0.7*10)/10;
+ const bad=badMarks(),badIdx=new Set(bad.map(b=>b.i));
+ const ins=document.querySelectorAll('#subList input[type=number]');
+ ins.forEach((el,i)=>{el.classList.toggle('bad',badIdx.has(i));
+  el.setAttribute('aria-invalid',badIdx.has(i)?'true':'false')});
+ const warn=document.getElementById('markWarn');
+ if(warn){
+  warn.hidden=!bad.length;
+  if(bad.length)warn.textContent=L(
+   'Each subject is out of '+MARK_MAX+'. Check: '+bad.map(b=>b.s).join(', '),
+   'हर विषय '+MARK_MAX+' में से है। जाँचें: '+bad.map(b=>b.s).join(', '));
+ }
  (document.getElementById('sbTot')||{}).textContent=Math.round(tot);
  (document.getElementById('sbCnt')||{}).textContent=n;
  (document.getElementById('sbDu')||{}).textContent=du;
@@ -753,6 +779,18 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function predict(){
  const sc=calc(),out=document.getElementById('pOut');
  if(!sc.n){out.innerHTML=`<div class="alert alert-r"><i class="ai">&#9888;</i><div>${L('Enter marks for at least one subject.','कम-से-कम एक विषय के अंक डालें।')}</div></div>`;return}
+ const bad=badMarks();
+ if(bad.length){
+  const names=bad.map(b=>`${b.s} (${b.m})`).join(', ');
+  out.innerHTML=`<div class="alert alert-r"><i class="ai">&#9888;</i><div><b>${
+   L('Those marks cannot be right.','ये अंक सही नहीं हो सकते।')}</b><br>${
+   L(`Every CUET subject is marked out of ${MARK_MAX}. Please correct: ${names}.`,
+     `हर CUET विषय ${MARK_MAX} में से है। कृपया ठीक करें: ${names}।`)}<br><span class="muted">${
+   L('A prediction from impossible marks would be worse than none, so nothing is shown until this is fixed.',
+     'असंभव अंकों से निकला अनुमान न होने से भी बुरा है, इसलिए इसे ठीक करने तक कुछ नहीं दिखाया जाएगा।')}</span></div></div>`;
+  const first=document.querySelectorAll('#subList input[type=number]')[bad[0].i];
+  if(first&&first.focus)try{first.focus()}catch(e){}
+  return;}
  const cat=document.getElementById('iCat').value,stream=document.getElementById('iStream').value,
   gen=document.getElementById('iGender').value,career=document.getElementById('iCareer').value,
   prio=document.getElementById('iPrio').value,budget=+document.getElementById('iBudget').value,

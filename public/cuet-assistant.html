@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CUET Assistant: Ask Any CUET Question in Hindi or English">
 <meta name="twitter:description" content="Ask about CUET eligibility, cutoffs, colleges or the application process and get an answer in Hindi or English, grounded in verified data.">
-<link rel="stylesheet" href="/assets/app.9769459a72.css">
+<link rel="stylesheet" href="/assets/app.62e83dcc71.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CUETPedia","item":"https://cuetpedia.vercel.app/"},{"@type":"ListItem","position":2,"name":"CUET Assistant","item":"https://cuetpedia.vercel.app/cuet-assistant"}]}</script>
 </head>
 <body>
@@ -134,6 +134,40 @@
 /* A heading promoted by fix_heading_levels() to close an outline gap
    keeps the appearance of the tag it was written as. */
 .as-h4{line-height:1.25;font-weight:800;color:var(--t);font-size:.98rem;margin:.65rem 0 .3rem;color:var(--blue);margin:0 0 8px;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);color:var(--red);margin:2px 0 5px;font-size:.9rem}
+.markwarn{margin:6px 0 2px;padding:7px 10px;border-radius:7px;font-size:.84rem;font-weight:700;
+ background:#fdf1f1;border:1px solid #e7b7b7;color:#8d2b2b}
+[data-theme=dark] .markwarn{background:#3a1d1d;border-color:#6b3636;color:#f0b9b9}
+.subrow input[type=number].bad{border-color:#d14343;background:#fdf1f1;outline:none}
+[data-theme=dark] .subrow input[type=number].bad{background:#3a1d1d;border-color:#9a4545}
+
+/* Touch targets.
+   On a phone the language switch, the subject presets and the small
+   refresh buttons came out at 27px tall — under the ~32px a fingertip
+   reliably hits, and the language switch is the control a Hindi-medium
+   student reaches for first. Only coarse pointers are affected, so the
+   desktop layout keeps its compact buttons. */
+@media (pointer: coarse) {
+  .seg button, .btn-sm, .chk, .tab, .fq, .pill, .sugc, .vtog button {
+    min-height: 38px;
+  }
+  .seg button, .btn-sm, .sugc, .vtog button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chk { padding-top: 9px; padding-bottom: 9px; }
+  .subrow input[type=number], .subrow select { min-height: 40px; }
+}
+
+.dlcard{display:flex;gap:14px;align-items:flex-start;margin:16px 0 4px;padding:16px 18px;
+ border:2px solid var(--blue);border-radius:12px;background:var(--panel)}
+.dlcard .dl-ic{font-size:1.9rem;line-height:1;flex:0 0 auto}
+.dlcard h3{margin:0 0 5px;font-size:1.02rem;color:var(--blue)}
+.dlcard p{margin:0 0 11px;font-size:.88rem;color:var(--t2);line-height:1.5}
+.dlcard .dl-note{display:block;margin-top:7px;font-size:.76rem;color:var(--t3,var(--t2));opacity:.8}
+@media(max-width:560px){.dlcard{flex-direction:column;gap:8px;padding:14px}}
 </style>
 
 <div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
@@ -185,6 +219,6 @@
 
 <button class="fab" onclick="go('predictor')"><i class="ic">&#127919;</i><span data-en="Predict" data-hi="प्रीडिक्ट">Predict</span></button>
 <div id="printArea"></div>
-<script src="/assets/app.4447046ff1.js" charset="utf-8" defer></script>
+<script src="/assets/app.8025ca3a27.js" charset="utf-8" defer></script>
 </body>
 </html>

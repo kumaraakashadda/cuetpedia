@@ -1,37 +1,140 @@
 {
-  "lastSync": "6 Dec 2026",
+  "lastSync": "8 Dec 2026",
+  "lastSyncISO": "2026-12-08T13:29:07.917Z",
   "sources": [
     "https://nta.gov.in/exams/cuet",
-    "https://exams.nta.ac.in/CUET-UG/"
+    "https://cuet.nta.nic.in",
+    "https://nta.ac.in"
   ],
+  "freshCount": 12,
   "notifications": [
     {
       "tag": "NEW",
+      "t": "CUET (UG)University",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from NTA CUET.",
+      "url": "https://nta.gov.in/exams/cuet/",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "View public notices",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from NTA CUET.",
+      "url": "https://nta.gov.in/notices/?exam=cuet",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "PDFCUET (UG) Information BulletinPDF · English and Hindi (opens in a new window)",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from NTA CUET.",
+      "url": "https://cuetug.nta.ac.in/",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Public Notices",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cuet.nta.nic.in/document-category/2025-archive/",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Payment Related",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cuet.nta.nic.in/payment-related/",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Score Card for CUET(UG) – 2026",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cuet.nta.nic.in/score-card-for-cuetug-2026/",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "List of toppers of CUET (UG) – 2026",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260623268704934.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Final Answer Keys for CUET(UG) – 2026",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/202606231857909583.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Display of Provisional Answer Keys and Question Papers with Recorded Responses for Answer Key Challenge of Common University Entrance Test [CUET (UG)]-2026 -reg.",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260609478040431.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Successful Conduct of Common University Entrance Test (UG) – CUET (UG) 2026-reg.",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260608323708178.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Release of admit cards for re-scheduled candidates for CUET (UG)- 2026 on 06-07 June 2026-reg.",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260601958335840.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "NEW",
+      "t": "Re-scheduling of examination for the candidates affected due to technical glitch in CUET (UG) – 2026 on 30.05.2026 (Shift-I)-reg.",
+      "d": "8 Dec 2026",
+      "body": "Picked up automatically from CUET UG Portal.",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/05/20260530374646310.pdf",
+      "isnew": 1
+    },
+    {
+      "tag": "ARCHIVE",
       "t": "CUET 2027 Information Bulletin — Expected Jan 2027",
       "d": "6 Dec 2026",
       "body": "NTA expected to release the CUET UG 2027 bulletin in late Jan 2027. Monitor the official page.",
-      "url": "https://nta.gov.in/exams/cuet"
+      "url": "https://nta.gov.in/exams/cuet",
+      "isnew": 0
     },
     {
       "tag": "ARCHIVE",
       "t": "DU CSAS 2026 — Mop-up round concluded",
       "d": "Oct 2026",
       "body": "DU closed its 2026 admission cycle. 71,624 seats allocated across 69 colleges.",
-      "url": "https://admission.uod.ac.in"
+      "url": "https://admission.uod.ac.in",
+      "isnew": 0
     },
     {
       "tag": "ARCHIVE",
       "t": "BHU CAP-UG Round 4 released",
       "d": "Sep 2026",
       "body": "BHU released final spot-round allotments.",
-      "url": "https://bhuonline.in"
+      "url": "https://bhuonline.in",
+      "isnew": 0
     },
     {
       "tag": "ARCHIVE",
       "t": "CUET UG 2026 Result Declared",
       "d": "4 Jul 2026",
       "body": "11.64L candidates appeared out of 15.68L registered.",
-      "url": "https://exams.nta.ac.in/CUET-UG/"
+      "url": "https://exams.nta.ac.in/CUET-UG/",
+      "isnew": 0
     }
   ]
 }

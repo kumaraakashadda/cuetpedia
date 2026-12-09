@@ -401,6 +401,16 @@ table.rep tr{page-break-inside:avoid}
     <button class="btn" onclick="go('du')"><i class="ic ic-b">&#127963;</i><span data-en="Verified DU Cutoffs" data-hi="सत्यापित DU कटऑफ़">Verified DU Cutoffs</span></button>
   </div>
 </div>
+<div class="dlcard">
+  <div class="dl-ic"><i class="ic">&#128214;</i></div>
+  <div class="dl-b">
+    <h3 data-en="The Complete CUET Handbook &mdash; free PDF" data-hi="सम्पूर्ण CUET हैंडबुक &mdash; निःशुल्क PDF">The Complete CUET Handbook &mdash; free PDF</h3>
+    <p data-en="Every cutoff, university, course, quota and FAQ on this site, in one 64-page reference you can read offline. English and Hindi throughout." data-hi="इस साइट के सभी कटऑफ, विश्वविद्यालय, कोर्स, कोटा और FAQ &mdash; एक 64-पृष्ठ संदर्भ में, बिना इंटरनेट पढ़ने योग्य। अंग्रेज़ी और हिंदी दोनों में।">Every cutoff, university, course, quota and FAQ on this site, in one 64-page reference you can read offline. English and Hindi throughout.</p>
+    <a class="btn btn-b" href="/CUETPedia-Complete-CUET-Handbook.pdf" download><i class="ic">&#11015;</i><span data-en="Download PDF (0.6 MB)" data-hi="PDF डाउनलोड करें (0.6 MB)">Download PDF (0.6 MB)</span></a>
+    <span class="dl-note" data-en="No sign-up. Updated whenever the site data is." data-hi="कोई साइन-अप नहीं। साइट डेटा बदलने पर अपडेट।">No sign-up. Updated whenever the site data is.</span>
+  </div>
+</div>
+
 
 <div class="syncbar"><span class="dotlive"></span>
   <span data-en="Auto-sync from NTA" data-hi="NTA से ऑटो-सिंक">Auto-sync from NTA</span>:
@@ -459,6 +469,7 @@ table.rep tr{page-break-inside:avoid}
 <div class="step">
  <div class="step-h"><span class="step-n">1</span><div><div class="step-t" data-en="Your CUET Subjects and Marks" data-hi="आपके CUET विषय और अंक">Your CUET Subjects and Marks</div><div class="step-s" data-en="Normalised NTA marks out of 250 per subject, from your scorecard" data-hi="स्कोरकार्ड से प्रति विषय 250 में से सामान्यीकृत NTA अंक">Normalised NTA marks out of 250 per subject, from your scorecard</div></div></div>
  <div id="subList"></div>
+ <div id="markWarn" class="markwarn" role="alert" aria-live="polite" hidden></div>
  <div class="vrow">
   <button class="btn btn-b" onclick="addSub()"><i class="ic">&#43;</i><span data-en="Add Subject" data-hi="विषय जोड़ें">Add Subject</span></button>
   <button class="btn btn-sm" onclick="preset('sci')"><i class="ic ic-b">&#9889;</i><span data-en="Science preset" data-hi="साइंस प्रीसेट">Science preset</span></button>
@@ -987,6 +998,40 @@ table.rep tr{page-break-inside:avoid}
 /* A heading promoted by fix_heading_levels() to close an outline gap
    keeps the appearance of the tag it was written as. */
 .as-h4{line-height:1.25;font-weight:800;color:var(--t);font-size:.98rem;margin:.65rem 0 .3rem;color:var(--blue);margin:0 0 8px;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);color:var(--red);margin:2px 0 5px;font-size:.9rem}
+.markwarn{margin:6px 0 2px;padding:7px 10px;border-radius:7px;font-size:.84rem;font-weight:700;
+ background:#fdf1f1;border:1px solid #e7b7b7;color:#8d2b2b}
+[data-theme=dark] .markwarn{background:#3a1d1d;border-color:#6b3636;color:#f0b9b9}
+.subrow input[type=number].bad{border-color:#d14343;background:#fdf1f1;outline:none}
+[data-theme=dark] .subrow input[type=number].bad{background:#3a1d1d;border-color:#9a4545}
+
+/* Touch targets.
+   On a phone the language switch, the subject presets and the small
+   refresh buttons came out at 27px tall — under the ~32px a fingertip
+   reliably hits, and the language switch is the control a Hindi-medium
+   student reaches for first. Only coarse pointers are affected, so the
+   desktop layout keeps its compact buttons. */
+@media (pointer: coarse) {
+  .seg button, .btn-sm, .chk, .tab, .fq, .pill, .sugc, .vtog button {
+    min-height: 38px;
+  }
+  .seg button, .btn-sm, .sugc, .vtog button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chk { padding-top: 9px; padding-bottom: 9px; }
+  .subrow input[type=number], .subrow select { min-height: 40px; }
+}
+
+.dlcard{display:flex;gap:14px;align-items:flex-start;margin:16px 0 4px;padding:16px 18px;
+ border:2px solid var(--blue);border-radius:12px;background:var(--panel)}
+.dlcard .dl-ic{font-size:1.9rem;line-height:1;flex:0 0 auto}
+.dlcard h3{margin:0 0 5px;font-size:1.02rem;color:var(--blue)}
+.dlcard p{margin:0 0 11px;font-size:.88rem;color:var(--t2);line-height:1.5}
+.dlcard .dl-note{display:block;margin-top:7px;font-size:.76rem;color:var(--t3,var(--t2));opacity:.8}
+@media(max-width:560px){.dlcard{flex-direction:column;gap:8px;padding:14px}}
 </style>
 
 <div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
@@ -1765,12 +1810,38 @@ function preset(k){const P={sci:['English','Physics','Chemistry','Mathematics','
  com:['English','Mathematics','Accountancy','Business Studies','General Test'],
  arts:['English','Political Science','History','Economics','General Test']};
  subs=P[k].map(s=>({s,m:''}));renderSubs()}
+/* Each CUET subject is marked out of 250. The number inputs carry
+   min and max, but those only bind the spinner: a typed 500 — an easy
+   slip when a student is thinking in the 1000-point total — sailed
+   through and produced a confident prediction built on a score that
+   cannot exist. Report the out-of-range entries so predict() can
+   refuse rather than answer a question nobody asked. */
+const MARK_MAX=250;
+function badMarks(){
+ const bad=[];
+ subs.forEach((s,i)=>{
+  if(s.m===''||s.m==null)return;
+  const v=Number(s.m);
+  if(!isFinite(v)||v<0||v>MARK_MAX)bad.push({i,s:s.s,m:s.m});
+ });
+ return bad;}
 function calc(){
  const vals=subs.map(s=>parseFloat(s.m)||0).filter((v,i)=>subs[i].m!=='');
  const n=vals.length,tot=vals.reduce((a,b)=>a+b,0);
  const best4=vals.slice().sort((a,b)=>b-a).slice(0,4);
  const du=best4.length?Math.round(best4.reduce((a,b)=>a+b,0)/(best4.length*250)*1000*10)/10:0;
  const bhu=Math.round(du*0.7*10)/10;
+ const bad=badMarks(),badIdx=new Set(bad.map(b=>b.i));
+ const ins=document.querySelectorAll('#subList input[type=number]');
+ ins.forEach((el,i)=>{el.classList.toggle('bad',badIdx.has(i));
+  el.setAttribute('aria-invalid',badIdx.has(i)?'true':'false')});
+ const warn=document.getElementById('markWarn');
+ if(warn){
+  warn.hidden=!bad.length;
+  if(bad.length)warn.textContent=L(
+   'Each subject is out of '+MARK_MAX+'. Check: '+bad.map(b=>b.s).join(', '),
+   'हर विषय '+MARK_MAX+' में से है। जाँचें: '+bad.map(b=>b.s).join(', '));
+ }
  document.getElementById('sbTot').textContent=Math.round(tot);
  document.getElementById('sbCnt').textContent=n;
  document.getElementById('sbDu').textContent=du;
@@ -1788,6 +1859,18 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function predict(){
  const sc=calc(),out=document.getElementById('pOut');
  if(!sc.n){out.innerHTML=`<div class="alert alert-r"><i class="ai">&#9888;</i><div>${L('Enter marks for at least one subject.','कम-से-कम एक विषय के अंक डालें।')}</div></div>`;return}
+ const bad=badMarks();
+ if(bad.length){
+  const names=bad.map(b=>`${b.s} (${b.m})`).join(', ');
+  out.innerHTML=`<div class="alert alert-r"><i class="ai">&#9888;</i><div><b>${
+   L('Those marks cannot be right.','ये अंक सही नहीं हो सकते।')}</b><br>${
+   L(`Every CUET subject is marked out of ${MARK_MAX}. Please correct: ${names}.`,
+     `हर CUET विषय ${MARK_MAX} में से है। कृपया ठीक करें: ${names}।`)}<br><span class="muted">${
+   L('A prediction from impossible marks would be worse than none, so nothing is shown until this is fixed.',
+     'असंभव अंकों से निकला अनुमान न होने से भी बुरा है, इसलिए इसे ठीक करने तक कुछ नहीं दिखाया जाएगा।')}</span></div></div>`;
+  const first=document.querySelectorAll('#subList input[type=number]')[bad[0].i];
+  if(first&&first.focus)try{first.focus()}catch(e){}
+  return;}
  const cat=document.getElementById('iCat').value,stream=document.getElementById('iStream').value,
   gen=document.getElementById('iGender').value,career=document.getElementById('iCareer').value,
   prio=document.getElementById('iPrio').value,budget=+document.getElementById('iBudget').value,

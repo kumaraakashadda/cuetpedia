@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CUET Course Predictor 2027: Best Course and College for Your Score">
 <meta name="twitter:description" content="Enter your subjects, score, category and quota to see which of 142 CUET courses across 52 colleges you can realistically get, with probability and fees.">
-<link rel="stylesheet" href="/assets/app.9769459a72.css">
+<link rel="stylesheet" href="/assets/app.62e83dcc71.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CUETPedia","item":"https://cuetpedia.vercel.app/"},{"@type":"ListItem","position":2,"name":"CUET Course Predictor 2027","item":"https://cuetpedia.vercel.app/cuet-course-predictor"}]}</script>
 </head>
 <body>
@@ -73,17 +73,18 @@
  <div class="step-h"><span class="step-n">1</span><div><div class="step-t" data-en="Your CUET Subjects and Marks" data-hi="आपके CUET विषय और अंक">Your CUET Subjects and Marks</div><div class="step-s" data-en="Normalised NTA marks out of 250 per subject, from your scorecard" data-hi="स्कोरकार्ड से प्रति विषय 250 में से सामान्यीकृत NTA अंक">Normalised NTA marks out of 250 per subject, from your scorecard</div></div></div>
  <div id="subList"><div class="subrow">
   <div><label>Subject 1</label><select onchange="subs[0].s=this.value;calc()"><option selected="">English</option><option>Hindi</option><option>General Test</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Accountancy</option><option>Business Studies</option><option>Economics</option><option>Computer Science</option><option>History</option><option>Political Science</option><option>Geography</option><option>Psychology</option><option>Sociology</option><option>Sanskrit</option><option>Legal Studies</option><option>Home Science</option><option>Physical Education</option><option>Fine Arts</option><option>Performing Arts</option><option>Entrepreneurship</option><option>Agriculture</option><option>Anthropology</option><option>Mass Media</option><option>Environmental Studies</option><option>Teaching Aptitude</option><option>Urdu</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Punjabi</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option></select></div>
-  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[0].m=this.value;calc()"></div>
+  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[0].m=this.value;calc()" aria-invalid="false"></div>
   <button class="rm" onclick="rmSub(0)" title="Remove">×</button></div><div class="subrow">
   <div><label>Subject 2</label><select onchange="subs[1].s=this.value;calc()"><option>English</option><option>Hindi</option><option selected="">General Test</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Accountancy</option><option>Business Studies</option><option>Economics</option><option>Computer Science</option><option>History</option><option>Political Science</option><option>Geography</option><option>Psychology</option><option>Sociology</option><option>Sanskrit</option><option>Legal Studies</option><option>Home Science</option><option>Physical Education</option><option>Fine Arts</option><option>Performing Arts</option><option>Entrepreneurship</option><option>Agriculture</option><option>Anthropology</option><option>Mass Media</option><option>Environmental Studies</option><option>Teaching Aptitude</option><option>Urdu</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Punjabi</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option></select></div>
-  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[1].m=this.value;calc()"></div>
+  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[1].m=this.value;calc()" aria-invalid="false"></div>
   <button class="rm" onclick="rmSub(1)" title="Remove">×</button></div><div class="subrow">
   <div><label>Subject 3</label><select onchange="subs[2].s=this.value;calc()"><option>English</option><option>Hindi</option><option>General Test</option><option selected="">Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Accountancy</option><option>Business Studies</option><option>Economics</option><option>Computer Science</option><option>History</option><option>Political Science</option><option>Geography</option><option>Psychology</option><option>Sociology</option><option>Sanskrit</option><option>Legal Studies</option><option>Home Science</option><option>Physical Education</option><option>Fine Arts</option><option>Performing Arts</option><option>Entrepreneurship</option><option>Agriculture</option><option>Anthropology</option><option>Mass Media</option><option>Environmental Studies</option><option>Teaching Aptitude</option><option>Urdu</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Punjabi</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option></select></div>
-  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[2].m=this.value;calc()"></div>
+  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[2].m=this.value;calc()" aria-invalid="false"></div>
   <button class="rm" onclick="rmSub(2)" title="Remove">×</button></div><div class="subrow">
   <div><label>Subject 4</label><select onchange="subs[3].s=this.value;calc()"><option>English</option><option>Hindi</option><option>General Test</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Accountancy</option><option>Business Studies</option><option selected="">Economics</option><option>Computer Science</option><option>History</option><option>Political Science</option><option>Geography</option><option>Psychology</option><option>Sociology</option><option>Sanskrit</option><option>Legal Studies</option><option>Home Science</option><option>Physical Education</option><option>Fine Arts</option><option>Performing Arts</option><option>Entrepreneurship</option><option>Agriculture</option><option>Anthropology</option><option>Mass Media</option><option>Environmental Studies</option><option>Teaching Aptitude</option><option>Urdu</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Punjabi</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option></select></div>
-  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[3].m=this.value;calc()"></div>
+  <div><label>Marks / 250</label><input type="number" min="0" max="250" value="" placeholder="0" oninput="subs[3].m=this.value;calc()" aria-invalid="false"></div>
   <button class="rm" onclick="rmSub(3)" title="Remove">×</button></div></div>
+ <div id="markWarn" class="markwarn" role="alert" aria-live="polite" hidden=""></div>
  <div class="vrow">
   <button class="btn btn-b" onclick="addSub()"><i class="ic">+</i><span data-en="Add Subject" data-hi="विषय जोड़ें">Add Subject</span></button>
   <button class="btn btn-sm" onclick="preset('sci')"><i class="ic ic-b">⚡</i><span data-en="Science preset" data-hi="साइंस प्रीसेट">Science preset</span></button>
@@ -224,6 +225,40 @@
 /* A heading promoted by fix_heading_levels() to close an outline gap
    keeps the appearance of the tag it was written as. */
 .as-h4{line-height:1.25;font-weight:800;color:var(--t);font-size:.98rem;margin:.65rem 0 .3rem;color:var(--blue);margin:0 0 8px;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);color:var(--red);margin:2px 0 5px;font-size:.9rem}
+.markwarn{margin:6px 0 2px;padding:7px 10px;border-radius:7px;font-size:.84rem;font-weight:700;
+ background:#fdf1f1;border:1px solid #e7b7b7;color:#8d2b2b}
+[data-theme=dark] .markwarn{background:#3a1d1d;border-color:#6b3636;color:#f0b9b9}
+.subrow input[type=number].bad{border-color:#d14343;background:#fdf1f1;outline:none}
+[data-theme=dark] .subrow input[type=number].bad{background:#3a1d1d;border-color:#9a4545}
+
+/* Touch targets.
+   On a phone the language switch, the subject presets and the small
+   refresh buttons came out at 27px tall — under the ~32px a fingertip
+   reliably hits, and the language switch is the control a Hindi-medium
+   student reaches for first. Only coarse pointers are affected, so the
+   desktop layout keeps its compact buttons. */
+@media (pointer: coarse) {
+  .seg button, .btn-sm, .chk, .tab, .fq, .pill, .sugc, .vtog button {
+    min-height: 38px;
+  }
+  .seg button, .btn-sm, .sugc, .vtog button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chk { padding-top: 9px; padding-bottom: 9px; }
+  .subrow input[type=number], .subrow select { min-height: 40px; }
+}
+
+.dlcard{display:flex;gap:14px;align-items:flex-start;margin:16px 0 4px;padding:16px 18px;
+ border:2px solid var(--blue);border-radius:12px;background:var(--panel)}
+.dlcard .dl-ic{font-size:1.9rem;line-height:1;flex:0 0 auto}
+.dlcard h3{margin:0 0 5px;font-size:1.02rem;color:var(--blue)}
+.dlcard p{margin:0 0 11px;font-size:.88rem;color:var(--t2);line-height:1.5}
+.dlcard .dl-note{display:block;margin-top:7px;font-size:.76rem;color:var(--t3,var(--t2));opacity:.8}
+@media(max-width:560px){.dlcard{flex-direction:column;gap:8px;padding:14px}}
 </style>
 
 <div class="ov" id="subOv" onclick="if(event.target===this)closeSub()">
@@ -275,6 +310,6 @@
 
 <button class="fab" onclick="go('predictor')"><i class="ic">&#127919;</i><span data-en="Predict" data-hi="प्रीडिक्ट">Predict</span></button>
 <div id="printArea"></div>
-<script src="/assets/app.4447046ff1.js" charset="utf-8" defer></script>
+<script src="/assets/app.8025ca3a27.js" charset="utf-8" defer></script>
 </body>
 </html>
