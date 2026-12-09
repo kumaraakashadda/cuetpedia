@@ -220,6 +220,21 @@ def prerender(names):
             url = 'http://127.0.0.1:%d/%s' % (port, '' if name == 'index' else name)
             pg.goto(url, wait_until='networkidle')
             pg.wait_for_timeout(500)
+            # Elements carrying data-en/data-hi are owned by the i18n and
+            # live-sync code, so whatever they happen to say at this
+            # instant is a snapshot of build time, not content: one run
+            # baked "live, last synced 6 Dec 2026 (cached)" into the
+            # served HTML, where it would have stayed until the next
+            # deploy and been indexed as fact. Put them back to their
+            # declared placeholder so the output is the same whenever
+            # and wherever the build runs.
+            pg.evaluate("""()=>{
+              document.querySelectorAll('main [data-en]').forEach(el=>{
+                if(el.children.length) return;        // leave containers alone
+                const en = el.getAttribute('data-en');
+                if(en !== null) el.innerHTML = en;
+              });
+            }""")
             main_html = pg.evaluate("()=>{const m=document.querySelector('main');return m?m.innerHTML:null}")
             if not main_html: continue
             path = _os.path.join(OUT, name + '.html')
@@ -262,9 +277,15 @@ def harden(html):
     html = re.sub(r'<a ([^>]*?)target="_blank"((?:(?!rel=)[^>])*?)>',
                   lambda m: ('<a %starget="_blank" rel="noopener noreferrer"%s>'
                              % (m.group(1), m.group(2))), html)
-    html = html.replace('<body>',
-        '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
-    html = html.replace('<main>', '<main id="main" tabindex="-1">', 1)
+    # harden() runs twice on a prerendered page: once when the file is
+    # written and again after the JS-built DOM is baked in. Inserting
+    # unconditionally gave those pages two skip links, so a keyboard user
+    # tabbed past the same link twice. Insert only when absent.
+    if 'class="skip"' not in html:
+        html = html.replace('<body>',
+            '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
+    if 'id="main"' not in html:
+        html = html.replace('<main>', '<main id="main" tabindex="-1">', 1)
     return html
 
 
