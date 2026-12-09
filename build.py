@@ -155,7 +155,20 @@ def main():
                 shutil.rmtree(dest)
             shutil.copytree(extra, dest)
         else:
-            for f in sorted(os.listdir(extra)):
+            # Remove files a previous build copied from static/ that are no
+            # longer there. Without this a renamed asset lingers in the
+            # output and stays live: the single bilingual handbook sat in
+            # public/ after being replaced by the two language editions.
+            generated = {'sitemap.xml', 'robots.txt'}
+            keep = set(os.listdir(extra))
+            for f in os.listdir(OUT):
+                path = os.path.join(OUT, f)
+                if not os.path.isfile(path) or f.endswith('.html'):
+                    continue
+                if f in generated or f in keep:
+                    continue
+                os.remove(path)
+            for f in sorted(keep):
                 src_f = os.path.join(extra, f)
                 if os.path.isfile(src_f):
                     shutil.copy2(src_f, os.path.join(OUT, f))
