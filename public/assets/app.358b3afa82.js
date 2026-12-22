@@ -1315,7 +1315,7 @@ function subFinish(){
   <tr><th scope="row" style="color:var(--blue);font-weight:700">${L('Mobile','मोबाइल')}</th><td>${ph?'+91 '+ph:'—'}<br>${badge(rec.phoneState)}</td></tr>
   <tr><th scope="row" style="color:var(--blue);font-weight:700">${L('Topics','विषय')}</th><td>${[...subTopics].map(t=>{const x=TOPICS.find(y=>y.id===t);return `<span class="tg b">${x?(lang==='hi'?x.hi:x.en):t}</span>`}).join('')}</td></tr>
   <tr><th scope="row" style="color:var(--blue);font-weight:700">${L('Recorded at','दर्ज समय')}</th><td>${rec.dateIST} &middot; ${rec.timeIST} IST</td></tr>
-  <tr><th scope="row" style="color:var(--blue);font-weight:700">${L('Saved to sheet','शीट में सेव')}</th><td id="shStat"><span class="tg">${L('sending…','भेज रहे हैं…')}</span></td></tr>
+  <tr><th scope="row" style="color:var(--blue);font-weight:700">${L('Status','स्थिति')}</th><td id="shStat"><span class="tg">${L('sending…','भेज रहे हैं…')}</span></td></tr>
  </tbody></table></div>
  ${rec.emailState!=='verified'?`<div class="alert alert-w"><i class="ai">&#9888;</i><div>${L('Your email is not fully verified yet. If you did not send the confirmation message, go back one step and send it — otherwise we have no way to prove the address is yours, and we will not add an unconfirmed address to a mailing list.','आपका ईमेल पूरी तरह सत्यापित नहीं है। यदि आपने पुष्टि संदेश नहीं भेजा, तो एक चरण पीछे जाकर भेजें।')}</div></div>`:''}`;
  pushSheet(rec);
@@ -1335,15 +1335,15 @@ async function postSheet(rec){
  if(!r.ok)throw new Error('HTTP '+r.status);
  return true;
 }
-async function pushSheet(rec,statusId){
- const el=document.getElementById(statusId||'shStat');
+async function pushSheet(rec){
+ const el=document.getElementById('shStat');
  const set=h=>{if(el)el.innerHTML=h};
  if(!CONFIG.SHEET_URL){
   queueAdd(rec);
   set(`<span class="tg w">${L('Sheet not connected','शीट जुड़ी नहीं')}</span> <span class="muted">${L('saved in this browser and queued','ब्राउज़र में सेव और क़तार में')}</span>`);
   return;
  }
- try{await postSheet(rec);set(`<span class="tg v">${L('Added to the sheet','शीट में जोड़ा गया')}</span>`)}
+ try{await postSheet(rec);set(`<span class="tg v">${L('Saved','सेव हो गया')}</span>`)}
  catch(e){queueAdd(rec);set(`<span class="tg w">${L('Could not reach the sheet — queued for retry','शीट तक नहीं पहुँच सके — पुनः प्रयास के लिए क़तार में')}</span>`)}
 }
 async function flushQueue(){
@@ -1505,82 +1505,9 @@ function toastCP(msg){
  clearTimeout(toastCP._t); toastCP._t=setTimeout(()=>t.classList.remove('on'),2800);
 }
 
-/* ============================================================
-   SAVE YOUR RESULT
-
-   Shown once, after a prediction exists, when the visitor looks like
-   they are leaving. Deliberately restrained: one appearance per
-   browser, dismissable with Escape, a click outside or the close
-   button, and it never blocks the result underneath. On touch devices
-   there is no cursor to leave the viewport, so it waits for a real
-   signal instead of guessing.
-   ============================================================ */
-const EXIT_KEY='cp_exit_v1';
-let exitArmed=false, exitShown=false;
-
-function armExit(){
- if(exitArmed) return;
- try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
- exitArmed=true;
- const fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
- if(fine){
-  document.addEventListener('mouseout',e=>{
-   if(e.relatedTarget||e.clientY>12) return;    /* only a real exit upward */
-   showExit();
-  });
- } else {
-  /* touch: offer it after they have actually read the result */
-  let t=setTimeout(()=>{
-   const o=document.getElementById('pOut');
-   if(o&&o.innerText.length>400) showExit();
-  },45000);
-  window.addEventListener('pagehide',()=>clearTimeout(t),{once:true});
- }
-}
-function showExit(){
- if(exitShown) return;
- /* armExit normally stops here by never attaching its listeners, but
-    guard inside too so any other caller cannot show this twice */
- try{ if(localStorage.getItem(EXIT_KEY)) return }catch{}
- const o=document.getElementById('pOut');
- if(!o||o.innerText.length<400) return;         /* nothing worth saving yet */
- exitShown=true;
- try{ localStorage.setItem(EXIT_KEY,'1') }catch{}
- const m=document.getElementById('exitWrap');
- if(!m) return;
- m.hidden=false;
- const f=m.querySelector('input'); if(f) f.focus();
-}
-function closeExit(){
- const m=document.getElementById('exitWrap'); if(m) m.hidden=true;
-}
-function exitSave(){
- const em=(document.getElementById('exEmail').value||'').trim().toLowerCase();
- const st=document.getElementById('exMsg');
- if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){
-  st.innerHTML=`<span class="tg w">${L('That email does not look right.','यह ईमेल सही नहीं लगता।')}</span>`;
-  return;
- }
- const now=new Date();
- const rec={name:'',email:em,phone:'',topics:['cutoffs','dates'],
-  emailState:'unconfirmed',phoneState:'not given',lang:lang,
-  source:'predictor.save-result',
-  resultUrl:shareUrl(),
-  dateIST:now.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}),
-  timeIST:now.toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),
-  at:now.toISOString()};
- try{const all=JSON.parse(localStorage.getItem(SUB_KEY)||'[]');all.push(rec);localStorage.setItem(SUB_KEY,JSON.stringify(all))}catch{}
- st.innerHTML=`<span class="tg">${L('saving…','सेव हो रहा है…')}</span>`;
- /* same path as the subscribe form: writes to the sheet with the result
-    link attached, and queues locally if the sheet cannot be reached */
- pushSheet(rec,'exMsg');
- setTimeout(closeExit,3200);
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExit()});
 /* predict() hands the markup off to a helper, so rather than chase every
    write, wrap the entry point: whatever path produced the output, the
-   share bar and the save prompt react to the result actually being there. */
+   share bar reacts to the result actually being there. */
 if(typeof predict==='function'){
  const _predict=predict;
  predict=function(){
@@ -1589,7 +1516,7 @@ if(typeof predict==='function'){
    const o=document.getElementById('pOut'), sb=document.getElementById('shareBar');
    const has=!!(o&&o.innerText.trim().length>400);
    if(sb) sb.hidden=!has;
-   if(has){ const b=document.getElementById('shBox'); if(b) b.value=shareUrl(); armExit(); }
+   if(has){ const b=document.getElementById('shBox'); if(b) b.value=shareUrl(); }
   },0);
   return r;
  };
@@ -2095,7 +2022,6 @@ safeCP(()=>{
   if(o) setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),250);
  }
 });
-safeCP(armExit);
 (function(){const p=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'');
  const id=Object.keys(PAGE_SLUG).find(k=>PAGE_SLUG[k]===p);
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
